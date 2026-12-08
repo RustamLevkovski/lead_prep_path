@@ -293,9 +293,16 @@ type QuizViewState = 'lobby' | 'active' | 'results';
           }
 
           <!-- Question Navigator Grid -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-24 sm:mb-6">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-              Question Navigator
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Question Navigator
+              </span>
+              <div class="flex items-center gap-3 text-[10px] font-bold text-slate-500">
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-200 inline-block"></i>Answered ({{ answeredCount() }})</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-200 inline-block"></i>Skipped ({{ skippedCount() }})</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></i>Unanswered ({{ unansweredCount() }})</span>
+              </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
               @for (item of sess.questions; track item.id; let i = $index) {
@@ -309,9 +316,12 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                   [class.bg-sky-100]="i !== currentIdx() && selectedFor(item.id) !== -1"
                   [class.text-[#0077A8]]="i !== currentIdx() && selectedFor(item.id) !== -1"
                   [class.border-sky-200]="i !== currentIdx() && selectedFor(item.id) !== -1"
-                  [class.bg-slate-50]="i !== currentIdx() && selectedFor(item.id) === -1"
-                  [class.text-slate-500]="i !== currentIdx() && selectedFor(item.id) === -1"
-                  [class.border-slate-200]="i !== currentIdx() && selectedFor(item.id) === -1"
+                  [class.bg-amber-100]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
+                  [class.text-amber-800]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
+                  [class.border-amber-300]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
+                  [class.bg-slate-50]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
+                  [class.text-slate-500]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
+                  [class.border-slate-200]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
                 >
                   {{ i + 1 }}
                 </button>
@@ -319,37 +329,83 @@ type QuizViewState = 'lobby' | 'active' | 'results';
             </div>
           </div>
 
-          <!-- Action Bar -->
-          <div class="fixed sm:static bottom-0 inset-x-0 z-30 bg-white sm:bg-transparent border-t sm:border-0 border-slate-200 px-4 sm:px-0 py-3 sm:py-0 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-0 flex items-center justify-between gap-3">
+          <!-- Action Bar (sits cleanly above mobile bottom nav) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
             <button
               type="button"
               (click)="prev()"
               [disabled]="currentIdx() === 0"
-              class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm disabled:opacity-40 transition"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm disabled:opacity-40 transition"
             >
-              Previous
+              ← Prev
             </button>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                (click)="skipCurrent()"
+                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs sm:text-sm transition"
+              >
+                Skip
+              </button>
               @if (currentIdx() < sess.totalQuestions - 1) {
                 <button
                   type="button"
                   (click)="next()"
-                  class="px-6 py-3 rounded-xl bg-[#1A2B49] hover:bg-[#122038] text-white font-extrabold text-xs sm:text-sm transition"
+                  class="px-5 py-2.5 rounded-xl bg-[#1A2B49] hover:bg-[#122038] text-white font-extrabold text-xs sm:text-sm transition"
                 >
-                  Next Question
+                  Next →
                 </button>
               }
               <button
                 type="button"
-                (click)="submitAssessment()"
+                (click)="requestSubmit()"
                 [disabled]="submitting()"
-                class="px-6 py-3 rounded-xl bg-[#2F855A] hover:bg-[#276749] text-white font-extrabold text-xs sm:text-sm shadow-sm transition disabled:opacity-60"
+                class="px-5 py-2.5 rounded-xl bg-[#2F855A] hover:bg-[#276749] text-white font-extrabold text-xs sm:text-sm shadow-sm transition disabled:opacity-60"
               >
-                {{ submitting() ? 'Grading...' : 'Submit Assessment' }}
+                {{ submitting() ? 'Grading...' : 'Submit' }}
               </button>
             </div>
           </div>
+
+          <!-- Incomplete Assessment Confirmation Modal -->
+          @if (showIncompleteModal()) {
+            <div class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6">
+                <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-[#1A2B49]">Submit Incomplete Assessment?</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  You have answered <strong>{{ answeredCount() }} of {{ sess.totalQuestions }}</strong> questions.
+                  <strong>{{ unansweredCount() }}</strong> question(s) are still unanswered
+                  @if (skippedCount() > 0) {
+                    (including <strong>{{ skippedCount() }}</strong> skipped)
+                  }
+                  and will be graded as incorrect.
+                </p>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-2.5 justify-end">
+                  <button
+                    type="button"
+                    (click)="jumpToFirstUnanswered()"
+                    class="px-4 py-2.5 rounded-xl bg-[#1A2B49] hover:bg-[#122038] text-white font-extrabold text-xs transition"
+                  >
+                    Review Unanswered
+                  </button>
+                  <button
+                    type="button"
+                    (click)="confirmIncompleteSubmit()"
+                    class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs transition"
+                  >
+                    Submit Incomplete Anyway
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
         }
       }
 
@@ -526,6 +582,8 @@ export class QuizComponent implements OnInit, OnDestroy {
   readonly activeSession = signal<QuizStartResponse | null>(null);
   readonly currentIdx = signal<number>(0);
   readonly answers = signal<Record<string, number>>({});
+  readonly skippedIds = signal<Record<string, boolean>>({});
+  readonly showIncompleteModal = signal<boolean>(false);
   readonly secondsLeft = signal<number>(0);
   readonly elapsedSeconds = signal<number>(0);
 
@@ -541,6 +599,17 @@ export class QuizComponent implements OnInit, OnDestroy {
   });
 
   readonly answeredCount = computed(() => Object.keys(this.answers()).length);
+
+  readonly skippedCount = computed(() => {
+    const ans = this.answers();
+    const skipped = this.skippedIds();
+    return Object.keys(skipped).filter((id) => skipped[id] && typeof ans[id] !== 'number').length;
+  });
+
+  readonly unansweredCount = computed(() => {
+    const total = this.activeSession()?.totalQuestions ?? 0;
+    return Math.max(0, total - this.answeredCount());
+  });
 
   readonly incorrectCount = computed(
     () => (this.results()?.review ?? []).filter((r) => !r.isCorrect).length,
@@ -578,6 +647,8 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.activeSession.set(session);
         this.currentIdx.set(0);
         this.answers.set({});
+        this.skippedIds.set({});
+        this.showIncompleteModal.set(false);
         this.results.set(null);
         this.onlyIncorrect.set(false);
         this.elapsedSeconds.set(0);
@@ -592,6 +663,65 @@ export class QuizComponent implements OnInit, OnDestroy {
 
   selectOption(questionId: string, optionIndex: number): void {
     this.answers.update((prev) => ({ ...prev, [questionId]: optionIndex }));
+    if (this.skippedIds()[questionId]) {
+      this.skippedIds.update((prev) => {
+        const copy = { ...prev };
+        delete copy[questionId];
+        return copy;
+      });
+    }
+  }
+
+  isSkipped(questionId: string): boolean {
+    return Boolean(this.skippedIds()[questionId]);
+  }
+
+  skipCurrent(): void {
+    const q = this.currentQuestion();
+    const sess = this.activeSession();
+    if (!q || !sess) return;
+
+    if (this.selectedFor(q.id) === -1) {
+      this.skippedIds.update((prev) => ({ ...prev, [q.id]: true }));
+    }
+
+    // Advance to next unanswered question (wrapping around), or simply next index
+    const ans = this.answers();
+    for (let step = 1; step < sess.totalQuestions; step++) {
+      const candidateIdx = (this.currentIdx() + step) % sess.totalQuestions;
+      const candidate = sess.questions[candidateIdx];
+      if (typeof ans[candidate.id] !== 'number') {
+        this.currentIdx.set(candidateIdx);
+        return;
+      }
+    }
+    if (this.currentIdx() < sess.totalQuestions - 1) {
+      this.currentIdx.update((i) => i + 1);
+    }
+  }
+
+  requestSubmit(): void {
+    if (this.unansweredCount() > 0) {
+      this.showIncompleteModal.set(true);
+      return;
+    }
+    this.submitAssessment();
+  }
+
+  confirmIncompleteSubmit(): void {
+    this.showIncompleteModal.set(false);
+    this.submitAssessment();
+  }
+
+  jumpToFirstUnanswered(): void {
+    this.showIncompleteModal.set(false);
+    const sess = this.activeSession();
+    if (!sess) return;
+    const ans = this.answers();
+    const idx = sess.questions.findIndex((q) => typeof ans[q.id] !== 'number');
+    if (idx !== -1) {
+      this.currentIdx.set(idx);
+    }
   }
 
   selectedFor(questionId: string): number {
