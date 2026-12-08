@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": "frontend/dist/lead-prep-frontend/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "LeadScape — EPAM Lead Prep"
+      }
+    }
+  }
+}

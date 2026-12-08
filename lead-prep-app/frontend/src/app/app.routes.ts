@@ -1,0 +1,36 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/auth.guard';
+
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+  },
+  {
+    path: 'study/:deckId',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/study/study.component').then((m) => m.StudyComponent),
+  },
+  {
+    path: 'glossary',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/glossary/glossary.component').then((m) => m.GlossaryComponent),
+  },
+  {
+    path: 'whitelist',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/whitelist/whitelist.component').then((m) => m.WhitelistComponent),
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];

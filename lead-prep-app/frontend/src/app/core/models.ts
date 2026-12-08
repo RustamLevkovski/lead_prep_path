@@ -1,0 +1,131 @@
+export type ConfidenceLevel = 0 | 1 | 2 | 3 | 4 | 5;
+
+export interface ConfidenceDistribution {
+  0: number;
+  1: number;
+  2: number;
+  3: number;
+  4: number;
+  5: number;
+}
+
+export interface AuthUserProfile {
+  uid: string;
+  email: string;
+  emailVerified: boolean;
+  name: string;
+  picture?: string;
+  provider: string;
+  whitelisted: boolean;
+  isAdmin: boolean;
+}
+
+export interface DeckSummary {
+  id: string;
+  order: number;
+  title: string;
+  category: string;
+  accent: string;
+  description: string;
+  cardCount: number;
+  glossaryCount: number;
+  distribution: ConfidenceDistribution;
+  studiedCount: number;
+  masteredCount: number;
+  masteryPercent: number;
+}
+
+export interface ClassOverview {
+  classTitle: string;
+  classSubtitle: string;
+  totalDecks: number;
+  totalCards: number;
+  totalGlossaryTerms: number;
+  overallMasteryPercent: number;
+  overallDistribution: ConfidenceDistribution;
+  studiedCount: number;
+  masteredCount: number;
+  totalReviews: number;
+  streakDays: number;
+  decks: DeckSummary[];
+}
+
+export interface StudyCard {
+  id: string;
+  deckId: string;
+  deckTitle: string;
+  order: number;
+  question: string;
+  whatIsIt: string;
+  whyWeUseIt: string;
+  practiceMarkdown: string;
+  interviewAnswer: string;
+  rawMarkdown: string;
+  confidence: ConfidenceLevel;
+  reviewCount: number;
+  lastReviewedAt: string | null;
+}
+
+export interface StudySessionResponse {
+  deckId: string;
+  title: string;
+  subtitle: string;
+  accent: string;
+  totalCardsInDeck: number;
+  masteryPercent: number;
+  distribution: ConfidenceDistribution;
+  cards: StudyCard[];
+}
+
+export interface RateCardResponse {
+  record: {
+    cardId: string;
+    deckId: string;
+    confidence: 1 | 2 | 3 | 4 | 5;
+    reviewCount: number;
+    lastReviewedAt: string;
+    nextReviewAt: string;
+  };
+  previousConfidence: ConfidenceLevel;
+  delta: number;
+  summary: {
+    overallMasteryPercent: number;
+    overallDistribution: ConfidenceDistribution;
+    totalCards: number;
+    studiedCount: number;
+    masteredCount: number;
+    totalReviews: number;
+    streakDays: number;
+  };
+}
+
+export interface GlossaryItem {
+  term: string;
+  definition: string;
+  deckId: string;
+  deckTitle: string;
+  category: string;
+}
+
+export interface GlossaryResponse {
+  total: number;
+  items: GlossaryItem[];
+  decks: Array<{ id: string; title: string; order: number }>;
+}
+
+export interface WhitelistEntry {
+  email: string;
+  source: 'env' | 'dynamic';
+  isAdmin: boolean;
+}
+
+export const CONFIDENCE_META: Record<
+  1 | 2 | 3 | 4 | 5,
+  { label: string; shortLabel: string; color: string; bg: string; text: string }
+> = {
+  1: { label: 'Not at all', shortLabel: '1', color: '#E53E3E', bg: '#FEE2E2', text: '#991B1B' },
+  2: { label: 'Partially', shortLabel: '2', color: '#ED8936', bg: '#FFEDD5', text: '#9A3412' },
+  3: { label: 'Getting there', shortLabel: '3', color: '#ECC94B', bg: '#FEF9C3', text: '#854D0E' },
+  4: { label: 'Almost mastered', shortLabel: '4', color: '#68D391', bg: '#DCFCE7', text: '#166534' },
+  5: { label: 'Mastered', shortLabel: '5', color: '#2F855A', bg: '#D1FAE5', text: '#065F46' },
+};

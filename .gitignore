@@ -1,0 +1,21 @@
+# Exclude raw source docs, audio, and local-only folders
+*.docx
+*.pdf
+Presentation.md
+Podcasts/
+E-materials/
+
+# Dependencies & build outputs
+node_modules/
+dist/
+.angular/
+
+# Secrets & local runtime data
+.env
+*.local
+serviceAccountKey.json
+lead-prep-app/backend/data/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
