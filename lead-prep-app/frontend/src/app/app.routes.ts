@@ -44,6 +44,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/reader/reader.component').then((m) => m.ReaderComponent),
   },
   {
+    path: 'podcasts',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/podcasts/podcasts.component').then((m) => m.PodcastsComponent),
+  },
+  {
     path: 'whitelist',
     canActivate: [authGuard],
     loadComponent: () =>

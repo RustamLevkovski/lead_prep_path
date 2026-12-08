@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import {
   ClassOverview,
   GlossaryResponse,
+  PodcastsCatalogResponse,
   QuizMetaResponse,
   QuizStartResponse,
   QuizSubmitResponse,
@@ -139,5 +140,19 @@ export class ApiService {
 
   getReaderLibrary(): Observable<ReaderLibraryResponse> {
     return this.http.get<ReaderLibraryResponse>('/api/reader');
+  }
+
+  getPodcastsCatalog(): Observable<PodcastsCatalogResponse> {
+    return this.http.get<PodcastsCatalogResponse>('/api/podcasts');
+  }
+
+  savePodcastProgress(
+    episodeId: string,
+    payload: { positionSeconds: number; durationSeconds?: number; completed?: boolean },
+  ): Observable<{ record: { completed: boolean }; syncedToFirestore: boolean }> {
+    return this.http.post<{ record: { completed: boolean }; syncedToFirestore: boolean }>(
+      `/api/podcasts/${encodeURIComponent(episodeId)}/progress`,
+      payload,
+    );
   }
 }

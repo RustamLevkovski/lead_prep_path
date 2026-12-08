@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from './core/auth.service';
+import { PodcastPlayerService } from './core/podcast-player.service';
 import { PwaService } from './core/pwa.service';
 
 @Component({
@@ -107,6 +108,13 @@ import { PwaService } from './core/pwa.service';
               E-Book
             </a>
             <a
+              routerLink="/podcasts"
+              routerLinkActive="bg-[#00A8E8] text-white shadow-sm"
+              class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap shrink-0"
+            >
+              Podcasts
+            </a>
+            <a
               routerLink="/glossary"
               routerLinkActive="bg-[#00A8E8] text-white shadow-sm"
               class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap shrink-0"
@@ -157,6 +165,46 @@ import { PwaService } from './core/pwa.service';
     >
       <router-outlet />
     </main>
+
+    <!-- Persistent Global Podcast Mini-Player (visible across all pages except /podcasts & /study) -->
+    @if (auth.isAuthorized() && player.currentEpisode(); as ep) {
+      @if (!isPodcastsRoute() && !isStudyRoute()) {
+        <div class="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:left-auto md:right-6 md:w-96 z-40 bg-[#1A2B49] text-white rounded-2xl shadow-2xl border border-white/15 px-3.5 py-2.5 flex items-center gap-3">
+          <button
+            type="button"
+            (click)="player.togglePlay()"
+            class="w-9 h-9 rounded-full bg-[#00A8E8] hover:bg-[#0090C8] text-white flex items-center justify-center shrink-0 transition"
+            [attr.aria-label]="player.isPlaying() ? 'Pause' : 'Play'"
+          >
+            @if (player.isPlaying()) {
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            } @else {
+              <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            }
+          </button>
+
+          <a routerLink="/podcasts" class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white truncate">{{ ep.title }}</div>
+            <div class="text-[10px] font-mono text-slate-300">
+              {{ player.formatTime(player.currentTime()) }} / {{ player.formatTime(player.duration()) }} · {{ player.playbackRate() }}x
+            </div>
+          </a>
+
+          <button
+            type="button"
+            (click)="player.closePlayer()"
+            class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-xs font-bold shrink-0"
+            aria-label="Close mini-player"
+          >
+            ✕
+          </button>
+        </div>
+      }
+    }
 
     <!-- Mobile Bottom Navigation Panel (always visible < 768px on all authenticated pages including Study) -->
     @if (auth.isAuthorized()) {
@@ -211,14 +259,15 @@ import { PwaService } from './core/pwa.service';
           </a>
 
           <a
-            routerLink="/cards"
+            routerLink="/podcasts"
             routerLinkActive="text-[#00A8E8] bg-white/10"
             class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
             </svg>
-            <span>Bank</span>
+            <span>Podcasts</span>
           </a>
         </div>
       </nav>
@@ -228,16 +277,23 @@ import { PwaService } from './core/pwa.service';
 export class AppComponent {
   readonly auth = inject(AuthService);
   readonly pwa = inject(PwaService);
+  readonly player = inject(PodcastPlayerService);
   private readonly router = inject(Router);
 
   readonly isStudyRoute = signal<boolean>(false);
+  readonly isPodcastsRoute = signal<boolean>(false);
 
   constructor() {
-    this.isStudyRoute.set(this.router.url.startsWith('/study'));
+    this.syncRouteFlags(this.router.url);
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
-        this.isStudyRoute.set(e.urlAfterRedirects.startsWith('/study'));
+        this.syncRouteFlags(e.urlAfterRedirects);
       });
+  }
+
+  private syncRouteFlags(url: string): void {
+    this.isStudyRoute.set(url.startsWith('/study'));
+    this.isPodcastsRoute.set(url.startsWith('/podcasts'));
   }
 }

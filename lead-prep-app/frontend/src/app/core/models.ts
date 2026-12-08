@@ -219,6 +219,40 @@ export interface ReaderLibraryResponse {
   chapters: ReaderChapter[];
 }
 
+export interface PodcastProgress {
+  episodeId: string;
+  positionSeconds: number;
+  durationSeconds: number;
+  completed: boolean;
+  updatedAt: string;
+}
+
+export interface PodcastEpisode {
+  id: string;
+  season: number;
+  seasonTitle: string;
+  episodeNumber: number;
+  language: 'en' | 'ru';
+  title: string;
+  description: string;
+  fileName: string;
+  sizeMB: number;
+  estimatedMinutes: number;
+  hasTranscript: boolean;
+  transcript: string;
+  audioUrl: string;
+  sourceMode: 'local' | 'release';
+  progress: PodcastProgress;
+}
+
+export interface PodcastsCatalogResponse {
+  totalEpisodes: number;
+  englishCount: number;
+  russianCount: number;
+  completedCount: number;
+  episodes: PodcastEpisode[];
+}
+
 export const CONFIDENCE_META: Record<
   1 | 2 | 3 | 4 | 5,
   { label: string; shortLabel: string; color: string; bg: string; text: string }

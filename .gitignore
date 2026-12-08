@@ -2,8 +2,8 @@
 *.docx
 *.pdf
 Presentation.md
-Podcasts/
-E-materials/
+/Podcasts/
+/E-materials/
 
 # Dependencies & build outputs
 node_modules/
