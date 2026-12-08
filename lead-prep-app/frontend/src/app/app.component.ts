@@ -44,6 +44,13 @@ import { AuthService } from './core/auth.service';
               >
                 Glossary
               </a>
+              <a
+                routerLink="/cards"
+                routerLinkActive="bg-white/15 text-white"
+                class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition"
+              >
+                Question Bank
+              </a>
               @if (auth.isAdmin()) {
                 <a
                   routerLink="/whitelist"

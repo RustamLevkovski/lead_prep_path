@@ -1,7 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { FirestoreDbService } from '../firebase/firestore-db.service';
 import { ConfidenceLevel, ProgressService } from '../progress/progress.service';
+import { CreateCardDto } from './dto/create-card.dto';
 
 export interface GlossaryEntry {
   term: string;
@@ -21,6 +23,8 @@ export interface RawFlashcard {
   practiceMarkdown: string;
   interviewAnswer: string;
   rawMarkdown: string;
+  isCustom?: boolean;
+  createdBy?: string;
 }
 
 export interface RawDeck {
@@ -56,11 +60,21 @@ export interface ConfidenceDistribution {
   5: number;
 }
 
+const DECKS_COLLECTION = 'leadPrepDecks';
+const CARDS_COLLECTION = 'leadPrepCards';
+const GLOSSARY_COLLECTION = 'leadPrepGlossary';
+
 @Injectable()
 export class DecksService {
+  private readonly logger = new Logger(DecksService.name);
   private readonly dataset: GeneratedDataset;
+  private firestoreSynced = false;
+  private syncInFlight: Promise<void> | null = null;
 
-  constructor(private readonly progressService: ProgressService) {
+  constructor(
+    private readonly progressService: ProgressService,
+    private readonly firestore: FirestoreDbService,
+  ) {
     const candidates = [
       path.resolve(__dirname, '..', 'data', 'decks.generated.json'),
       path.resolve(__dirname, '..', '..', 'src', 'data', 'decks.generated.json'),
@@ -74,7 +88,152 @@ export class DecksService {
     this.dataset = JSON.parse(fs.readFileSync(found, 'utf8')) as GeneratedDataset;
   }
 
-  private computeDistribution(cards: RawFlashcard[], userCards: Record<string, { confidence: 1 | 2 | 3 | 4 | 5 }>) {
+  /**
+   * Ensures Cloud Firestore has the decks & flashcards base and merges any custom cards from Firestore.
+   */
+  async ensureFirestoreSynced(idToken?: string): Promise<void> {
+    if (this.firestoreSynced) return;
+    if (this.syncInFlight) return this.syncInFlight;
+
+    this.syncInFlight = (async () => {
+      try {
+        const remoteDecks = await this.firestore.listDocs<Record<string, unknown>>(
+          DECKS_COLLECTION,
+          idToken,
+        );
+
+        if (remoteDecks.length === 0) {
+          this.logger.log('Seeding Cloud Firestore with 10 Lead Prep decks and 92 flashcards...');
+          await this.seedFirestore(idToken);
+        } else {
+          // Load any custom/updated cards stored in Cloud Firestore
+          const remoteCards = await this.firestore.listDocs<Record<string, unknown>>(
+            CARDS_COLLECTION,
+            idToken,
+          );
+          for (const doc of remoteCards) {
+            const c = doc.data;
+            const deckId = String(c.deckId || '');
+            const deck = this.dataset.decks.find((d) => d.id === deckId);
+            if (!deck) continue;
+            const exists = deck.cards.some((existing) => existing.id === doc.id);
+            if (!exists && c.question) {
+              deck.cards.push({
+                id: doc.id,
+                deckId,
+                order: Number(c.order || deck.cards.length + 1),
+                question: String(c.question),
+                whatIsIt: String(c.whatIsIt || ''),
+                whyWeUseIt: String(c.whyWeUseIt || ''),
+                practiceMarkdown: String(c.practiceMarkdown || ''),
+                interviewAnswer: String(c.interviewAnswer || ''),
+                rawMarkdown: String(c.rawMarkdown || ''),
+                isCustom: Boolean(c.isCustom ?? true),
+                createdBy: c.createdBy ? String(c.createdBy) : undefined,
+              });
+              deck.cardCount = deck.cards.length;
+            }
+          }
+          this.dataset.totalCards = this.dataset.decks.reduce((sum, d) => sum + d.cards.length, 0);
+        }
+        this.firestoreSynced = true;
+      } catch (err) {
+        this.logger.warn(`Firestore deck sync skipped: ${String(err)}`);
+      } finally {
+        this.syncInFlight = null;
+      }
+    })();
+
+    return this.syncInFlight;
+  }
+
+  async seedFirestore(idToken?: string): Promise<{
+    decksSeeded: number;
+    cardsSeeded: number;
+    glossarySeeded: number;
+  }> {
+    let decksSeeded = 0;
+    let cardsSeeded = 0;
+    let glossarySeeded = 0;
+
+    // Seed decks in parallel batches
+    await Promise.all(
+      this.dataset.decks.map(async (deck) => {
+        const ok = await this.firestore.setDoc(
+          DECKS_COLLECTION,
+          deck.id,
+          {
+            id: deck.id,
+            order: deck.order,
+            title: deck.title,
+            category: deck.category,
+            accent: deck.accent,
+            description: deck.description,
+            cardCount: deck.cards.length,
+            glossaryCount: deck.glossaryCount,
+            updatedAt: new Date().toISOString(),
+          },
+          idToken,
+        );
+        if (ok) decksSeeded += 1;
+      }),
+    );
+
+    // Seed flashcards in chunks of 15 to respect Firestore rate limits
+    const allCards = this.dataset.decks.flatMap((d) => d.cards);
+    for (let i = 0; i < allCards.length; i += 15) {
+      const chunk = allCards.slice(i, i + 15);
+      await Promise.all(
+        chunk.map(async (card) => {
+          const ok = await this.firestore.setDoc(
+            CARDS_COLLECTION,
+            card.id,
+            {
+              id: card.id,
+              deckId: card.deckId,
+              order: card.order,
+              question: card.question,
+              whatIsIt: card.whatIsIt,
+              whyWeUseIt: card.whyWeUseIt,
+              practiceMarkdown: card.practiceMarkdown,
+              interviewAnswer: card.interviewAnswer,
+              isCustom: Boolean(card.isCustom),
+              updatedAt: new Date().toISOString(),
+            },
+            idToken,
+          );
+          if (ok) cardsSeeded += 1;
+        }),
+      );
+    }
+
+    // Seed glossary summary doc per deck (compact, fast)
+    await Promise.all(
+      this.dataset.decks.map(async (deck) => {
+        const ok = await this.firestore.setDoc(
+          GLOSSARY_COLLECTION,
+          deck.id,
+          {
+            deckId: deck.id,
+            deckTitle: deck.title,
+            category: deck.category,
+            terms: deck.glossary,
+            updatedAt: new Date().toISOString(),
+          },
+          idToken,
+        );
+        if (ok) glossarySeeded += deck.glossary.length;
+      }),
+    );
+
+    this.firestoreSynced = decksSeeded > 0;
+    return { decksSeeded, cardsSeeded, glossarySeeded };
+  }
+
+  private computeDistribution(
+    cards: RawFlashcard[],
+    userCards: Record<string, { confidence: 1 | 2 | 3 | 4 | 5 }>,
+  ) {
     const distribution: ConfidenceDistribution = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
     let scoreSum = 0;
     let studiedCount = 0;
@@ -99,8 +258,9 @@ export class DecksService {
     };
   }
 
-  getOverviewForUser(uid: string) {
-    const userState = this.progressService.getUserProgress(uid);
+  async getOverviewForUser(uid: string, idToken?: string, meta?: { email?: string; name?: string }) {
+    await this.ensureFirestoreSynced(idToken);
+    const userState = await this.progressService.getUserProgress(uid, idToken, meta);
     const allCards = this.dataset.decks.flatMap((d) => d.cards);
     const overall = this.computeDistribution(allCards, userState.cards);
 
@@ -113,7 +273,7 @@ export class DecksService {
         category: deck.category,
         accent: deck.accent,
         description: deck.description,
-        cardCount: deck.cardCount,
+        cardCount: deck.cards.length,
         glossaryCount: deck.glossaryCount,
         ...stats,
       };
@@ -123,7 +283,7 @@ export class DecksService {
       classTitle: this.dataset.classTitle,
       classSubtitle: this.dataset.classSubtitle,
       totalDecks: this.dataset.totalDecks,
-      totalCards: this.dataset.totalCards,
+      totalCards: allCards.length,
       totalGlossaryTerms: this.dataset.totalGlossaryTerms,
       overallMasteryPercent: overall.masteryPercent,
       overallDistribution: overall.distribution,
@@ -131,12 +291,13 @@ export class DecksService {
       masteredCount: overall.masteredCount,
       totalReviews: userState.totalReviews,
       streakDays: this.progressService.computeStreakDays(userState.studyDays),
+      firestoreSynced: this.firestoreSynced,
       decks,
     };
   }
 
-  getSummaryForUser(uid: string) {
-    const overview = this.getOverviewForUser(uid);
+  async getSummaryForUser(uid: string, idToken?: string) {
+    const overview = await this.getOverviewForUser(uid, idToken);
     return {
       overallMasteryPercent: overview.overallMasteryPercent,
       overallDistribution: overview.overallDistribution,
@@ -148,8 +309,9 @@ export class DecksService {
     };
   }
 
-  getStudySession(uid: string, deckId: string, roundSize = 10) {
-    const userState = this.progressService.getUserProgress(uid);
+  async getStudySession(uid: string, deckId: string, roundSize = 10, idToken?: string) {
+    await this.ensureFirestoreSynced(idToken);
+    const userState = await this.progressService.getUserProgress(uid, idToken);
     let sourceCards: RawFlashcard[];
     let title: string;
     let subtitle: string;
@@ -173,8 +335,6 @@ export class DecksService {
 
     const deckTitleById = new Map(this.dataset.decks.map((d) => [d.id, d.title]));
 
-    // Brainscape Confidence-Based Repetition priority:
-    // Priority weight: confidence 1 (highest priority) -> 0 (unseen) -> 2 -> 3 -> 4 -> 5 (mastered)
     const priorityRank: Record<ConfidenceLevel, number> = {
       1: 0,
       0: 1,
@@ -218,6 +378,92 @@ export class DecksService {
       distribution: stats.distribution,
       cards: enriched.slice(0, limit),
     };
+  }
+
+  async listCards(search?: string, deckId?: string, idToken?: string) {
+    await this.ensureFirestoreSynced(idToken);
+    const deckTitleById = new Map(this.dataset.decks.map((d) => [d.id, d.title]));
+    let cards = this.dataset.decks.flatMap((d) =>
+      d.cards.map((c) => ({ ...c, deckTitle: deckTitleById.get(c.deckId) || c.deckId })),
+    );
+
+    if (deckId && deckId !== 'all') {
+      cards = cards.filter((c) => c.deckId === deckId);
+    }
+    if (search && search.trim()) {
+      const q = search.trim().toLowerCase();
+      cards = cards.filter(
+        (c) =>
+          c.question.toLowerCase().includes(q) ||
+          c.whatIsIt.toLowerCase().includes(q) ||
+          c.interviewAnswer.toLowerCase().includes(q),
+      );
+    }
+    return {
+      total: cards.length,
+      cards,
+      decks: this.dataset.decks.map((d) => ({ id: d.id, title: d.title, order: d.order })),
+    };
+  }
+
+  async createCard(dto: CreateCardDto, authorEmail: string, idToken?: string) {
+    const deck = this.dataset.decks.find((d) => d.id === dto.deckId);
+    if (!deck) {
+      throw new NotFoundException(`Deck "${dto.deckId}" not found.`);
+    }
+
+    const slug = dto.question
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .slice(0, 48);
+    const id = `${dto.deckId}__custom-${slug}-${Date.now().toString(36)}`;
+
+    const card: RawFlashcard = {
+      id,
+      deckId: dto.deckId,
+      order: deck.cards.length + 1,
+      question: dto.question.trim(),
+      whatIsIt: dto.whatIsIt.trim(),
+      whyWeUseIt: dto.whyWeUseIt.trim(),
+      practiceMarkdown: (dto.practiceMarkdown || '').trim(),
+      interviewAnswer: dto.interviewAnswer.trim(),
+      rawMarkdown: '',
+      isCustom: true,
+      createdBy: authorEmail,
+    };
+
+    deck.cards.push(card);
+    deck.cardCount = deck.cards.length;
+    this.dataset.totalCards = this.dataset.decks.reduce((sum, d) => sum + d.cards.length, 0);
+
+    const syncedToFirestore = await this.firestore.setDoc(
+      CARDS_COLLECTION,
+      card.id,
+      {
+        ...card,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+      idToken,
+    );
+
+    return { card, syncedToFirestore };
+  }
+
+  async deleteCard(cardId: string, idToken?: string) {
+    for (const deck of this.dataset.decks) {
+      const idx = deck.cards.findIndex((c) => c.id === cardId);
+      if (idx !== -1) {
+        deck.cards.splice(idx, 1);
+        deck.cardCount = deck.cards.length;
+        this.dataset.totalCards = this.dataset.decks.reduce((sum, d) => sum + d.cards.length, 0);
+        const syncedToFirestore = await this.firestore.deleteDoc(CARDS_COLLECTION, cardId, idToken);
+        return { deleted: true, cardId, syncedToFirestore };
+      }
+    }
+    throw new NotFoundException(`Card "${cardId}" not found.`);
   }
 
   getGlossary(search?: string, deckId?: string) {

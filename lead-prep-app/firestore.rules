@@ -1,0 +1,317 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (LeadScape — EPAM Lead Prep)
+// ===============================================================
+//
+// All LeadScape collections use the `leadPrep*` prefix to stay isolated
+// within the shared Firebase project (`aurora-arena-poc`).
+//
+// Collection: leadPrepUsers
+// Document ID: {uid} (Firebase Auth UID)
+// Fields:
+//   - uid: string (optional, immutable, must equal {uid})
+//   - email: string (optional, valid email <= 254 chars, must match auth token email)
+//   - name: string (optional, <= 120 chars)
+//   - cards: map (required, <= 2000 entries; maps cardId -> progress record or confidence)
+//   - studyDays: list (required, <= 5000 entries; ISO YYYY-MM-DD strings)
+//   - totalReviews: int (required, 0..10000000)
+//   - updatedAt: string (required, ISO 8601 date string <= 64 chars)
+//
+// Collection: leadPrepDecks
+// Document ID: {deckId}
+// Fields:
+//   - id: string (required, immutable, must equal {deckId}, 1..128 chars)
+//   - order: int (required, 0..1000)
+//   - title: string (required, 1..200 chars)
+//   - category: string (required, 1..120 chars)
+//   - accent: string (required, 1..32 chars)
+//   - description: string (required, 0..2000 chars)
+//   - cardCount: int (required, 0..5000)
+//   - glossaryCount: int (required, 0..5000)
+//   - updatedAt: string (required, ISO 8601 date string <= 64 chars)
+//
+// Collection: leadPrepCards
+// Document ID: {cardId}
+// Fields:
+//   - id: string (required, immutable, must equal {cardId}, 1..200 chars)
+//   - deckId: string (required, 1..128 chars)
+//   - order: int (required, 0..10000)
+//   - question: string (required, 3..500 chars)
+//   - whatIsIt: string (required, 1..8000 chars)
+//   - whyWeUseIt: string (required, 1..4000 chars)
+//   - practiceMarkdown: string (required, 0..12000 chars)
+//   - interviewAnswer: string (required, 1..4000 chars)
+//   - rawMarkdown: string (optional, 0..16000 chars)
+//   - isCustom: bool (required, immutable after creation)
+//   - createdBy: string (optional, immutable, valid email <= 254 chars)
+//   - createdAt: string (optional, immutable, ISO 8601 date string <= 64 chars)
+//   - updatedAt: string (required, ISO 8601 date string <= 64 chars)
+//
+// Collection: leadPrepGlossary
+// Document ID: {deckId}
+// Fields:
+//   - deckId: string (required, immutable, must equal {deckId}, 1..128 chars)
+//   - deckTitle: string (required, 1..200 chars)
+//   - category: string (required, 1..120 chars)
+//   - terms: list (required, <= 200 glossary entries)
+//   - updatedAt: string (required, ISO 8601 date string <= 64 chars)
+//
+// Collection: leadPrepWhitelist
+// Document ID: {email} (lowercase email address)
+// Fields:
+//   - email: string (required, immutable, valid email matching {email})
+//   - addedBy: string (optional, immutable, valid email)
+//   - addedAt: string (optional, immutable, ISO 8601 date string <= 64 chars)
+//   - updatedAt: string (optional, ISO 8601 date string <= 64 chars)
+//   - note: string (optional, <= 500 chars)
+//   - active: bool (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isAuthenticated() &&
+             request.auth.token.email is string &&
+             request.auth.token.email_verified == true;
+    }
+
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() &&
+             userEmail() == 'rustam.levkovsky@gmail.com';
+    }
+
+    function isWhitelisted() {
+      return isVerifiedUser() && (
+        userEmail() in [
+          'rustam.levkovsky@gmail.com',
+          'alexandragubar@gmail.com'
+        ] ||
+        exists(/databases/$(database)/documents/leadPrepWhitelist/$(userEmail()))
+      );
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             !('uid' in resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+             dateStr.size() <= 64 &&
+             dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUserProgress(data, userId) {
+      return hasOnlyAllowedFields([
+               'uid', 'email', 'name', 'cards', 'studyDays', 'totalReviews', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'cards', 'studyDays', 'totalReviews', 'updatedAt'
+             ]) &&
+             (!('uid' in data) || (data.uid is string && data.uid == userId)) &&
+             (!('email' in data) || (isValidEmail(data.email) && data.email.lower() == userEmail())) &&
+             (!('name' in data) || (data.name is string && data.name.size() <= 120)) &&
+             data.cards is map && data.cards.size() <= 2000 &&
+             isValidList(data.studyDays, 5000) &&
+             data.totalReviews is int && data.totalReviews >= 0 && data.totalReviews <= 10000000 &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidDeck(data, deckId) {
+      return hasOnlyAllowedFields([
+               'id', 'order', 'title', 'category', 'accent',
+               'description', 'cardCount', 'glossaryCount', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'id', 'order', 'title', 'category', 'accent',
+               'description', 'cardCount', 'glossaryCount', 'updatedAt'
+             ]) &&
+             data.id is string && data.id == deckId && data.id.size() >= 1 && data.id.size() <= 128 &&
+             data.order is int && data.order >= 0 && data.order <= 1000 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 120 &&
+             data.accent is string && data.accent.size() >= 1 && data.accent.size() <= 32 &&
+             data.description is string && data.description.size() <= 2000 &&
+             data.cardCount is int && data.cardCount >= 0 && data.cardCount <= 5000 &&
+             data.glossaryCount is int && data.glossaryCount >= 0 && data.glossaryCount <= 5000 &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidCard(data, cardId) {
+      return hasOnlyAllowedFields([
+               'id', 'deckId', 'order', 'question', 'whatIsIt', 'whyWeUseIt',
+               'practiceMarkdown', 'interviewAnswer', 'rawMarkdown',
+               'isCustom', 'createdBy', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'id', 'deckId', 'order', 'question', 'whatIsIt', 'whyWeUseIt',
+               'practiceMarkdown', 'interviewAnswer', 'isCustom', 'updatedAt'
+             ]) &&
+             data.id is string && data.id == cardId && data.id.size() >= 1 && data.id.size() <= 200 &&
+             data.deckId is string && data.deckId.size() >= 1 && data.deckId.size() <= 128 &&
+             data.order is int && data.order >= 0 && data.order <= 10000 &&
+             data.question is string && data.question.size() >= 3 && data.question.size() <= 500 &&
+             data.whatIsIt is string && data.whatIsIt.size() >= 1 && data.whatIsIt.size() <= 8000 &&
+             data.whyWeUseIt is string && data.whyWeUseIt.size() >= 1 && data.whyWeUseIt.size() <= 4000 &&
+             data.practiceMarkdown is string && data.practiceMarkdown.size() <= 12000 &&
+             data.interviewAnswer is string && data.interviewAnswer.size() >= 1 && data.interviewAnswer.size() <= 4000 &&
+             (!('rawMarkdown' in data) || (data.rawMarkdown is string && data.rawMarkdown.size() <= 16000)) &&
+             data.isCustom is bool &&
+             (!('createdBy' in data) || isValidEmail(data.createdBy)) &&
+             (!('createdAt' in data) || isValidDateString(data.createdAt)) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidGlossary(data, deckId) {
+      return hasOnlyAllowedFields([
+               'deckId', 'deckTitle', 'category', 'terms', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'deckId', 'deckTitle', 'category', 'terms', 'updatedAt'
+             ]) &&
+             data.deckId is string && data.deckId == deckId && data.deckId.size() >= 1 && data.deckId.size() <= 128 &&
+             data.deckTitle is string && data.deckTitle.size() >= 1 && data.deckTitle.size() <= 200 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 120 &&
+             isValidList(data.terms, 200) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidWhitelistEntry(data, emailDocId) {
+      return hasOnlyAllowedFields([
+               'email', 'addedBy', 'addedAt', 'updatedAt', 'note', 'active'
+             ]) &&
+             hasRequiredFields(['email']) &&
+             isValidEmail(data.email) &&
+             data.email.lower() == emailDocId.lower() &&
+             (!('addedBy' in data) || isValidEmail(data.addedBy)) &&
+             (!('addedAt' in data) || isValidDateString(data.addedAt)) &&
+             (!('updatedAt' in data) || isValidDateString(data.updatedAt)) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+             (!('active' in data) || data.active is bool);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Individual user study progress (strictly private to the verified whitelisted owner)
+    match /leadPrepUsers/{uid} {
+      allow read: if isOwner(uid) && isWhitelisted();
+      allow create: if isOwner(uid) &&
+                       isWhitelisted() &&
+                       uidUnchanged() &&
+                       isValidUserProgress(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+                       isWhitelisted() &&
+                       uidNotModified() &&
+                       isValidUserProgress(request.resource.data, uid);
+      allow delete: if isAdmin();
+    }
+
+    // Study deck metadata (readable and seedable/updatable by whitelisted users)
+    match /leadPrepDecks/{deckId} {
+      allow read: if isWhitelisted();
+      allow create: if isWhitelisted() &&
+                       isValidDeck(request.resource.data, deckId);
+      allow update: if isWhitelisted() &&
+                       isValidDeck(request.resource.data, deckId) &&
+                       areImmutableFieldsUnchanged(['id']);
+      allow delete: if isAdmin();
+    }
+
+    // Flashcards & interview questions (whitelisted users can read/seed/create/update; delete restricted to custom cards or admin)
+    match /leadPrepCards/{cardId} {
+      allow read: if isWhitelisted();
+      allow create: if isWhitelisted() &&
+                       isValidCard(request.resource.data, cardId) &&
+                       (!('createdBy' in request.resource.data) ||
+                        request.resource.data.createdBy.lower() == userEmail() ||
+                        isAdmin());
+      allow update: if isWhitelisted() &&
+                       isValidCard(request.resource.data, cardId) &&
+                       areImmutableFieldsUnchanged(['id', 'isCustom', 'createdBy', 'createdAt']);
+      allow delete: if isWhitelisted() &&
+                       (resource.data.isCustom == true || isAdmin());
+    }
+
+    // Glossary terms per deck (readable and seedable/updatable by whitelisted users)
+    match /leadPrepGlossary/{deckId} {
+      allow read: if isWhitelisted();
+      allow create: if isWhitelisted() &&
+                       isValidGlossary(request.resource.data, deckId);
+      allow update: if isWhitelisted() &&
+                       isValidGlossary(request.resource.data, deckId) &&
+                       areImmutableFieldsUnchanged(['deckId']);
+      allow delete: if isAdmin();
+    }
+
+    // Whitelist registry (verified users can check only their own email doc; admin manages all entries)
+    match /leadPrepWhitelist/{email} {
+      allow get: if isAdmin() ||
+                    (isVerifiedUser() && userEmail() == email.lower());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+                       isValidWhitelistEntry(request.resource.data, email);
+      allow update: if isAdmin() &&
+                       isValidWhitelistEntry(request.resource.data, email) &&
+                       areImmutableFieldsUnchanged(['email', 'addedBy', 'addedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny-all fallback for any unspecified path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

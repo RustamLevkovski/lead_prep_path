@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { FirestoreDbService } from '../firebase/firestore-db.service';
 
 export type ConfidenceLevel = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -14,6 +15,9 @@ export interface CardProgressRecord {
 }
 
 export interface UserProgressState {
+  uid?: string;
+  email?: string;
+  name?: string;
   cards: Record<string, CardProgressRecord>;
   studyDays: string[];
   totalReviews: number;
@@ -24,13 +28,15 @@ interface ProgressStoreFile {
   users: Record<string, UserProgressState>;
 }
 
+const USERS_COLLECTION = 'leadPrepUsers';
+
 // Brainscape-inspired spaced repetition intervals per 1-5 confidence level (in minutes)
 const INTERVAL_MINUTES: Record<1 | 2 | 3 | 4 | 5, number> = {
-  1: 2,          // Review again almost immediately
-  2: 15,         // 15 minutes
-  3: 60 * 12,    // 12 hours
-  4: 60 * 72,    // 3 days
-  5: 60 * 24 * 14, // 14 days (Mastered)
+  1: 2,
+  2: 15,
+  3: 60 * 12,
+  4: 60 * 72,
+  5: 60 * 24 * 14,
 };
 
 @Injectable()
@@ -38,12 +44,13 @@ export class ProgressService {
   private readonly logger = new Logger(ProgressService.name);
   private readonly storePath = path.resolve(process.cwd(), 'data', 'progress-store.json');
   private store: ProgressStoreFile;
+  private readonly loadedFromCloud = new Set<string>();
 
-  constructor() {
-    this.store = this.loadStore();
+  constructor(private readonly firestore: FirestoreDbService) {
+    this.store = this.loadLocalStore();
   }
 
-  private loadStore(): ProgressStoreFile {
+  private loadLocalStore(): ProgressStoreFile {
     try {
       if (fs.existsSync(this.storePath)) {
         const raw = fs.readFileSync(this.storePath, 'utf8');
@@ -53,35 +60,71 @@ export class ProgressService {
         }
       }
     } catch (err) {
-      this.logger.warn(`Failed to read progress store, starting fresh: ${String(err)}`);
+      this.logger.warn(`Failed to read local progress cache: ${String(err)}`);
     }
     return { users: {} };
   }
 
-  private persist(): void {
-    fs.mkdirSync(path.dirname(this.storePath), { recursive: true });
-    fs.writeFileSync(this.storePath, JSON.stringify(this.store, null, 2), 'utf8');
+  private persistLocal(): void {
+    try {
+      fs.mkdirSync(path.dirname(this.storePath), { recursive: true });
+      fs.writeFileSync(this.storePath, JSON.stringify(this.store, null, 2), 'utf8');
+    } catch {
+      // Ignore ephemeral disk errors in serverless environments
+    }
   }
 
-  getUserProgress(uid: string): UserProgressState {
+  async getUserProgress(
+    uid: string,
+    idToken?: string,
+    meta?: { email?: string; name?: string },
+  ): Promise<UserProgressState> {
+    if (!this.loadedFromCloud.has(uid)) {
+      const remote = await this.firestore.getDoc<UserProgressState>(USERS_COLLECTION, uid, idToken);
+      if (remote) {
+        this.store.users[uid] = {
+          uid,
+          email: remote.email || meta?.email,
+          name: remote.name || meta?.name,
+          cards: (remote.cards as Record<string, CardProgressRecord>) || {},
+          studyDays: Array.isArray(remote.studyDays) ? remote.studyDays : [],
+          totalReviews: Number(remote.totalReviews || 0),
+          updatedAt: remote.updatedAt || new Date().toISOString(),
+        };
+        this.loadedFromCloud.add(uid);
+        this.persistLocal();
+      }
+    }
+
     if (!this.store.users[uid]) {
       this.store.users[uid] = {
+        uid,
+        email: meta?.email,
+        name: meta?.name,
         cards: {},
         studyDays: [],
         totalReviews: 0,
         updatedAt: new Date().toISOString(),
       };
     }
+
     return this.store.users[uid];
   }
 
-  rateCard(
+  async rateCard(
     uid: string,
     cardId: string,
     deckId: string,
     confidence: 1 | 2 | 3 | 4 | 5,
-  ): { record: CardProgressRecord; previousConfidence: ConfidenceLevel; delta: number } {
-    const userState = this.getUserProgress(uid);
+    idToken?: string,
+    meta?: { email?: string; name?: string },
+  ): Promise<{
+    record: CardProgressRecord;
+    previousConfidence: ConfidenceLevel;
+    delta: number;
+    syncedToFirestore: boolean;
+  }> {
+    const userState = await this.getUserProgress(uid, idToken, meta);
     const existing = userState.cards[cardId];
     const previousConfidence: ConfidenceLevel = existing ? existing.confidence : 0;
 
@@ -98,6 +141,9 @@ export class ProgressService {
       nextReviewAt: nextReview.toISOString(),
     };
 
+    userState.uid = uid;
+    if (meta?.email) userState.email = meta.email;
+    if (meta?.name) userState.name = meta.name;
     userState.cards[cardId] = record;
     userState.totalReviews += 1;
     userState.updatedAt = now.toISOString();
@@ -106,17 +152,31 @@ export class ProgressService {
       userState.studyDays.sort();
     }
 
-    this.persist();
+    this.persistLocal();
+    const syncedToFirestore = await this.firestore.setDoc(
+      USERS_COLLECTION,
+      uid,
+      userState as unknown as Record<string, unknown>,
+      idToken,
+    );
+    if (syncedToFirestore) {
+      this.loadedFromCloud.add(uid);
+    }
 
     return {
       record,
       previousConfidence,
       delta: confidence - previousConfidence,
+      syncedToFirestore,
     };
   }
 
-  resetDeckProgress(uid: string, deckId: string): { removed: number } {
-    const userState = this.getUserProgress(uid);
+  async resetDeckProgress(
+    uid: string,
+    deckId: string,
+    idToken?: string,
+  ): Promise<{ removed: number; syncedToFirestore: boolean }> {
+    const userState = await this.getUserProgress(uid, idToken);
     let removed = 0;
     for (const [cardId, rec] of Object.entries(userState.cards)) {
       if (rec.deckId === deckId) {
@@ -125,8 +185,14 @@ export class ProgressService {
       }
     }
     userState.updatedAt = new Date().toISOString();
-    this.persist();
-    return { removed };
+    this.persistLocal();
+    const syncedToFirestore = await this.firestore.setDoc(
+      USERS_COLLECTION,
+      uid,
+      userState as unknown as Record<string, unknown>,
+      idToken,
+    );
+    return { removed, syncedToFirestore };
   }
 
   computeStreakDays(studyDays: string[]): number {

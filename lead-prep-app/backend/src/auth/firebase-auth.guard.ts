@@ -16,6 +16,7 @@ export class FirebaseAuthGuard implements CanActivate {
     const token = authHeader.slice(7).trim();
     const user = await this.firebaseTokenService.verifyIdToken(token);
     request.user = user;
+    request.idToken = token;
     return true;
   }
 }

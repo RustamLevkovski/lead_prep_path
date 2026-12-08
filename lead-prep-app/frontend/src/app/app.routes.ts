@@ -24,6 +24,11 @@ export const routes: Routes = [
       import('./pages/glossary/glossary.component').then((m) => m.GlossaryComponent),
   },
   {
+    path: 'cards',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/cards/cards.component').then((m) => m.CardsBankComponent),
+  },
+  {
     path: 'whitelist',
     canActivate: [authGuard],
     loadComponent: () =>

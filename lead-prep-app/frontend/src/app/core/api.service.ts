@@ -43,6 +43,65 @@ export class ApiService {
     return this.http.get<GlossaryResponse>('/api/glossary', { params });
   }
 
+  listCards(q = '', deckId = 'all'): Observable<{
+    total: number;
+    cards: Array<{
+      id: string;
+      deckId: string;
+      deckTitle: string;
+      question: string;
+      whatIsIt: string;
+      whyWeUseIt: string;
+      interviewAnswer: string;
+      isCustom?: boolean;
+      createdBy?: string;
+    }>;
+    decks: Array<{ id: string; title: string; order: number }>;
+  }> {
+    let params = new HttpParams();
+    if (q.trim()) params = params.set('q', q.trim());
+    if (deckId && deckId !== 'all') params = params.set('deckId', deckId);
+    return this.http.get<{
+      total: number;
+      cards: Array<{
+        id: string;
+        deckId: string;
+        deckTitle: string;
+        question: string;
+        whatIsIt: string;
+        whyWeUseIt: string;
+        interviewAnswer: string;
+        isCustom?: boolean;
+        createdBy?: string;
+      }>;
+      decks: Array<{ id: string; title: string; order: number }>;
+    }>('/api/cards', { params });
+  }
+
+  createCard(payload: {
+    deckId: string;
+    question: string;
+    whatIsIt: string;
+    whyWeUseIt: string;
+    practiceMarkdown?: string;
+    interviewAnswer: string;
+  }): Observable<{ card: { id: string }; syncedToFirestore: boolean }> {
+    return this.http.post<{ card: { id: string }; syncedToFirestore: boolean }>('/api/cards', payload);
+  }
+
+  deleteCard(cardId: string): Observable<{ deleted: boolean; syncedToFirestore: boolean }> {
+    return this.http.delete<{ deleted: boolean; syncedToFirestore: boolean }>(
+      `/api/cards/${encodeURIComponent(cardId)}`,
+    );
+  }
+
+  seedFirestore(): Observable<{ decksSeeded: number; cardsSeeded: number; glossarySeeded: number }> {
+    return this.http.post<{ decksSeeded: number; cardsSeeded: number; glossarySeeded: number }>(
+      '/api/decks/seed',
+      {},
+    );
+  }
+
   getWhitelist(): Observable<{ entries: WhitelistEntry[] }> {
     return this.http.get<{ entries: WhitelistEntry[] }>('/api/auth/whitelist');
   }
