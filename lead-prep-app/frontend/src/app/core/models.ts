@@ -191,6 +191,34 @@ export interface QuizSubmitResponse {
   syncedToFirestore: boolean;
 }
 
+export interface ReaderTopic {
+  id: string;
+  order: number;
+  title: string;
+  whatIsIt: string;
+  whyWeUseIt: string;
+  practiceMarkdown: string;
+  interviewAnswer: string;
+}
+
+export interface ReaderChapter {
+  id: string;
+  order: number;
+  title: string;
+  category: string;
+  accent: string;
+  description: string;
+  glossary: Array<{ term: string; definition: string }>;
+  topics: ReaderTopic[];
+}
+
+export interface ReaderLibraryResponse {
+  classTitle: string;
+  totalChapters: number;
+  totalTopics: number;
+  chapters: ReaderChapter[];
+}
+
 export const CONFIDENCE_META: Record<
   1 | 2 | 3 | 4 | 5,
   { label: string; shortLabel: string; color: string; bg: string; text: string }

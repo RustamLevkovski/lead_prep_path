@@ -8,6 +8,7 @@ import {
   QuizStartResponse,
   QuizSubmitResponse,
   RateCardResponse,
+  ReaderLibraryResponse,
   StudySessionResponse,
   WhitelistEntry,
 } from './models';
@@ -134,5 +135,9 @@ export class ApiService {
     answers: Array<{ questionId: string; selectedIndex: number }>;
   }): Observable<QuizSubmitResponse> {
     return this.http.post<QuizSubmitResponse>('/api/quiz/submit', payload);
+  }
+
+  getReaderLibrary(): Observable<ReaderLibraryResponse> {
+    return this.http.get<ReaderLibraryResponse>('/api/reader');
   }
 }

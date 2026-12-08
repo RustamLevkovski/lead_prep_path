@@ -69,4 +69,9 @@ export class DecksController {
   getGlossary(@Query('q') search?: string, @Query('deckId') deckId?: string) {
     return this.decksService.getGlossary(search, deckId);
   }
+
+  @Get('reader')
+  getReaderLibrary() {
+    return this.decksService.getReaderLibrary();
+  }
 }

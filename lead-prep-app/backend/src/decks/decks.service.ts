@@ -486,4 +486,30 @@ export class DecksService {
       decks: this.dataset.decks.map((d) => ({ id: d.id, title: d.title, order: d.order })),
     };
   }
+
+  getReaderLibrary() {
+    return {
+      classTitle: this.dataset.classTitle,
+      totalChapters: this.dataset.decks.length,
+      totalTopics: this.dataset.decks.reduce((sum, d) => sum + d.cards.length, 0),
+      chapters: this.dataset.decks.map((d) => ({
+        id: d.id,
+        order: d.order,
+        title: d.title,
+        category: d.category,
+        accent: d.accent,
+        description: d.description,
+        glossary: d.glossary,
+        topics: d.cards.map((c) => ({
+          id: c.id,
+          order: c.order,
+          title: c.question,
+          whatIsIt: c.whatIsIt,
+          whyWeUseIt: c.whyWeUseIt,
+          practiceMarkdown: c.practiceMarkdown,
+          interviewAnswer: c.interviewAnswer,
+        })),
+      })),
+    };
+  }
 }

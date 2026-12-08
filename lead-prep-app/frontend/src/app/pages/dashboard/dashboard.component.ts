@@ -216,15 +216,23 @@ import { ClassOverview, ConfidenceDistribution, DeckSummary } from '../../core/m
                   </div>
                 </div>
 
-                <a
-                  [routerLink]="['/study', deck.id]"
-                  class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#00A8E8] hover:bg-[#0090C8] text-white font-bold text-xs shadow-sm transition"
-                >
-                  Study
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </a>
+                <div class="flex items-center gap-2">
+                  <a
+                    [routerLink]="['/reader', deck.id]"
+                    class="inline-flex items-center px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1A2B49] font-bold text-xs transition"
+                  >
+                    Read
+                  </a>
+                  <a
+                    [routerLink]="['/study', deck.id]"
+                    class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#00A8E8] hover:bg-[#0090C8] text-white font-bold text-xs shadow-sm transition"
+                  >
+                    Study
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </article>
           }
