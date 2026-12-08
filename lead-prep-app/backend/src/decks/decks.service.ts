@@ -63,7 +63,9 @@ export class DecksService {
   constructor(private readonly progressService: ProgressService) {
     const candidates = [
       path.resolve(__dirname, '..', 'data', 'decks.generated.json'),
+      path.resolve(__dirname, '..', '..', 'src', 'data', 'decks.generated.json'),
       path.resolve(process.cwd(), 'src', 'data', 'decks.generated.json'),
+      path.resolve(process.cwd(), 'backend', 'src', 'data', 'decks.generated.json'),
     ];
     const found = candidates.find((p) => fs.existsSync(p));
     if (!found) {

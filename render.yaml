@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: lead-prep-path
+    runtime: node
+    plan: free
+    rootDir: lead-prep-app
+    buildCommand: npm --prefix backend install && npm --prefix backend run build && npm --prefix frontend install && npm --prefix frontend run build
+    startCommand: node backend/dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: aurora-arena-poc
+      - key: ALLOWED_EMAILS
+        value: rustam.levkovsky@gmail.com
+      - key: ADMIN_EMAILS
+        value: rustam.levkovsky@gmail.com
