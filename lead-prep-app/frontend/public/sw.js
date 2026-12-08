@@ -1,4 +1,4 @@
-const CACHE_NAME = 'leadscape-shell-v3';
+const CACHE_NAME = 'leadscape-shell-v4';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -19,10 +19,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Never intercept API or Firebase auth/firestore requests
+  // Never intercept API, Firebase Auth redirect handler, or cross-origin requests
   if (
     event.request.method !== 'GET' ||
     url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/__/auth') ||
+    url.pathname.startsWith('/__/firebase') ||
     url.origin !== self.location.origin
   ) {
     return;

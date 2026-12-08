@@ -40,6 +40,42 @@ async function bootstrap() {
     }),
   );
 
+  const expressApp = app.getHttpAdapter().getInstance();
+  const firebaseProjectId = process.env.FIREBASE_PROJECT_ID || 'lead-path';
+
+  // Same-origin reverse proxy for Firebase Auth (/__/auth/* and /__/firebase/*)
+  // Required for iOS Safari & iOS PWA signInWithRedirect (avoids third-party cookie / ITP blocking)
+  expressApp.use(['/__/auth', '/__/firebase'], async (req: Request, res: Response) => {
+    try {
+      const targetUrl = `https://${firebaseProjectId}.firebaseapp.com${req.originalUrl}`;
+      const forwardHeaders: Record<string, string> = {};
+      for (const [key, value] of Object.entries(req.headers)) {
+        const lower = key.toLowerCase();
+        if (['host', 'connection', 'content-length', 'accept-encoding'].includes(lower)) continue;
+        if (typeof value === 'string') forwardHeaders[key] = value;
+        else if (Array.isArray(value)) forwardHeaders[key] = value.join(', ');
+      }
+
+      const upstream = await fetch(targetUrl, {
+        method: req.method,
+        headers: forwardHeaders,
+        redirect: 'manual',
+      });
+
+      res.status(upstream.status);
+      upstream.headers.forEach((value, key) => {
+        const lower = key.toLowerCase();
+        if (['content-encoding', 'transfer-encoding', 'connection'].includes(lower)) return;
+        res.setHeader(key, value);
+      });
+
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      res.send(buf);
+    } catch (err) {
+      res.status(502).send(`Firebase Auth proxy error: ${err instanceof Error ? err.message : 'failed'}`);
+    }
+  });
+
   // In production (e.g. Render Web Service), serve the built Angular SPA from the same origin
   const spaCandidates = [
     path.resolve(__dirname, '..', '..', 'frontend', 'dist', 'lead-prep-frontend', 'browser'),
@@ -48,10 +84,14 @@ async function bootstrap() {
   const spaDir = spaCandidates.find((dir) => fs.existsSync(path.join(dir, 'index.html')));
 
   if (spaDir) {
-    const expressApp = app.getHttpAdapter().getInstance();
     expressApp.use(express.static(spaDir, { maxAge: '1h' }));
     expressApp.use((req: Request, res: Response, next: NextFunction) => {
-      if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      if (
+        req.method === 'GET' &&
+        !req.path.startsWith('/api') &&
+        !req.path.startsWith('/__/auth') &&
+        !req.path.startsWith('/__/firebase')
+      ) {
         return res.sendFile(path.join(spaDir, 'index.html'));
       }
       return next();

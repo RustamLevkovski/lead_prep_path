@@ -6,9 +6,13 @@ import {
   Auth,
   GoogleAuthProvider,
   User,
+  browserLocalPersistence,
   getAuth,
+  getRedirectResult,
   onAuthStateChanged,
+  setPersistence,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
 } from 'firebase/auth';
 import { firstValueFrom } from 'rxjs';
@@ -47,13 +51,39 @@ export class AuthService {
       this.readyResolve = resolve;
     });
 
+    void this.initAuth();
+  }
+
+  private async initAuth(): Promise<void> {
+    try {
+      await setPersistence(this.auth, browserLocalPersistence);
+    } catch {
+      // Fallback to default persistence if storage is restricted
+    }
+
+    // Complete pending iOS/mobile redirect sign-in if returning from Google OAuth
+    try {
+      const redirectResult = await getRedirectResult(this.auth);
+      if (redirectResult?.user) {
+        this.firebaseUser.set(redirectResult.user);
+        await this.verifyWhitelistWithBackend(redirectResult.user);
+        if (this.accessState() === 'authorized') {
+          await this.router.navigateByUrl('/');
+        }
+      }
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'Google Sign-In redirect failed. Please try again.';
+      this.errorMessage.set(message);
+    }
+
     onAuthStateChanged(this.auth, async (user) => {
       this.firebaseUser.set(user);
       if (!user) {
         this.profile.set(null);
         this.deniedEmail.set(null);
         this.accessState.set('unauthenticated');
-      } else {
+      } else if (this.accessState() !== 'authorized' || this.profile()?.uid !== user.uid) {
         await this.verifyWhitelistWithBackend(user);
       }
 
@@ -74,14 +104,42 @@ export class AuthService {
     return user.getIdToken(forceRefresh);
   }
 
+  private isIosOrStandaloneMobile(): boolean {
+    if (typeof navigator === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    const isIos =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(display-mode: standalone)').matches ||
+        Boolean((navigator as unknown as { standalone?: boolean }).standalone));
+    return isIos || isStandalone;
+  }
+
   async signInWithGoogle(): Promise<void> {
     this.busy.set(true);
     this.errorMessage.set(null);
     this.deniedEmail.set(null);
 
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    // On iOS Safari & iOS PWA, use first-party same-origin redirect flow (popups are blocked/unreliable on iOS)
+    if (this.isIosOrStandaloneMobile()) {
+      try {
+        await signInWithRedirect(this.auth, provider);
+        return;
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : 'Google Sign-In redirect failed. Please try again.';
+        this.errorMessage.set(message);
+        this.busy.set(false);
+        return;
+      }
+    }
+
     try {
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
       const cred = await signInWithPopup(this.auth, provider);
       await this.verifyWhitelistWithBackend(cred.user);
 
@@ -89,9 +147,24 @@ export class AuthService {
         await this.router.navigateByUrl('/');
       }
     } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : 'Google Sign-In failed. Please try again.';
-      this.errorMessage.set(message);
+      const code = (err as { code?: string } | null)?.code || '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        try {
+          await signInWithRedirect(this.auth, provider);
+          return;
+        } catch (redirectErr: unknown) {
+          this.errorMessage.set(
+            redirectErr instanceof Error ? redirectErr.message : 'Google Sign-In failed.',
+          );
+        }
+      } else {
+        const message =
+          err instanceof Error ? err.message : 'Google Sign-In failed. Please try again.';
+        this.errorMessage.set(message);
+      }
     } finally {
       this.busy.set(false);
     }
@@ -123,7 +196,7 @@ export class AuthService {
         this.accessState.set('denied');
       } else {
         this.errorMessage.set(
-          'Could not verify your session with the NestJS backend. Ensure the API server is running on port 3000.',
+          'Could not verify your session with the backend. Please try again in a moment.',
         );
         this.accessState.set('unauthenticated');
       }
