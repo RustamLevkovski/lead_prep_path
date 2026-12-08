@@ -157,8 +157,12 @@ interface SessionRatingLog {
                 </span>
               </div>
 
-              <!-- QUESTION FRONT -->
-              <div class="px-6 sm:px-8 py-8">
+              <!-- QUESTION FRONT (tap anywhere on front to reveal on mobile) -->
+              <div
+                class="px-5 sm:px-8 py-6 sm:py-8"
+                [class.cursor-pointer]="!revealed()"
+                (click)="!revealed() && reveal()"
+              >
                 <h1 class="text-xl sm:text-2xl font-extrabold text-[#1A2B49] leading-snug">
                   {{ card.question }}
                 </h1>
@@ -226,9 +230,9 @@ interface SessionRatingLog {
           }
         </div>
 
-        <!-- Fixed Bottom Brainscape 1-5 Confidence Rating Bar -->
+        <!-- Fixed Bottom Brainscape 1-5 Confidence Rating Bar (with iOS safe-area support) -->
         @if (!finished() && currentCard()) {
-          <div class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-4 py-3.5">
+          <div class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-3 sm:px-4 pt-3 pb-[calc(0.85rem+env(safe-area-inset-bottom))]">
             <div class="max-w-4xl mx-auto">
               @if (!revealed()) {
                 <button
