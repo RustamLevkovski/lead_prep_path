@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     rootDir: lead-prep-app
-    buildCommand: npm --prefix backend install && npm --prefix backend run build && npm --prefix frontend install && npm --prefix frontend run build
+    buildCommand: npm --prefix backend install --include=dev && npm --prefix backend run build && npm --prefix frontend install --include=dev && npm --prefix frontend run build
     startCommand: node backend/dist/main.js
     healthCheckPath: /api/health
     envVars:
