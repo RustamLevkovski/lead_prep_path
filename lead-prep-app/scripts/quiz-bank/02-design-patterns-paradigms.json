@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-02-001",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "In modular software design, how do High Cohesion and Low Coupling relate to one another?",
+    "options": [
+      "High Cohesion maximizes shared global variables, while Low Coupling merges all classes into one file",
+      "High Cohesion keeps closely related responsibilities focused inside a single module, while Low Coupling minimizes direct dependencies between modules",
+      "High Cohesion applies only to frontend CSS, while Low Coupling applies only to SQL joins",
+      "High Cohesion eliminates interfaces, while Low Coupling forbids dependency injection"
+    ],
+    "correctIndex": 1,
+    "explanation": "High Cohesion ensures a module's responsibilities belong tightly together, while Low Coupling minimizes inter-module dependencies so changes in one module do not ripple across the system."
+  },
+  {
+    "id": "q-02-002",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "What defines a Pure Function in Functional Programming?",
+    "options": [
+      "A function that always returns the same output for the same inputs and causes zero side effects",
+      "A function written without parameters that reads configuration from environment variables",
+      "A class method that mutates private fields on `this` before returning a value",
+      "An async function that writes audit logs to a database on every call"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pure function is deterministic (same inputs always yield the same output) and performs no observable side effects such as mutating arguments/globals or performing I/O."
+  },
+  {
+    "id": "q-02-003",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "What does Referential Transparency mean for an expression?",
+    "options": [
+      "It can be accessed by any subclass without encapsulation",
+      "It always logs its execution time to stdout",
+      "It uses weak references so the garbage collector can free memory early",
+      "It can be replaced directly by its evaluated value without changing program behavior"
+    ],
+    "correctIndex": 3,
+    "explanation": "Referential transparency holds when replacing an expression with its computed result leaves the program's behavior completely unchanged—enabled by pure functions and immutable data."
+  },
+  {
+    "id": "q-02-004",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "What is the key difference between Weak Immutability and Strong Immutability in JavaScript/TypeScript?",
+    "options": [
+      "Weak immutability uses `const` on arrays only, while Strong immutability uses `let`",
+      "Weak immutability forbids reading properties, while Strong immutability allows mutations inside closures",
+      "Weak (shallow) immutability freezes only top-level properties (e.g., `Object.freeze`), while Strong (deep) immutability prevents mutation at every nested level",
+      "Weak immutability applies only to primitives, while Strong immutability applies only to classes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shallow freezing such as `Object.freeze` only locks top-level properties, leaving nested objects mutable, whereas strong (deep) immutability prevents modifications across the entire object graph."
+  },
+  {
+    "id": "q-02-005",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "What does the Dependency Inversion Principle (DIP) state?",
+    "options": [
+      "Low-level database drivers should inherit directly from high-level UI controllers",
+      "High-level business modules and low-level implementation details must both depend on abstractions",
+      "Every class must depend on concrete implementations rather than interfaces",
+      "A class should never have more than one constructor parameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIP decouples policy from implementation details by requiring both high-level modules (e.g., `OrderService`) and low-level details (e.g., `SQLDataAccess`) to depend on shared abstractions (e.g., `IDataAccess`)."
+  },
+  {
+    "id": "q-02-006",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "Why does `Penguin` inheriting a flying `Bird.fly()` method violate the Liskov Substitution Principle (LSP)?",
+    "options": [
+      "Because `Penguin` cannot safely substitute for `Bird` wherever callers expect `fly()` to succeed without breaking expectations",
+      "Because `Penguin` uses too many constructor dependencies",
+      "Because `Bird` violates the DRY principle by defining a method",
+      "Because `Penguin` should use the Singleton pattern instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "LSP requires subtypes to be safely substitutable for their base types; forcing a flightless `Penguin` to inherit `Bird.fly()` breaks caller expectations when `Bird` is substituted."
+  },
+  {
+    "id": "q-02-007",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "Which three strict rules define the Redux state management pattern?",
+    "options": [
+      "Multiple mutable stores, direct DOM binding, and stateful reducers",
+      "Two-way data binding, inheritance hierarchies, and global setters",
+      "Eventual consistency, local server sessions, and imperative loops",
+      "Single Source of Truth, State is Read-Only (changed only via Actions), and Pure Reducers returning new immutable state"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redux refines Flux around one state tree (Single Source of Truth), read-only state modified solely by dispatched Actions, and pure Reducer functions that return new immutable state."
+  },
+  {
+    "id": "q-02-008",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "How does Declarative Programming contrast with Imperative Programming?",
+    "options": [
+      "Declarative programming runs only on servers, while Imperative programming runs only in browsers",
+      "Declarative programming requires mutable state, while Imperative programming forbids loops",
+      "Declarative programming describes what outcome you want (e.g., SQL, JSX, FP pipelines), while Imperative programming specifies step-by-step state mutations",
+      "Declarative programming avoids functions, while Imperative programming requires Lambda Calculus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Imperative code explicitly details how to compute step by step by mutating state, whereas declarative code expresses the desired outcome using abstractions like SQL, JSX, or functional pipelines."
+  },
+  {
+    "id": "q-02-009",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "What distinguishes Currying from Partial Application?",
+    "options": [
+      "Currying mutates global state, whereas Partial Application caches return values in a `Map`",
+      "Currying transforms `f(a, b, c)` into a chain of unary functions `f(a)(b)(c)`, whereas Partial Application fixes a subset of arguments upfront to produce a function with fewer parameters",
+      "Currying only works with async Promises, whereas Partial Application only works with classes",
+      "Currying combines multiple functions into one, whereas Partial Application splits a class into interfaces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Currying converts a multi-argument function into nested single-argument (unary) calls, while Partial Application binds one or more arguments early (e.g., via `.bind`) to create a specialized function."
+  },
+  {
+    "id": "q-02-010",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "plain",
+    "question": "Which set accurately lists the 4 core properties of the Actor Model (e.g., Akka, Erlang)?",
+    "options": [
+      "Concurrency, Isolation (private state, zero shared memory), Async Message Passing, and Sequential Mailbox Processing",
+      "Shared memory, mutex locks, synchronous RPC, and global mutable state",
+      "Two-way data binding, virtual DOM diffing, pure reducers, and synchronous dispatch",
+      "Single-threaded event loop, shared heap pointers, reflection proxies, and setter injection"
+    ],
+    "correctIndex": 0,
+    "explanation": "Actors run concurrently across threads/nodes, keep strictly isolated private state with zero shared memory, communicate via async messages, and process mailbox messages sequentially one at a time."
+  },
+  {
+    "id": "q-02-011",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "In GRASP, when should you choose Pure Fabrication (e.g., `UserRepository` or `LoggingService`) over Information Expert?",
+    "options": [
+      "Whenever a class needs to store mutable global state",
+      "Whenever you want to replace polymorphic classes with a large `switch` statement",
+      "Whenever a UI controller needs two-way data binding",
+      "When assigning a technical responsibility to a domain entity (Information Expert) would break High Cohesion and pollute domain logic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Information Expert places logic on the domain class holding the data, but when persistence or logging responsibilities would hurt a domain entity's cohesion, GRASP prescribes inventing a non-domain Pure Fabrication."
+  },
+  {
+    "id": "q-02-012",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "How do the GRASP principles of Indirection and Protected Variations work together in OOD?",
+    "options": [
+      "Indirection removes all interfaces, while Protected Variations exposes concrete subclasses",
+      "Indirection combines UI and database code, while Protected Variations duplicates logic across modules",
+      "Indirection inserts an intermediary (like a Mediator/Router) to decouple components, while Protected Variations shields stable modules from volatile parts behind a stable interface",
+      "Indirection creates objects inside containers, while Protected Variations eliminates unit tests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Indirection decouples two components via an intermediary, and Protected Variations wraps volatile dependencies (such as tax engines or sorting rules) behind a stable interface like Strategy."
+  },
+  {
+    "id": "q-02-013",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "Which GRASP principle directly targets replacing type-checking `if/else` or `switch` statements with uniform method calls across subtypes?",
+    "options": [
+      "Creator",
+      "Polymorphism",
+      "Controller",
+      "Pure Fabrication"
+    ],
+    "correctIndex": 1,
+    "explanation": "GRASP Polymorphism eliminates brittle type-checking conditionals by delegating variant behavior to polymorphic implementations (such as `CreditCardProcessor` and `PayPalProcessor` implementing `processPayment()`)."
+  },
+  {
+    "id": "q-02-014",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "When choosing among GoF Creational patterns, when is Abstract Factory preferred over Builder or Prototype?",
+    "options": [
+      "When creating families of related or cross-platform objects (e.g., UI controls) without specifying concrete classes",
+      "When constructing a single complex object step-by-step with optional fields",
+      "When cloning an expensive pre-configured object such as a game entity",
+      "When guaranteeing only one shared instance exists across an application"
+    ],
+    "correctIndex": 0,
+    "explanation": "Abstract Factory produces families of related objects (like matching OS UI widgets), whereas Builder handles step-by-step complex construction and Prototype clones existing instances."
+  },
+  {
+    "id": "q-02-015",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "Which GoF Structural pattern is best suited when you need to expose a simplified unified API over a complex multi-class billing subsystem, rather than converting one incompatible interface?",
+    "options": [
+      "Adapter",
+      "Proxy",
+      "Decorator",
+      "Facade"
+    ],
+    "correctIndex": 3,
+    "explanation": "Facade provides a simple, high-level entry point over a complex subsystem; Adapter translates an incompatible interface, Decorator wraps dynamic behavior, and Proxy controls access/caching/lazy init."
+  },
+  {
+    "id": "q-02-016",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "Which GoF Structural pattern decouples an abstraction from its platform implementation (such as `Window` vs. OS renderer) so both can vary independently?",
+    "options": [
+      "Composite",
+      "Flyweight",
+      "Bridge",
+      "Adapter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bridge separates an abstraction hierarchy from its implementation hierarchy (e.g., Window abstraction vs. OS renderer) so each can evolve independently without a combinatorial explosion of subclasses."
+  },
+  {
+    "id": "q-02-017",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "How does GoF Strategy differ from Template Method?",
+    "options": [
+      "Strategy uses inheritance exclusively, whereas Template Method uses async observables",
+      "Strategy swaps interchangeable algorithms via composition/interface (e.g., pricing/sorting), whereas Template Method defines a fixed algorithm skeleton in a base class with overridable steps",
+      "Strategy parses domain grammars, whereas Template Method saves state snapshots",
+      "Strategy only works for creational logic, whereas Template Method is a structural wrapper"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strategy delegates interchangeable algorithms via composition behind a shared interface, while Template Method relies on inheritance to lock the overall workflow in a base class while subclasses override specific steps."
+  },
+  {
+    "id": "q-02-018",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "Why did UI architectures evolve from MVVM's two-way data binding toward Flux's unidirectional data flow (`View -> Action -> Dispatcher -> Store -> View`)?",
+    "options": [
+      "To eliminate hard-to-trace cascading state update loops caused by bidirectional bindings in large applications",
+      "To force business logic directly into HTML templates",
+      "To remove Actions and Reducers so Views mutate Stores directly",
+      "To prevent unit testing of view logic"
+    ],
+    "correctIndex": 0,
+    "explanation": "In large UIs, two-way bindings in MVC/MVVM can trigger unpredictable cascading updates; Flux enforces strict unidirectional flow to keep state changes traceable and debuggable."
+  },
+  {
+    "id": "q-02-019",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "In Lead-level technical assessments, what is the crucial distinction between a Pure Function and an Idempotent operation (such as `HTTP PUT`)?",
+    "options": [
+      "Pure functions mutate databases safely, whereas idempotent operations never perform I/O",
+      "There is no difference; both prohibit any observable side effect",
+      "Idempotence only applies to functional currying, whereas purity applies to REST APIs",
+      "A pure function causes zero side effects, whereas an idempotent operation may mutate external state as long as repeating it with identical input leaves the system in the same state"
+    ],
+    "correctIndex": 3,
+    "explanation": "Purity forbids side effects entirely, whereas an idempotent operation like `HTTP PUT` can mutate external state provided repeated calls with the same input produce the exact same resulting state."
+  },
+  {
+    "id": "q-02-020",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "medium",
+    "question": "Why is Constructor Injection generally preferred over Setter Injection when implementing Dependency Injection (DI)?",
+    "options": [
+      "Constructor Injection shifts wiring errors from compile time to runtime",
+      "Setter Injection cannot be used with interfaces or abstractions",
+      "Constructor Injection makes required dependencies explicit, guarantees objects are initialized in a valid state, and supports immutability",
+      "Constructor Injection requires reflection proxies in every test"
+    ],
+    "correctIndex": 2,
+    "explanation": "Constructor Injection enforces required dependencies at instantiation time, keeping them explicit and immutable, whereas Setter Injection is better reserved for optional or swappable dependencies."
+  },
+  {
+    "id": "q-02-021",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "During a PR review, you notice that changing a single tax-calculation rule forced the developer to make tiny edits across 18 separate files in 5 modules. Which software anti-pattern are you diagnosing?",
+    "options": [
+      "God Object",
+      "Shotgun Surgery",
+      "Poltergeist",
+      "Lava Flow"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shotgun Surgery occurs when a single business rule change triggers scattered, tiny edits across many files—often caused by fragmented logic or Copy-Paste Programming instead of proper encapsulation."
+  },
+  {
+    "id": "q-02-022",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "An engineer adds three pass-through wrapper classes (`OrderManager`, `OrderDelegate`, `OrderHelper`) that merely forward calls to `OrderService` with zero added logic, validation, or decoupling benefit. Which anti-pattern is this?",
+    "options": [
+      "Poltergeist",
+      "Pure Fabrication",
+      "Stovepipe System",
+      "Magic Numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Poltergeist is a short-lived or useless pass-through intermediary class that adds indirection noise without real responsibility—unlike a purposeful GRASP Pure Fabrication or Indirection layer."
+  },
+  {
+    "id": "q-02-023",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A legacy repository contains thousands of lines of outdated v1 checkout handlers alongside v2 and v3 modules. Nobody knows if an obscure cron job still calls v1, so engineers leave it untouched out of fear. Which anti-pattern best describes this?",
+    "options": [
+      "Premature Optimization",
+      "Golden Hammer",
+      "Spaghetti Code",
+      "Lava Flow"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lava Flow refers to obsolete, poorly understood legacy code that solidifies in a codebase because no one dares delete it—distinct from confirmed unreachable Dead Code."
+  },
+  {
+    "id": "q-02-024",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A team uses a relational SQL database to force-fit graph traversals, full-text search, and high-velocity time-series telemetry because 'it's what we know,' while another team wraps every 5-line helper in AbstractFactory + Visitor + Singleton. Which pair of anti-patterns do these represent?",
+    "options": [
+      "Copy-Paste Programming and Dead Code",
+      "Stovepipe System and Magic Numbers",
+      "Golden Hammer and Cargo Cult Programming",
+      "Spaghetti Code and Big Ball of Mud"
+    ],
+    "correctIndex": 2,
+    "explanation": "Forcing one familiar tool onto every problem is the Golden Hammer anti-pattern, while blindly copying design patterns without understanding their rationale or trade-offs is Cargo Cult Programming."
+  },
+  {
+    "id": "q-02-025",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "Before running a single benchmark or profiler, a developer rewrites a readable admin-report mapper using manual bit-shifting and object pooling, making it nearly impossible to maintain. Meanwhile, three separate company squads build incompatible CRM tools with no shared APIs. Which anti-patterns are shown?",
+    "options": [
+      "Shotgun Surgery and God Object",
+      "Premature Optimization and Stovepipe System",
+      "Lava Flow and Poltergeist",
+      "Cargo Cult Programming and Reinventing the Wheel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Complicating code for speed without profiling bottlenecks is Premature Optimization; siloed systems built by teams with no shared integration strategy are Stovepipe Systems."
+  },
+  {
+    "id": "q-02-026",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A monolithic `UIComponent` interface forces read-only badge widgets to implement `onClick()` and `onCheck()`, while a `Logger` class mixes file I/O, JSON formatting, and YAML config parsing. Which two SOLID principles resolve these respectively?",
+    "options": [
+      "ISP (splitting into `Renderable`, `Clickable`, `Checkable`) and SRP (splitting `Logger`, `LogFormatter`, `LogConfigurator`)",
+      "LSP for the UI interface and OCP for the Logger",
+      "DIP for the UI interface and DRY for the Logger",
+      "SRP for the UI interface and LSP for the Logger"
+    ],
+    "correctIndex": 0,
+    "explanation": "ISP prevents fat interfaces from forcing unused methods on clients (`Renderable`, `Clickable`, `Checkable`), while SRP ensures each logging class has a single reason to change."
+  },
+  {
+    "id": "q-02-027",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "Your checkout service currently supports `CreditCardProcessor` and `PayPalProcessor` behind a `PaymentProcessor` interface. Product asks to add `CryptoProcessor` with zero modifications to existing payment classes. Which SOLID and GRASP principles align to enable this?",
+    "options": [
+      "SOLID SRP + GRASP Creator",
+      "SOLID ISP + GRASP Controller",
+      "SOLID LSP + GRASP Pure Fabrication",
+      "SOLID Open/Closed Principle (OCP) + GRASP Polymorphism"
+    ],
+    "correctIndex": 3,
+    "explanation": "OCP keeps existing payment modules closed for modification yet open for extension via new implementations of `PaymentProcessor`, while GRASP Polymorphism removes conditional branching."
+  },
+  {
+    "id": "q-02-028",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "You are designing two subsystems: (1) an HTTP middleware pipeline for auth, rate limiting, and validation in Express/ASP.NET, and (2) an editor action system supporting queued execution and multi-step Undo/Redo. Which GoF Behavioral patterns fit best?",
+    "options": [
+      "Interpreter for middleware; Iterator for Undo/Redo",
+      "Template Method for middleware; Observer for Undo/Redo",
+      "Chain of Responsibility for the middleware pipeline; Command (paired with Memento for state snapshots) for Undo/Redo",
+      "Visitor for middleware; Flyweight for Undo/Redo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chain of Responsibility passes requests sequentially through middleware handlers, while Command encapsulates operations for queuing/undo and Memento captures restorable state snapshots."
+  },
+  {
+    "id": "q-02-029",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A collaborative document editor instantiates millions of character glyph objects, each storing font metrics and vector outlines, exhausting browser memory. Which GoF Structural pattern solves this without removing object-level rendering?",
+    "options": [
+      "Singleton — forcing all glyphs to share one screen position",
+      "Flyweight — sharing immutable intrinsic state across millions of fine-grained objects while passing extrinsic coordinates externally",
+      "Builder — constructing each glyph step-by-step in a fluent API",
+      "Decorator — wrapping each glyph in caching and logging layers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flyweight dramatically cuts memory consumption by sharing intrinsic state (such as font glyph definitions) across millions of fine-grained instances."
+  },
+  {
+    "id": "q-02-030",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "You maintain a stable AST/object hierarchy representing financial expressions and need to add multiple new export and compliance-audit operations without modifying the node classes. Meanwhile, a complex dashboard form has 12 widgets directly calling each other. Which two Behavioral patterns solve these problems?",
+    "options": [
+      "Visitor for adding operations to the hierarchy without editing node classes; Mediator for centralizing chatty widget communication",
+      "State for the AST; Proxy for the dashboard widgets",
+      "Prototype for the AST; Strategy for the dashboard widgets",
+      "Composite for the AST; Adapter for the dashboard widgets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Visitor lets you add new operations over an object hierarchy without altering existing node classes, while Mediator centralizes and decouples complex many-to-many component interactions."
+  },
+  {
+    "id": "q-02-031",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A mid-level engineer insists on refactoring a simple 20-line pure helper function into a `StrategyFactory` + `AbstractBuilder` 'to follow GoF best practices.' How should a Lead apply 'Patterns as Ad-Hoc Design Principles' alongside KISS?",
+    "options": [
+      "Approve the refactor because every module should use at least two GoF patterns",
+      "Replace all functions in the codebase with Singletons to standardize access",
+      "Convert the helper into an Actor Model service with a mailbox",
+      "Reject speculative over-engineering: treat GoF patterns as flexible, context-dependent guidelines and keep the simple function until real variation or complexity justifies abstraction"
+    ],
+    "correctIndex": 3,
+    "explanation": "Treating patterns as ad-hoc design principles means applying them pragmatically where problem complexity warrants them, guided by KISS to avoid Cargo Cult over-engineering."
+  },
+  {
+    "id": "q-02-032",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "Your team adopts a reflection-heavy enterprise IoC/DI container across a large TypeScript/Java monorepo. Six months later, engineers complain about mysterious production startup crashes and broken IDE refactoring. Which Lead-level DI trade-offs explain this?",
+    "options": [
+      "DI containers prevent unit testing with mocks and increase tight coupling",
+      "DI containers forbid Constructor Injection and force Global Variables",
+      "Wiring errors shift from compile time to runtime, reflection/dynamic proxies hinder IDE 'Find References'/'Call Hierarchy', and container indirection adds cognitive overhead",
+      "DI containers eliminate all runtime exceptions at the cost of slower SQL queries"
+    ],
+    "correctIndex": 2,
+    "explanation": "While DI improves decoupling and testability, heavy IoC containers move dependency wiring errors from compile time to runtime, degrade IDE static navigation due to reflection/proxies, and add indirection overhead."
+  },
+  {
+    "id": "q-02-033",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "An engineer adds Memoization (`Map` cache keyed by arguments) to a pricing function to optimize repeated calls, but customers start receiving stale tax rates after rates update in the database. Why did Memoization fail here?",
+    "options": [
+      "Memoization requires Tail Recursion to clear its `Map` automatically",
+      "Memoization is only safe for Pure, Referentially Transparent functions; caching a function with external side effects/DB state breaks correctness",
+      "Memoization only works on Imperative loops that mutate global variables",
+      "Memoization increases exponential Fibonacci complexity instead of reducing it"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Memoization substitutes cached return values for repeated identical inputs, it relies strictly on Referential Transparency and purity—functions that read mutable external state violate that contract."
+  },
+  {
+    "id": "q-02-034",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A recursive tree-aggregation function overflows the call stack on deep inputs. Why does rewriting the recursive step into Tail Recursion help in runtimes supporting Tail Call Optimization (TCO)?",
+    "options": [
+      "Because placing the recursive call in the final tail position allows the runtime to reuse the current stack frame instead of allocating a new frame per depth level",
+      "Because Tail Recursion automatically parallelizes calls across multiple Actors",
+      "Because Tail Recursion converts the function into an Observable Higher-Order Stream",
+      "Because Tail Recursion uses `Object.freeze` to compress stack frames in heap memory"
+    ],
+    "correctIndex": 0,
+    "explanation": "When the recursive call is the final operation in a function (tail position) with no pending work afterward, TCO-capable runtimes can reuse the existing stack frame and prevent stack overflow."
+  },
+  {
+    "id": "q-02-035",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A TypeScript pipeline needs to parse user input, look up an optional discount record, fetch an async tax rate, and format a receipt—without nested `if (x !== null)` checks or tangled `try/catch` callbacks. Which FP abstraction is designed for this?",
+    "options": [
+      "Imperative `for` loops mutating a shared global accumulator",
+      "Weak Immutability via `Object.freeze` on every intermediate object",
+      "Poltergeist wrapper classes around each `if` check",
+      "Monads (such as `Maybe`/`Option` and `Promise`) that compose chained operations while encapsulating nullability, async errors, or side effects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Monads act as composable containers (`Maybe`/`Option`, `Promise`) that sequence transformations cleanly while safely encapsulating nullability, async state, or error handling."
+  },
+  {
+    "id": "q-02-036",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "In an Angular/RxJS search box, rapid typing emits keystroke events that each trigger an HTTP Observable, causing out-of-order responses and growing browser memory usage after users navigate away. Which two Reactive Programming concepts address these issues?",
+    "options": [
+      "Two-way MVVM bindings and `Object.freeze`",
+      "Replacing Observables with synchronous `while` loops and `Magic Numbers`",
+      "Handling Higher-Order Streams with flattening operators like `switchMap` (canceling stale inner streams) and explicit Unsubscription to prevent memory leaks",
+      "Using `Template Method` and `Singleton` on every keystroke"
+    ],
+    "correctIndex": 2,
+    "explanation": "A stream of keystrokes emitting HTTP Observables is a Higher-Order Stream best managed with operators like `switchMap`, while explicit unsubscription cleans up active subscriptions to prevent memory leaks."
+  },
+  {
+    "id": "q-02-037",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "A high-throughput trading engine suffers from deadlocks and data races when worker threads share mutable order books protected by mutexes. Moving to the Actor Model eliminates those races, but what trade-offs must the Lead plan for?",
+    "options": [
+      "Actors must use shared-memory locks inside every mailbox, reducing throughput",
+      "A steeper learning curve, harder async stack-trace debugging, higher memory/startup overhead, and more complex concurrency testing",
+      "Actors forbid asynchronous messaging and require single-threaded UI rendering",
+      "Actors cannot scale across multiple nodes or threads"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Actor Model removes shared-memory races via isolation and sequential mailbox processing, but teams must account for its steeper learning curve, harder async debugging, memory/startup overhead, and concurrency testing complexity."
+  },
+  {
+    "id": "q-02-038",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "How does combining Pure Functions with Property-Based Testing (e.g., QuickCheck, JSVerify) strengthen confidence beyond standard example-based unit tests?",
+    "options": [
+      "Because pure functions are deterministic and side-effect-free, property-based tools can generate hundreds of randomized inputs to verify universal invariants reliably",
+      "It bypasses TypeScript type checking by mutating test fixtures in place",
+      "It automatically deploys microservices to Kubernetes without CI pipelines",
+      "It replaces integration testing of REST APIs with manual browser clicks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pure functions' determinism and lack of side effects make them ideal for Property-Based Testing (QuickCheck, JSVerify), which asserts invariants across vast generated input spaces."
+  },
+  {
+    "id": "q-02-039",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "Compare testability and state predictability when choosing between MVP, MVVM, and Redux for a complex enterprise frontend application.",
+    "options": [
+      "MVVM offers zero reactivity; MVC enforces strict unidirectional flow; Redux mutates state directly in Views",
+      "MVC keeps all business logic in templates to maximize unit test coverage",
+      "Redux requires two-way data binding between Reducers and DOM nodes",
+      "MVP offers high view-logic testability via the Presenter, MVVM offers reactive two-way binding (risking cascading updates at scale), and Redux provides strict unidirectional predictability, time-travel debugging, and pure Reducer unit testing"
+    ],
+    "correctIndex": 3,
+    "explanation": "MVP isolates view logic in testable Presenters, MVVM emphasizes two-way reactive binding, and Redux enforces unidirectional flow with pure Reducers and a single immutable store for predictable debugging and testing."
+  },
+  {
+    "id": "q-02-040",
+    "deckId": "02-design-patterns-paradigms",
+    "deckTitle": "Design Patterns, Principles & Paradigms",
+    "difficulty": "hard",
+    "question": "In an OOP web backend, a single `CheckoutController` validates credit cards, writes SQL queries directly, renders email HTML, and manages user sessions. Which GRASP and SOLID violations occur, and how should responsibilities be reassigned?",
+    "options": [
+      "It exemplifies Information Expert and High Cohesion; keep everything in `CheckoutController`",
+      "It violates Flyweight; convert `CheckoutController` into a global Singleton with Magic Numbers",
+      "It violates GRASP Controller/High Cohesion and SOLID SRP (becoming a God Object); keep `CheckoutController` as a thin coordinator delegating to focused services/Pure Fabrications like `AuthService` and repositories",
+      "It violates Currying; rewrite SQL queries as nested unary functions inside the UI template"
+    ],
+    "correctIndex": 2,
+    "explanation": "Packing UI coordination, business rules, and DB access into one class creates a God Object that breaks SRP and High Cohesion; a GRASP Controller should coordinate thin workflows while delegating specialized work to cohesive services and repositories."
+  }
+]

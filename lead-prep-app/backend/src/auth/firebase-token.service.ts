@@ -23,7 +23,7 @@ export class FirebaseTokenService {
   private certsExpiresAt = 0;
 
   constructor() {
-    this.projectId = process.env.FIREBASE_PROJECT_ID || 'aurora-arena-poc';
+    this.projectId = process.env.FIREBASE_PROJECT_ID || 'lead-path';
     this.tryInitFirebaseAdmin();
   }
 

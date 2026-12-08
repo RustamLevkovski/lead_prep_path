@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-07-001",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "Under the cloud Shared Responsibility Model, which layer is the customer responsible for securing?",
+    "options": [
+      "Application code, IAM permissions, encryption, and network rules",
+      "Hypervisor isolation and host OS patching on managed services",
+      "Physical data center access and server hardware",
+      "Redundant power and fiber connectivity between Availability Zones"
+    ],
+    "correctIndex": 0,
+    "explanation": "The cloud provider secures the cloud (data centers, hardware, hypervisors), while the customer secures what runs in the cloud: application code, IAM, encryption, and network rules."
+  },
+  {
+    "id": "q-07-002",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "What is the relationship between a cloud Region and an Availability Zone (AZ)?",
+    "options": [
+      "A Region is a single data center; an AZ is a group of neighboring countries",
+      "A Region is a geographic area containing multiple physically isolated AZ data centers",
+      "An AZ is a global edge CDN cache; a Region is a private VPC subnet",
+      "A Region and an AZ are identical terms used by AWS and Azure respectively"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Region is a geographic area (such as eu-central-1), while an Availability Zone is a physically isolated data center inside that Region with independent power and fiber."
+  },
+  {
+    "id": "q-07-003",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "Why do cloud architectures use Presigned URLs for object storage like S3 or GCS?",
+    "options": [
+      "To permanently make an entire private bucket publicly readable without IAM",
+      "To encrypt database credentials inside Terraform state files",
+      "To allow browsers to upload or download directly to a private bucket without overloading API servers",
+      "To route on-premises traffic over dedicated private fiber instead of the public internet"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Presigned URL is a short-lived, backend-signed URL that lets browsers upload or download directly against a private S3/GCS bucket without proxying heavy payloads through API servers."
+  },
+  {
+    "id": "q-07-004",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "What is the primary purpose of a Dead-Letter Queue (DLQ) in messaging systems like SQS?",
+    "options": [
+      "To broadcast a single event simultaneously to multiple independent subscribers",
+      "To cache frequently read database query results with a short TTL",
+      "To automatically delete unacknowledged messages after 60 seconds to save storage",
+      "To capture messages that repeatedly fail processing so they can be inspected without data loss"
+    ],
+    "correctIndex": 3,
+    "explanation": "A DLQ acts as a fallback queue for messages that repeatedly fail consumer processing, preventing infinite retry loops while preserving the payloads for inspection and replay."
+  },
+  {
+    "id": "q-07-005",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "Which toolset best represents Infrastructure as Code (IaC)?",
+    "options": [
+      "Terraform, AWS CDK, and CloudFormation",
+      "PagerDuty, Opsgenie, and Prometheus",
+      "Docker, SonarQube, and Snyk",
+      "CloudFront, Route 53, and NAT Gateway"
+    ],
+    "correctIndex": 0,
+    "explanation": "IaC replaces manual console clicks with version-controlled, declarative infrastructure definitions using tools such as Terraform, AWS CDK, and CloudFormation."
+  },
+  {
+    "id": "q-07-006",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "Which statement accurately describes the FaaS (Function as a Service) cloud model?",
+    "options": [
+      "You manage the OS, runtime, and patching, gaining maximum control with high ops burden",
+      "You write event-driven functions that scale to zero and bill per millisecond, subject to cold starts and execution limits",
+      "You manage the entire application and runtime scaling, while the provider only manages hardware",
+      "You only configure user access and data in a complete end-to-end vendor application"
+    ],
+    "correctIndex": 1,
+    "explanation": "In FaaS (e.g., AWS Lambda, Azure/Cloud Functions), the provider manages everything including scaling to zero; you pay per millisecond, with trade-offs such as cold starts and a 15-minute limit."
+  },
+  {
+    "id": "q-07-007",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "In Microsoft Azure, which services correspond to AWS S3 (object storage), DynamoDB (NoSQL), and Secrets Manager?",
+    "options": [
+      "Disk Storage, Azure SQL, and Entra ID",
+      "Cloud Storage, Firestore, and Secret Manager",
+      "Blob Storage, Cosmos DB, and Key Vault",
+      "Azure LB, ExpressRoute, and Azure Monitor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Across the hyperscaler service map, AWS S3 maps to Azure Blob Storage, DynamoDB maps to Cosmos DB, and Secrets Manager maps to Azure Key Vault."
+  },
+  {
+    "id": "q-07-008",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "In a standard VPC layout, how do resources inside a Private Subnet reach the internet for outbound updates without being directly reachable from the internet?",
+    "options": [
+      "By disabling Network ACL rules on the Private Subnet",
+      "By attaching an Internet Gateway directly to the database instance",
+      "By placing the database in a Public Subnet with a CloudFront distribution",
+      "Through a NAT Gateway placed in a Public Subnet"
+    ],
+    "correctIndex": 3,
+    "explanation": "App containers and databases live in Private Subnets and make outbound internet calls (when needed) through a NAT Gateway, while Load Balancers and Internet Gateways sit in Public Subnets."
+  },
+  {
+    "id": "q-07-009",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "Which pillar of Cloud Observability uses Traces and Spans (via OpenTelemetry, AWS X-Ray, or Jaeger) to pinpoint downstream latency bottlenecks?",
+    "options": [
+      "Distributed Tracing",
+      "Centralized Structured Logging",
+      "Automated Anomaly Alerting",
+      "Time-series Metrics Monitoring"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distributed Tracing tracks end-to-end Traces and Spans across microservices using tools like OpenTelemetry, Jaeger, AWS X-Ray, or Cloud Trace to locate latency bottlenecks."
+  },
+  {
+    "id": "q-07-010",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "plain",
+    "question": "What does running `git rebase -i HEAD~n` allow a developer to do before opening a Pull Request?",
+    "options": [
+      "Automatically merge `main` into every open remote branch without creating commits",
+      "Reorder, reword, edit, drop, or squash local commits into a clean history",
+      "Revert a merged Pull Request on `main` without changing any commit SHAs",
+      "Lock the `main` branch against force-pushes across the entire repository"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interactive rebase (`git rebase -i HEAD~n`) lets you clean up local commits—reordering, rewording, editing, dropping, or squashing them—before sharing your branch in a PR."
+  },
+  {
+    "id": "q-07-011",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "How do AWS Security Groups differ from Network ACLs (NACLs)?",
+    "options": [
+      "Security Groups operate at the subnet boundary and are stateless; NACLs operate at the instance level and are stateful",
+      "Security Groups support numbered Allow and Deny rules; NACLs support Allow rules only",
+      "Security Groups are stateful at the instance/ENI level with Allow rules only; NACLs are stateless at the subnet boundary with ordered Allow and Deny rules",
+      "Security Groups encrypt traffic in transit; NACLs route traffic between VPCs and on-prem data centers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Security Groups are stateful instance/ENI-level firewalls supporting Allow rules only, whereas NACLs are stateless subnet-level firewalls evaluating numbered Allow and Deny rules in order."
+  },
+  {
+    "id": "q-07-012",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "When comparing Blue/Green and Canary release strategies, what is the key trade-off?",
+    "options": [
+      "Blue/Green requires zero extra infrastructure; Canary requires doubling production capacity",
+      "Blue/Green routes users by business conversion cohorts; Canary cannot use live production telemetry",
+      "Canary introduces planned downtime during traffic shifts; Blue/Green performs in-place batch instance replacement",
+      "Blue/Green provides instant 100% rollback at the cost of briefly running 2x infrastructure; Canary limits blast radius on 1–5% live traffic with lower extra cost"
+    ],
+    "correctIndex": 3,
+    "explanation": "Blue/Green runs two identical environments for an instant router flip and 1-second rollback (2x infra briefly), whereas Canary validates v2 on 1–5% of live traffic before ramping up."
+  },
+  {
+    "id": "q-07-013",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "What distinguishes Continuous Delivery from Continuous Deployment?",
+    "options": [
+      "Continuous Delivery deploys to staging automatically with a manual production approval gate; Continuous Deployment releases every green commit to production automatically",
+      "Continuous Delivery runs unit tests and SAST; Continuous Deployment skips automated testing",
+      "Continuous Delivery uses Feature Flags; Continuous Deployment prohibits Feature Flags",
+      "Continuous Delivery only applies to monoliths; Continuous Deployment only applies to serverless functions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Continuous Delivery keeps `main` always deployable behind a manual production approval gate, whereas Continuous Deployment removes that manual gate and relies on feature flags, telemetry, and automated rollbacks."
+  },
+  {
+    "id": "q-07-014",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "How does Cloud-Native development differ from simply hosting an existing application in the cloud?",
+    "options": [
+      "Cloud-Native uses physical on-prem servers for CapEx savings while cloud-hosted uses VMs",
+      "Cloud-Native is architected specifically for cloud elasticity using containers, orchestration, microservices, serverless, IaC, and self-healing CI/CD",
+      "Cloud-Native avoids containers and IaC to reduce vendor lock-in",
+      "Cloud-Native eliminates the Shared Responsibility Model by shifting application security to the provider"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lift-and-shift cloud development shifts virtualized VMs to OpEx, whereas Cloud-Native fully leverages containers, Kubernetes/ECS, microservices, serverless, IaC, and automated self-healing CI/CD."
+  },
+  {
+    "id": "q-07-015",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "When choosing between IaaS and PaaS/ECS Fargate for a standard web backend, why does a Lead Engineer typically prefer the higher managed abstraction?",
+    "options": [
+      "To gain root SSH access for manually tuning Linux kernel parameters",
+      "Because IaaS cannot run inside a VPC or connect to managed RDS databases",
+      "To avoid wasting senior engineering time patching OSes and managing runtime scaling when NFRs don't require OS control",
+      "Because PaaS completely eliminates application-level IAM and secret management"
+    ],
+    "correctIndex": 2,
+    "explanation": "Choosing the highest managed abstraction (like PaaS or ECS Fargate) that meets security, latency, and customization NFRs frees engineers from OS patching and lowers operational overhead."
+  },
+  {
+    "id": "q-07-016",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "How should a production cloud stack allocate responsibilities across RDS (PostgreSQL), DynamoDB, and ElastiCache (Redis)?",
+    "options": [
+      "Use DynamoDB for complex multi-table SQL joins and RDS solely as a Dead-Letter Queue",
+      "Use Redis as the primary durable ACID store, RDS for key-value sessions, and DynamoDB for static SPA assets",
+      "Run all three on the same EC2 instance to avoid network hops across Availability Zones",
+      "Store ACID relational data in RDS, massive-scale key-value workloads in DynamoDB, and sub-millisecond Cache-Aside reads with TTL in Redis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each data store serves a distinct role: Multi-AZ RDS handles ACID relational data, DynamoDB serves massive key-value scale, and ElastiCache Redis accelerates reads via Cache-Aside with TTL."
+  },
+  {
+    "id": "q-07-017",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "When should an architecture pair SNS with SQS rather than using SQS alone?",
+    "options": [
+      "When one published event must fan out to multiple independent consumer queues (Pub/Sub + point-to-point buffering)",
+      "When you need sub-millisecond key-value caching in front of PostgreSQL",
+      "When you want browsers to upload large files directly to S3",
+      "When you need synchronous ACID transactions across two microservices"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQS provides point-to-point queuing (with DLQ support), while SNS adds Pub/Sub fan-out so a single event can be delivered simultaneously to multiple independent SQS queues or subscribers."
+  },
+  {
+    "id": "q-07-018",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "What is the key difference between a Site-to-Site VPN and AWS Direct Connect (or Azure ExpressRoute / GCP Interconnect)?",
+    "options": [
+      "Direct Connect only connects Public Subnets to CloudFront; Site-to-Site VPN connects Private Subnets to S3",
+      "Site-to-Site VPN uses public internet with encryption; Direct Connect provides a private dedicated fiber connection",
+      "Site-to-Site VPN guarantees zero internet hops and dedicated bandwidth; Direct Connect routes over public ISP peers",
+      "Direct Connect replaces VPC Security Groups; Site-to-Site VPN replaces IAM Roles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Site-to-Site VPN establishes an encrypted tunnel over the public internet, whereas Direct Connect / ExpressRoute / Interconnect provisions private dedicated fiber between on-prem and the cloud."
+  },
+  {
+    "id": "q-07-019",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "Why is Git Flow generally considered heavy overhead compared to Trunk-Based Development or GitHub Flow for continuous-delivery SaaS apps?",
+    "options": [
+      "Git Flow forbids Pull Requests and automated CI checks on feature branches",
+      "Trunk-Based Development requires separate permanent staging and production long-lived branches",
+      "Git Flow maintains two permanent branches (`main` and `develop`) plus `release/*` and dual-merged `hotfix/*` branches designed for multi-version releases",
+      "Git Flow cannot support tagging or semantic versioning in CI pipelines"
+    ],
+    "correctIndex": 2,
+    "explanation": "Git Flow's dual permanent branches (`main` + `develop`) and `release/*`/`hotfix/*` ceremonies suit multi-version enterprise software, whereas continuous-delivery SaaS teams move faster with GitHub Flow or Trunk-Based Development + Feature Flags."
+  },
+  {
+    "id": "q-07-020",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "medium",
+    "question": "What is the structural difference between integrating a feature branch via `git merge` versus `git rebase`?",
+    "options": [
+      "`git merge` rewrites commit SHAs to create a linear log; `git rebase` creates a 2-parent merge commit",
+      "Both commands produce identical commit SHAs, differing only in commit message formatting",
+      "`git rebase` automatically deletes the target `main` branch; `git merge` keeps both branches identical",
+      "`git merge` preserves chronological branch history via a 2-parent commit without altering SHAs; `git rebase` replays commits onto the target base with new SHAs for a linear log"
+    ],
+    "correctIndex": 3,
+    "explanation": "`git merge` performs a three-way merge creating a 2-parent commit without rewriting SHAs, while `git rebase` replays feature commits onto the latest base tip, producing a clean linear history with new SHAs."
+  },
+  {
+    "id": "q-07-021",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "Your team uses Blue/Green deployments with an instant router flip back to Blue if Green shows elevated 5xx errors. A developer submits a PR that renames a PostgreSQL column in place (`ALTER TABLE users RENAME COLUMN name TO full_name`). What should you require as Lead Engineer?",
+    "options": [
+      "Require an Expand-and-Contract migration: add `full_name`, dual-write/backfill while v1 and v2 both work, and drop `name` only after Green is permanent",
+      "Approve the rename as-is because Blue/Green router flips automatically roll back database DDL statements",
+      "Switch from Blue/Green to Rolling deployment so old and new application containers never coexist",
+      "Run the migration inside a Lambda function triggered after the CloudFront cache invalidates"
+    ],
+    "correctIndex": 0,
+    "explanation": "During Rolling, Canary, or an instant Blue/Green rollback, v1 and v2 share the database. Breaking renames or drops would crash v1 on rollback, so migrations must follow Expand-and-Contract to remain backward-compatible."
+  },
+  {
+    "id": "q-07-022",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "Two engineers share a long-lived `feature/payments` branch. Engineer A runs `git rebase main` and force-pushes `feature/payments` while Engineer B has unpushed local commits on the old tip. What goes wrong, and what rule was violated?",
+    "options": [
+      "Rebasing created a 2-parent merge commit; the rule violated is never using `git merge` on feature branches",
+      "Rebasing rewrote commit SHAs on a shared public branch, causing divergent histories and duplicate/conflicting commits when Engineer B pulls or pushes",
+      "Force-pushing deleted `main` history; the rule violated is failing to run `git bisect` first",
+      "Nothing goes wrong because Git automatically matches replayed commits by message text"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rebasing generates brand-new commit SHAs. Violating the Golden Rule ('never rebase public/shared branches') splits history between teammates who already pulled the original commits."
+  },
+  {
+    "id": "q-07-023",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A pipeline currently runs `npm run build` separately for Dev, Staging, and Prod with environment variables baked into each build. Occasionally, Staging passes but Prod fails due to subtle build drift. How should you redesign this?",
+    "options": [
+      "Use Git Flow so Dev, Staging, and Prod each compile from separate long-lived source branches",
+      "Add a manual SSH step after each build to patch differences directly on Prod containers",
+      "Build an immutable container/artifact once in CI, then promote that exact artifact across Dev, Staging, and Prod using runtime env vars and Secrets Manager",
+      "Disable `npm ci` caching in CI so every stage downloads fresh dependencies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Production-grade CI/CD builds an immutable artifact once and promotes the identical artifact through Dev, Staging, and Prod, injecting environment-specific config via runtime env vars and Secrets Manager."
+  },
+  {
+    "id": "q-07-024",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "You are reviewing a Terraform VPC architecture for a fintech API on AWS ECS Fargate + Multi-AZ RDS PostgreSQL. Which networking setup enforces proper defense-in-depth?",
+    "options": [
+      "Place ALB, ECS tasks, and RDS in Public Subnets, and restrict port 5432 in the RDS Security Group to `0.0.0.0/0` with TLS enabled",
+      "Put everything in one Private Subnet and rely on CloudFront Origin Access Control to block unauthorized SQL queries",
+      "Place ALB and ECS tasks in Public Subnets and RDS in a Private Subnet with an Internet Gateway attached for package updates",
+      "Place ALB in Public Subnets, ECS tasks and RDS in Private Subnets (with NAT Gateway for outbound calls), and allow RDS port 5432 strictly from the backend ECS Security Group"
+    ],
+    "correctIndex": 3,
+    "explanation": "Only entry points (Load Balancers) belong in Public Subnets; ECS containers and RDS stay isolated in Private Subnets behind a NAT Gateway, with the RDS Security Group allowing port 5432 only from the backend SG."
+  },
+  {
+    "id": "q-07-025",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A web app currently proxies 50 MB user video uploads through Node.js API containers to S3, causing container OOM crashes under traffic spikes. What is the Well-Architected cloud fix?",
+    "options": [
+      "Have the API issue short-lived S3 Presigned URLs so browsers upload directly to the private S3 bucket, keeping APIs lightweight",
+      "Make the S3 bucket completely public so browsers can POST directly without authentication",
+      "Increase ECS container RAM and disable Docker multi-stage builds",
+      "Buffer the 50 MB video inside ElastiCache Redis before writing asynchronously via SQS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Issuing short-lived backend-signed Presigned URLs lets clients upload directly to a private encrypted S3 bucket, removing heavy binary streaming from the API tier."
+  },
+  {
+    "id": "q-07-026",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "During a production spike on an ECS Fargate microservices platform, p95 latency jumps from 120ms to 4.5s, and engineers complain they cannot SSH into containers to tail logs. What observability setup resolves this fastest?",
+    "options": [
+      "Switch from Fargate to EC2 so engineers can SSH into every node and grep `/var/log`",
+      "Centralize structured JSON logs containing a propagated `correlationId` alongside OpenTelemetry/X-Ray Distributed Traces and Spans, paired with p95/5xx alerting",
+      "Increase log retention in CloudWatch Logs to 10 years without adding trace IDs",
+      "Disable health checks on the Load Balancer so slow containers stay in rotation"
+    ],
+    "correctIndex": 1,
+    "explanation": "In distributed cloud systems you don't SSH to debug; centralized structured JSON logs with `correlationId` plus Distributed Tracing (Traces & Spans) pinpoint the slow downstream service and slash MTTR."
+  },
+  {
+    "id": "q-07-027",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "An order endpoint synchronously generates a PDF invoice and sends an email before returning HTTP 200, causing 8-second response times and dropped orders when the SMTP server blips. How should you re-architect this?",
+    "options": [
+      "Move the synchronous PDF + SMTP call into a second REST call from the browser",
+      "Cache the SMTP response in ElastiCache Redis with a 5-minute TTL",
+      "Persist the order, push a job onto an SQS queue (backed by a DLQ), return HTTP 202 immediately, and process PDF/email asynchronously in a worker",
+      "Increase the Load Balancer idle timeout to 60 seconds and deploy via Blue/Green"
+    ],
+    "correctIndex": 2,
+    "explanation": "Offloading slow async tasks (PDFs, emails) to SQS lets the HTTP API respond immediately, while a Dead-Letter Queue captures repeatedly failing jobs for inspection without losing orders."
+  },
+  {
+    "id": "q-07-028",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A client mandates Google Cloud (GCP) for a new platform that requires managed Kubernetes, a globally distributed SQL database, private object storage, and encrypted secret rotation. Which GCP stack maps cleanly to those requirements?",
+    "options": [
+      "Compute Engine, Firestore, Persistent Disk, and Cloud Trace",
+      "AKS, Cosmos DB, Blob Storage, and Key Vault",
+      "ECS Fargate, DynamoDB, S3, and KMS",
+      "GKE, Cloud Spanner, Cloud Storage, and Secret Manager"
+    ],
+    "correctIndex": 3,
+    "explanation": "On GCP, GKE provides managed Kubernetes, Cloud Spanner provides globally distributed SQL, Cloud Storage handles object storage, and Secret Manager handles secrets."
+  },
+  {
+    "id": "q-07-029",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A team plans to run a 25-minute financial reconciliation batch job and a sub-50ms p99 steady-traffic trading API on AWS Lambda. Which two FaaS constraints make Lambda a poor fit here?",
+    "options": [
+      "Lambda enforces a 15-minute execution limit (breaking the 25-minute job) and suffers cold starts (risking strict sub-50ms p99 SLAs)",
+      "Lambda lacks VPC support and cannot assume IAM Roles",
+      "Lambda requires manual Linux kernel patching and 2x Blue/Green EC2 billing",
+      "Lambda can only be triggered by CloudFront CDN cache misses"
+    ],
+    "correctIndex": 0,
+    "explanation": "FaaS (AWS Lambda) has a 15-minute maximum execution timeout and cold-start latency, making containers (ECS Fargate / Kubernetes) a better fit for long jobs and strict low-latency SLAs."
+  },
+  {
+    "id": "q-07-030",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "During a security audit, you find an AWS IAM User's static `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` stored in a CI variable for ECS containers to access S3 and RDS passwords. What is the Lead-level remediation?",
+    "options": [
+      "Move the static keys into an encrypted `.env` file committed to a private Git repo",
+      "Attach a least-privilege IAM Role to the ECS task for short-lived credentials, store DB credentials in Secrets Manager with rotation, and require MFA for human IAM users (never Root)",
+      "Grant the IAM User `AdministratorAccess` so permissions never fail during deployments",
+      "Replace the IAM User keys with a Subnet NACL rule allowing outbound traffic to S3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Services should use IAM Roles (short-lived credentials with Least Privilege, zero hardcoded keys), rotatable DB secrets belong in Secrets Manager, and human users require MFA without using Root."
+  },
+  {
+    "id": "q-07-031",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "Leadership wants to eliminate the manual production approval gate and adopt Continuous Deployment, but worries that unfinished features or regressions will hit users immediately. Which three safeguards must be in place first?",
+    "options": [
+      "Git Flow dual branches, manual SSH log checks, and monthly release freezes",
+      "Disabling SAST/SCA scans to speed up pipelines, public S3 buckets, and `git rebase` on `main`",
+      "Feature Flags to decouple deploy from release, real-time observability/alerting, and automated instant rollbacks (e.g., Canary/Blue-Green)",
+      "Manual QA sign-off tickets before every merge and 100% EC2 IaaS hosting"
+    ],
+    "correctIndex": 2,
+    "explanation": "Continuous Deployment safely removes manual approval gates only when guarded by Feature Flags, strong telemetry/alerting, and automated instant rollbacks."
+  },
+  {
+    "id": "q-07-032",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "Product wants to test two checkout UI variants simultaneously across user segments using request headers/rules to measure conversion rate, while Ops needs zero downtime. Which release strategy directly fits?",
+    "options": [
+      "Rolling update",
+      "Blue/Green deployment",
+      "Big-bang scheduled maintenance",
+      "A/B Testing"
+    ],
+    "correctIndex": 3,
+    "explanation": "A/B Testing routes specific user cohorts by rules or headers to different versions specifically to measure business conversion metrics with zero downtime."
+  },
+  {
+    "id": "q-07-033",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A 40-engineer team builds a single-version SaaS app that deploys weekly after a 2-day stabilization window, and wants to ditch the constant merge overhead of syncing `develop` and `main` in Git Flow. Which branching strategy fits best?",
+    "options": [
+      "Release Flow (One Flow): a single permanent `main` branch with short-lived `release/*` branches only for stabilization, and `hotfix/*` off `main`",
+      "Keep Git Flow but add a third permanent `staging` branch",
+      "Direct unreviewed commits to `main` with no Pull Requests or branch protection",
+      "Long-lived per-developer branches merged once per quarter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Release Flow (One Flow) eliminates Git Flow's dual permanent branch (`main` + `develop`) overhead while still supporting brief `release/*` stabilization windows and `hotfix/*` branches off `main`."
+  },
+  {
+    "id": "q-07-034",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "A regression slipped into `main` three days ago across 25 merged PRs. Why does standardizing on Squash Merge for PRs dramatically speed up incident recovery here?",
+    "options": [
+      "Squash Merge disables `git bisect` so engineers only inspect the newest commit",
+      "Each feature lands on `main` as one clean, passing atomic commit, making `git bisect` accurate and enabling an instant single-commit `git revert`",
+      "Squash Merge preserves every WIP commit (`fix typo`, `wip`) on `main` so you can revert individual lines",
+      "Squash Merge automatically rolls back RDS schema migrations in production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Collapsing noisy WIP commits into one atomic commit per PR keeps `main` clean and bisectable (`git bisect`) and lets you revert an entire faulty feature with one `git revert`."
+  },
+  {
+    "id": "q-07-035",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "An ALB in a Public Subnet receives HTTPS requests on port 443, and its Security Group allows inbound 443 and all outbound traffic. Yet clients time out after a colleague added a custom Subnet Network ACL allowing only inbound TCP 443 and outbound TCP 443. Why?",
+    "options": [
+      "Security Groups are stateless and blocked the return packet",
+      "The NAT Gateway stripped the TLS certificate from the response",
+      "NACLs are stateless, so the custom NACL is missing an outbound allow rule for ephemeral return ports (e.g., 1024–65535)",
+      "HTTPS responses always return to the client on port 5432"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because Network ACLs are stateless, allowing inbound 443 is not enough—you must also explicitly allow outbound ephemeral ports for return response traffic."
+  },
+  {
+    "id": "q-07-036",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "Your Multi-AZ PostgreSQL RDS instance hits 95% CPU during catalog read spikes. You introduce ElastiCache Redis using Cache-Aside. Why must cached entries still carry a sensible TTL?",
+    "options": [
+      "Redis refuses to store keys unless a TTL under 1 second is supplied",
+      "To force every cache read to bypass Redis and hit RDS for ACID compliance",
+      "Because Cache-Aside writes directly to Redis first and drops RDS writes after TTL expires",
+      "To bound data staleness if an invalidation event fails or out-of-band DB updates occur, while keeping memory bounded"
+    ],
+    "correctIndex": 3,
+    "explanation": "In Cache-Aside, a TTL prevents unbounded memory growth and ensures stale entries eventually expire even if cache invalidation is missed."
+  },
+  {
+    "id": "q-07-037",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "You are optimizing a slow GitHub Actions CI pipeline that runs full Docker builds and E2E browser tests before checking formatting or TypeScript types. How should you sequence the CI stages?",
+    "options": [
+      "Fail fast: cached dependency install (`npm ci`), lint, typecheck, SAST/SCA (SonarQube/Snyk), and unit tests before building the immutable artifact and running staging E2E",
+      "Run E2E tests first, then Docker multi-stage build, then lint and typecheck at the end",
+      "Skip SAST/SCA and unit tests on PRs and run them only after production deployment",
+      "Run `npm install` without caching on every job step to test npm registry availability"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fast, cheap checks (cached `npm ci`, lint, typecheck, SAST/SCA, unit tests) should run first to fail fast before expensive immutable artifact builds and staging integration/E2E suites."
+  },
+  {
+    "id": "q-07-038",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "After migrating to pay-as-you-go OpEx cloud services, a startup gets a surprise $18,000 monthly bill due to runaway container autoscaling and unexpiring debug logs. Which FinOps controls from the production cloud blueprint prevent this?",
+    "options": [
+      "Switch back to on-prem CapEx servers immediately",
+      "Configure Billing Budgets & Alarms, enforce log retention policies on CloudWatch/ELK, and size compute abstractions appropriately",
+      "Disable Auto Scaling and Health Checks across all environments",
+      "Replace Terraform IaC with manual console clicks so engineers notice costs faster"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cloud cost governance pairs Billing Budgets & Alarms for early anomaly detection with log retention policies and appropriate compute sizing/abstraction."
+  },
+  {
+    "id": "q-07-039",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "An enterprise client requires strict APAC/China regulatory compliance for one region, while a second client runs an Oracle ERP migration needing Autonomous DB, and a third requires Red Hat OpenShift hybrid cloud. Which niche clouds match each?",
+    "options": [
+      "IBM Cloud (APAC/China), Alibaba Cloud (Autonomous DB/ERP), Oracle Cloud (OpenShift hybrid)",
+      "Oracle Cloud (APAC/China), IBM Cloud (Autonomous DB/ERP), Alibaba Cloud (OpenShift hybrid)",
+      "Alibaba Cloud (APAC/China compliance), Oracle Cloud (Autonomous DB/ERP), IBM Cloud (Red Hat OpenShift hybrid)",
+      "Azure (China only), GCP (Oracle ERP only), AWS (OpenShift only)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Beyond the big three hyperscalers, IBM Cloud specializes in Red Hat OpenShift hybrid workloads, Oracle Cloud targets Autonomous DB/ERP, and Alibaba Cloud addresses APAC/China compliance."
+  },
+  {
+    "id": "q-07-040",
+    "deckId": "07-cloud-devops-cicd",
+    "deckTitle": "Cloud, DevOps, CI/CD & VCS",
+    "difficulty": "hard",
+    "question": "You deploy a React SPA to S3 behind CloudFront, but a security scan flags that users can still bypass CloudFront and fetch objects via the direct S3 bucket URL. What configuration is missing?",
+    "options": [
+      "Moving the S3 bucket into a Private Subnet behind a NAT Gateway",
+      "Replacing CloudFront with a Site-to-Site VPN",
+      "Enabling `git squash` on the frontend repository",
+      "Keeping the S3 bucket private and enforcing CloudFront Origin Access Control (OAC) so only CloudFront can read objects"
+    ],
+    "correctIndex": 3,
+    "explanation": "A production SPA setup uses a private encrypted S3 bucket paired with CloudFront Origin Access Control (OAC) so all public edge traffic must flow through CloudFront."
+  }
+]

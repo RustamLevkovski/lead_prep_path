@@ -111,7 +111,7 @@ import { AuthService } from '../../core/auth.service';
             </button>
 
             <p class="mt-6 text-center text-[11px] text-slate-400">
-              Secured by Firebase Authentication (<span class="font-mono">aurora-arena-poc</span>) &amp; NestJS server-side email whitelist enforcement.
+              Secured by Firebase Authentication (<span class="font-mono">lead-path</span>) &amp; NestJS server-side email whitelist enforcement.
             </p>
           }
         </div>

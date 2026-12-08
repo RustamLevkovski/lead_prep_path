@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-01-001",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "In software architecture, what is the primary difference between a Component and a Connector?",
+    "options": [
+      "A Component is always a deployable microservice, whereas a Connector is strictly an HTTP REST endpoint",
+      "A Component encapsulates a cohesive business or technical responsibility, whereas a Connector is the communication mechanism between components",
+      "A Component defines non-functional requirements, whereas a Connector defines functional requirements",
+      "A Component represents client-side UI code, whereas a Connector represents database storage"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Component is a modular building block (class, module, service, or subsystem), while a Connector is the mechanism enabling interaction between components (method calls, REST/gRPC, message queues, or event streams)."
+  },
+  {
+    "id": "q-01-002",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "Which quality characteristic does MTBF (Mean Time Between Failures) primarily measure?",
+    "options": [
+      "System reliability over operational time",
+      "Scalability under sudden traffic bursts",
+      "Average time to restore service after an outage",
+      "Code maintainability and cyclomatic complexity"
+    ],
+    "correctIndex": 0,
+    "explanation": "MTBF measures the average operational time between system failures, serving as a core metric for reliability, whereas MTTR measures average recovery time (operational resilience)."
+  },
+  {
+    "id": "q-01-003",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "What does MTTR (Mean Time To Repair) measure in a production system?",
+    "options": [
+      "The time needed to onboard a new engineer to a codebase",
+      "The total uptime percentage across a calendar year",
+      "The latency of the slowest 5% of API requests",
+      "The average time required to recover and restore service after a failure"
+    ],
+    "correctIndex": 3,
+    "explanation": "MTTR measures operational resilience by tracking the average time required to detect, repair, and restore a service after a failure occurs."
+  },
+  {
+    "id": "q-01-004",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "What defines an Idempotent operation?",
+    "options": [
+      "An operation that executes in constant time regardless of input size",
+      "An operation that stores session state inside local server RAM",
+      "An operation whose repeated execution with identical inputs produces the exact same system state as executing it once",
+      "An operation that produces zero side effects and never modifies external state"
+    ],
+    "correctIndex": 2,
+    "explanation": "Idempotence ensures that executing the same operation multiple times with identical inputs yields the exact same final system state as executing it once, which is vital for safe network retries."
+  },
+  {
+    "id": "q-01-005",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "What characterizes a Stateless Back-End server design?",
+    "options": [
+      "It has no database connections and serves only static HTML files",
+      "It stores zero client session state in local process memory between requests",
+      "It pins every user to a single server instance using sticky sessions",
+      "It runs exclusively as scheduled batch jobs rather than HTTP APIs"
+    ],
+    "correctIndex": 1,
+    "explanation": "A stateless backend holds no client session state in local server RAM; each request carries its own context (such as a signed JWT), and persistent state is externalized to a database or shared cache like Redis."
+  },
+  {
+    "id": "q-01-006",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "In Serverless (FaaS) computing, what is a Cold Start?",
+    "options": [
+      "Extra latency incurred when the cloud platform initializes a new runtime container for an idle function",
+      "A failed deployment caused by missing environment variables",
+      "The initial compile step of a frontend bundle in CI/CD",
+      "A manual reboot of a bare-metal database server after patching"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Cold Start occurs when a serverless platform spins up and initializes a fresh runtime container to handle a request for an idle function, adding startup latency."
+  },
+  {
+    "id": "q-01-007",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "What is the role of a Service Mesh (such as Istio or Linkerd) in a microservices architecture?",
+    "options": [
+      "It replaces relational databases with distributed key-value stores",
+      "It compiles backend services into a single deployable monolith",
+      "It generates frontend UI components directly from OpenAPI schemas",
+      "It provides a dedicated infrastructure layer managing service-to-service traffic, mTLS security, retries, and observability"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Service Mesh offloads cross-cutting service-to-service concerns—such as traffic routing, mTLS encryption, retries, and telemetry—into a dedicated infrastructure layer."
+  },
+  {
+    "id": "q-01-008",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "Which statement accurately distinguishes Functional Requirements from Non-Functional Requirements (NFRs)?",
+    "options": [
+      "Functional requirements are optional guidelines, whereas NFRs are strictly legal regulations",
+      "Functional requirements apply only to backend APIs, whereas NFRs apply only to frontend UIs",
+      "Functional requirements define what the system does, whereas NFRs define how well the system operates under real-world conditions",
+      "Functional requirements are measured by JMeter and SonarQube, whereas NFRs cannot be measured"
+    ],
+    "correctIndex": 2,
+    "explanation": "Functional requirements specify features and behaviors (what the system does), while NFRs/Quality Attributes specify measurable operational constraints such as performance, availability, security, and maintainability."
+  },
+  {
+    "id": "q-01-009",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "In Serverless ecosystems, how do FaaS and BaaS differ?",
+    "options": [
+      "FaaS is billed monthly per VM, while BaaS is billed per CPU core",
+      "FaaS runs custom event-driven functions (e.g., AWS Lambda), while BaaS provides managed backend capabilities (e.g., Auth0, Firebase)",
+      "FaaS is strictly for relational databases, while BaaS is for message queues",
+      "FaaS requires managing Kubernetes nodes, while BaaS requires managing Linux kernels"
+    ],
+    "correctIndex": 1,
+    "explanation": "FaaS (Function-as-a-Service) executes developer-written, event-driven functions billed per millisecond, whereas BaaS (Backend-as-a-Service) supplies ready-made managed services like authentication or hosted databases."
+  },
+  {
+    "id": "q-01-010",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "plain",
+    "question": "Which set of elements forms the high-level structural blueprint of Software Architecture?",
+    "options": [
+      "Components, Connectors, Configuration, Architectural Styles, Quality Attributes (NFRs), and Stakeholder alignment",
+      "Sprint backlogs, story points, and velocity charts",
+      "CSS stylesheets, SQL indexes, and unit test mocks",
+      "Git branch naming conventions, IDE themes, and linter rules"
+    ],
+    "correctIndex": 0,
+    "explanation": "Software architecture defines the system's Components, Connectors, Configuration (topology), Architectural Styles, and Quality Attributes (NFRs) aligned with Stakeholder concerns."
+  },
+  {
+    "id": "q-01-011",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "How does Service-Oriented Architecture (SOA) typically differ from Microservices in coupling and integration?",
+    "options": [
+      "SOA only runs on mobile clients, whereas Microservices only run on FaaS",
+      "SOA prohibits formal service contracts, whereas Microservices require an ESB for every call",
+      "SOA achieves zero operational complexity, whereas Microservices require a single shared database",
+      "SOA uses coarse-grained services integrated over a shared Enterprise Service Bus (ESB), whereas Microservices use small, domain-aligned services owning their own data stores"
+    ],
+    "correctIndex": 3,
+    "explanation": "SOA organizes coarse-grained enterprise services around a shared ESB and formal contracts (medium coupling), while Microservices decompose along bounded business domains with independent deployments and dedicated data stores."
+  },
+  {
+    "id": "q-01-012",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Which combination accurately describes Event-Driven Architecture (EDA) in terms of coupling, scaling, and operational trade-off?",
+    "options": [
+      "High coupling, whole-app scaling, and zero operational complexity",
+      "Medium coupling through an ESB, strict synchronous transactions, and low complexity",
+      "Very low coupling, independent per-consumer scaling, and high complexity around eventual consistency",
+      "Tight UI-to-database coupling with vertical-only scaling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Event-Driven Architecture decouples producers from consumers via a broker (e.g., Kafka, RabbitMQ, SQS), yielding very low coupling and per-consumer scaling at the cost of eventual consistency complexity."
+  },
+  {
+    "id": "q-01-013",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Which set of tools is specifically suited for testing and measuring the Security quality attribute?",
+    "options": [
+      "JMeter, Gatling, LoadRunner, and Chrome DevTools",
+      "OWASP ZAP, Burp Suite, SonarQube, Checkmarx, and Acunetix",
+      "UptimeRobot, Nagios, and Chaos Monkey",
+      "Pa11y, Axe, Figma, and UserTesting"
+    ],
+    "correctIndex": 1,
+    "explanation": "OWASP ZAP, Burp Suite, SonarQube, Checkmarx, and Acunetix measure security vulnerabilities and static/dynamic weaknesses, whereas JMeter/Gatling target performance and scalability."
+  },
+  {
+    "id": "q-01-014",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "A Lead wants automated verification that API consumers and providers do not break integration contracts, alongside cross-environment verification. Which NFR and tool pairing matches Interoperability?",
+    "options": [
+      "Interoperability — Postman, Newman, Pact contract tests, and BrowserStack",
+      "Portability — Vanta, Drata, and Nessus",
+      "Maintainability — Chaos Monkey and UptimeRobot",
+      "Availability — Checkmarx and Burp Suite"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interoperability measures external system integration and is verified with Postman, Newman, Pact contract tests, and BrowserStack, implemented through standard protocols (REST/OpenAPI/gRPC), API Gateways, and adapters."
+  },
+  {
+    "id": "q-01-015",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Which pairing correctly matches a Quality Attribute with its primary measurement tools?",
+    "options": [
+      "Maintainability — LoadRunner and Gatling",
+      "Compliance — Chaos Monkey and Sauce Labs",
+      "Scalability — Pa11y and Axe",
+      "Reliability — Sentry, ELK Stack, and Prometheus + Grafana"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reliability (tracking MTBF, MTTR, and error rates) is measured via observability and error-tracking stacks like Sentry, ELK Stack, and Prometheus + Grafana, whereas Maintainability uses SonarQube (Cyclomatic Complexity) and PR reviews."
+  },
+  {
+    "id": "q-01-016",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Which engineering tactics and measurement tools directly support the Availability quality attribute (e.g., 99.99% uptime)?",
+    "options": [
+      "Figma prototypes and heuristic audits measured by UserTesting",
+      "Data minimization and audit logs measured by Drata and Vanta",
+      "Multi-AZ redundancy, failover clusters, and tested backups verified by UptimeRobot, Nagios, and Chaos Monkey",
+      "Cyclomatic complexity reduction verified by ESLint and PR reviews"
+    ],
+    "correctIndex": 2,
+    "explanation": "Availability targets operational uptime (such as four nines) through Multi-AZ redundancy, failover clusters, and tested backup/restore procedures, monitored with UptimeRobot, Nagios, and failover testing tools like Chaos Monkey."
+  },
+  {
+    "id": "q-01-017",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Why must a Lead translate vague stakeholder desires like 'the app must be fast and reliable' into quantified NFR targets?",
+    "options": [
+      "Because unquantified NFRs make it impossible to use Agile sprints",
+      "Because measurable targets (e.g., p95 < 200ms, 99.99% uptime) drive objective tech choices, capacity planning, and CI/CD quality gates",
+      "Because vague goals prevent developers from using relational databases",
+      "Because quantified NFRs eliminate the need for functional requirements"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vague NFRs cannot be verified or engineered; expressing them as measurable, testable SLAs enables objective architectural trade-offs, capacity planning, and automated quality gates."
+  },
+  {
+    "id": "q-01-018",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Why does eliminating in-memory server sessions in favor of a Stateless Back-End improve both scalability and availability?",
+    "options": [
+      "Any instance behind a load balancer can serve any request, enabling effortless horizontal auto-scaling and zero-downtime restarts without dropping user sessions",
+      "It guarantees every API endpoint has zero network latency and skips authentication checks",
+      "It allows the database to be removed completely because JWTs store all domain data",
+      "It forces load balancers to use sticky sessions so traffic stays predictable"
+    ],
+    "correctIndex": 0,
+    "explanation": "When servers keep zero session state in local RAM, sticky sessions are unnecessary; instances can scale out or restart cleanly at any time without logging out active users."
+  },
+  {
+    "id": "q-01-019",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "Within the 12 Microservices Scaling Dimensions, how do Read Replication, Horizontal Sharding, and Caching complement one another?",
+    "options": [
+      "Caching replaces load balancers, while sharding replaces authentication",
+      "All three operate exclusively on frontend browser storage",
+      "Read Replication encrypts data at rest, while Sharding handles TLS termination",
+      "Caching absorbs frequent reads in memory (Redis/Memcached), Read Replication scales read queries, and Sharding partitions data horizontally across database nodes"
+    ],
+    "correctIndex": 3,
+    "explanation": "In-memory caching (read-through/cache-aside) reduces DB hits, read replicas distribute read traffic, and horizontal sharding splits data volume and write load across partitions."
+  },
+  {
+    "id": "q-01-020",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "medium",
+    "question": "What is the primary governance purpose of using the 12-factor Technology Choice Framework (documented via an ADR or weighted scoring matrix)?",
+    "options": [
+      "To mandate that every project adopts the newest framework on the market",
+      "To ensure only backend engineers decide the frontend stack",
+      "To base stack decisions on explicit business and technical constraints, preventing 'Resume-Driven Development' and building client trust",
+      "To bypass security and compliance reviews during MVP development"
+    ],
+    "correctIndex": 2,
+    "explanation": "Evaluating 12 objective criteria—from target platforms and compliance to team expertise and LTS support—prevents hype-driven ('Resume-Driven') choices and protects delivery timelines."
+  },
+  {
+    "id": "q-01-021",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A 5-engineer startup building an MVP with a clear domain wants to launch with 12 Microservices so they 'never have to refactor later.' As Lead, what is the strongest architectural argument against this?",
+    "options": [
+      "Microservices cannot be containerized with Docker or deployed to the cloud",
+      "A modular Layered Monolith avoids premature distributed-systems overhead (network latency, eventual consistency, distributed tracing) while keeping operational complexity low for a small team",
+      "Microservices are impossible to secure with OAuth2 and JWT",
+      "Layered Monoliths support independent per-service deployments better than Microservices"
+    ],
+    "correctIndex": 1,
+    "explanation": "For a small team building an MVP, Microservices introduce very high operational complexity and distributed-systems overhead without delivering business value; starting with a modular Layered Monolith keeps delivery fast and simple."
+  },
+  {
+    "id": "q-01-022",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "During a flash sale, a team configures Kubernetes HPA to triple stateless API pods, yet overall latency spikes and the primary database crashes. Which scaling blind spot explains this failure?",
+    "options": [
+      "Scaling only stateless compute pods without addressing database scaling, caching, or async queue decoupling simply drives higher concurrent load straight into the database bottleneck",
+      "They added too many read-through Redis caches in front of the database",
+      "They used stateless JWT tokens instead of sticky sessions on the load balancer",
+      "They decoupled checkout bursts using Kafka instead of synchronous REST calls"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scaling microservices spans 12 dimensions; scaling compute pods alone pushes more traffic onto a single primary DB unless relieved by caching, read replicas/sharding, async queues (Kafka/SQS), and circuit breakers."
+  },
+  {
+    "id": "q-01-023",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "During a rolling deployment, users report being unexpectedly logged out whenever a backend instance terminates. Inspection shows the load balancer uses sticky sessions and Express stores sessions in local memory. What is the Lead-level remediation?",
+    "options": [
+      "Increase the sticky session TTL on the load balancer to 24 hours",
+      "Add vertical CPU/RAM to each backend node so restarts happen less often",
+      "Switch from HTTP to FTP for authentication endpoints",
+      "Externalize session/auth state using signed JWTs or a shared Redis store, remove local session RAM, and disable sticky sessions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Storing sessions in local server RAM couples users to specific instances; moving to a stateless backend (JWTs in headers and shared Redis/DB state) enables zero-downtime restarts and seamless horizontal scaling."
+  },
+  {
+    "id": "q-01-024",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "Your stateless order API scales horizontally across 10 instances. Mobile clients on flaky networks automatically retry timed-out POST /orders requests, resulting in duplicate orders in the database. What architectural property is missing?",
+    "options": [
+      "Vertical scaling on the API gateway",
+      "Sticky sessions on the load balancer so retries hit the same instance",
+      "Idempotence on the API endpoint so repeated identical requests produce the same state as a single execution",
+      "A Service Mesh to convert all HTTP calls into WebSockets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Statelessness alone allows any instance to handle retries, but pairing stateless endpoints with Idempotence is what guarantees network retries never create duplicate records."
+  },
+  {
+    "id": "q-01-025",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A Lead must choose between AWS Lambda (FaaS) and containerized services for a latency-critical, steady-traffic payment authorization endpoint that requires complex cross-request tracing and low vendor lock-in. Why might FaaS be the wrong fit?",
+    "options": [
+      "FaaS bills per millisecond and scales to zero, which fails for steady low-traffic webhooks",
+      "FaaS introduces Cold Start latency, execution timeouts, distributed debugging/observability complexity, external state management overhead, and cloud vendor lock-in",
+      "FaaS requires managing OS patches and manual server provisioning",
+      "FaaS cannot be triggered by HTTP via an API Gateway"
+    ],
+    "correctIndex": 1,
+    "explanation": "While FaaS excels at spiky workloads, webhooks, and async jobs, its four core trade-offs—Cold Start latency, external state management, distributed debugging complexity, and vendor lock-in—can penalize steady, latency-sensitive APIs."
+  },
+  {
+    "id": "q-01-026",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "An IoT telemetry platform ingests 50,000 sensor events per second, feeding independent billing, alerting, and analytics consumers. Which architectural style fits best, and what operational challenge must the team design for?",
+    "options": [
+      "Event-Driven Architecture; the team must design for eventual consistency and async operational complexity",
+      "Layered Monolith; the team must design for tight presentation-to-DB coupling",
+      "Client-Server; the team must design for a centralized Enterprise Service Bus",
+      "SOA; the team must scale the entire system as a single monolithic process"
+    ],
+    "correctIndex": 0,
+    "explanation": "Event-Driven Architecture fits high-throughput async pipelines with decoupled, independently scalable consumers, but introduces high operational complexity around eventual consistency."
+  },
+  {
+    "id": "q-01-027",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A banking enterprise needs to integrate a mainframe ledger, an ERP system, and a legacy CRM using formal XML/SOAP contracts without rewriting those legacy systems. Which architectural style aligns best with this scenario?",
+    "options": [
+      "FaaS-only Serverless",
+      "Layered Monolith",
+      "Pure Event-Driven Architecture with browser-side consumers",
+      "SOA (Service-Oriented Architecture) using coarse-grained enterprise services over a shared ESB"
+    ],
+    "correctIndex": 3,
+    "explanation": "SOA is specifically well suited for legacy enterprise system integration, connecting coarse-grained services through formal contracts and a shared Enterprise Service Bus (ESB)."
+  },
+  {
+    "id": "q-01-028",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "Service A calls Service B synchronously. When Service B slows down under load, Service A exhausts its thread pool waiting and fails, triggering cascading failures upstream to the API Gateway. Which microservices scaling dimensions directly prevent this?",
+    "options": [
+      "Vertical Scaling and Functional Decomposition alone",
+      "Removing the load balancer so clients connect directly to Service B",
+      "Resilience & Fault Tolerance (circuit breakers, retries, fallbacks via Resilience4j) and Asynchronous Processing where sync coupling isn't required",
+      "Replacing Docker containers with a Layered Monolith database"
+    ],
+    "correctIndex": 2,
+    "explanation": "Circuit breakers, timeouts, and fallbacks (e.g., Resilience4j) halt cascading failures fast when a downstream dependency degrades, while async queues decouple non-critical calls."
+  },
+  {
+    "id": "q-01-029",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "Two separate teams deploy a Partner API and an Order Service independently, and an unexpected JSON field rename breaks production integration. Which NFR tactic and tool would have caught this pre-deploy?",
+    "options": [
+      "Availability — running Chaos Monkey in production",
+      "Interoperability — enforcing OpenAPI/gRPC schemas and running Pact contract tests via Newman/CI",
+      "Security — running OWASP ZAP dynamic scans",
+      "Portability — running Sauce Labs cross-browser tests"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interoperability relies on standard contracts (REST/OpenAPI/gRPC) and consumer-driven contract testing with tools like Pact and Postman/Newman to catch breaking schema changes before deployment."
+  },
+  {
+    "id": "q-01-030",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A payment gateway achieves 99.99% uptime over the quarter, yet monitoring shows 3% of successful HTTP 200 responses silently miscalculate tax totals due to a downstream rounding bug. Which NFR failed and which toolset detects it?",
+    "options": [
+      "Reliability failed (correct operation over time / error rate), detected and traced via Sentry, ELK Stack, Prometheus + Grafana, and automated testing",
+      "Availability failed, detected solely by UptimeRobot ping checks",
+      "Portability failed, detected by Docker container builds",
+      "Usability failed, detected by Pa11y accessibility audits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Availability tracks whether the service is reachable/up, whereas Reliability measures correct operation over time (MTBF, MTTR, error rates), verified with automated tests and monitored via Sentry, ELK, and Prometheus + Grafana."
+  },
+  {
+    "id": "q-01-031",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A healthcare portal must meet WCAG 2.1 AA accessibility standards (measured via Pa11y/Axe) AND satisfy HIPAA/GDPR regulatory audits (measured via Vanta/Drata and Nessus). How do these two NFRs map in the Quality Attributes matrix?",
+    "options": [
+      "Both fall under Portability and are solved solely by Kubernetes",
+      "WCAG 2.1 AA belongs to Scalability, while HIPAA belongs to Performance",
+      "Both fall under Maintainability and are verified by Cyclomatic Complexity",
+      "WCAG 2.1 AA belongs to Usability (ease of use & accessibility), while HIPAA/GDPR adherence belongs to Compliance (data minimization, audit logs, access controls)"
+    ],
+    "correctIndex": 3,
+    "explanation": "In the 10 Quality Attributes matrix, Usability covers ease of use and accessibility (e.g., <= 2 clicks, WCAG AA via Pa11y/Axe), whereas Compliance covers legal/regulatory adherence (GDPR, HIPAA, ADA via Vanta, Drata, Nessus)."
+  },
+  {
+    "id": "q-01-032",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "You are selecting a backend stack for a regulated financial-services platform with an enterprise Java/TypeScript client ecosystem. A senior developer proposes a brand-new 0.x experimental language they want to learn. Using the Technology Choice Framework, how do you decide?",
+    "options": [
+      "Approve the experimental language to maximize developer excitement and hiring buzz",
+      "Choose whichever framework has the fewest lines of boilerplate regardless of LTS or compliance",
+      "Prioritize Technical & Compliance Limitations, Security Track Record, Client Ecosystem & Integration, Team Expertise, and Long-Term LTS Support over hype",
+      "Skip evaluation and let each microservice team pick a different experimental runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "In regulated domains like financial services, the Technology Choice Framework prioritizes security track record, compliance, LTS support, team expertise, and client ecosystem alignment over bleeding-edge experimentation."
+  },
+  {
+    "id": "q-01-033",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A client asks for a simple internal admin form to launch in 3 weeks, and a developer proposes adopting a heavy enterprise frontend framework with complex state machinery. Which factors in the Technology Choice Framework argue for a lighter approach?",
+    "options": [
+      "Hardware Compliance Limitations and Multi-AZ Failover",
+      "Need for a Framework (complexity vs. overhead) and Expediency / Time-to-Market",
+      "Database Sharding and Service Mesh mTLS",
+      "Cold Start Latency and Cyclomatic Complexity"
+    ],
+    "correctIndex": 1,
+    "explanation": "Evaluating 'Need for a Framework' (weighing complexity against overhead) and 'Expediency / Time-to-Market' alongside Functional/NFRs prevents unnecessary architectural weight on tight-timeline, simple scopes."
+  },
+  {
+    "id": "q-01-034",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A Product Owner blocks refactoring requests because 'customers don't pay for clean code.' How does a Lead operationalize technical debt repayment using the 5-stage governance loop?",
+    "options": [
+      "Log items in a Technical Debt Register, score via Impact x Risk x Effort, frame debt in business terms (velocity/outage risk), and reserve 10-20% sprint capacity plus Definition of Done rules",
+      "Halt all product features for three months without stakeholder alignment",
+      "Secretly refactor core modules during feature tickets without informing stakeholders",
+      "Delete SonarQube from CI so code smells stop appearing in reports"
+    ],
+    "correctIndex": 0,
+    "explanation": "Making debt visible in a Technical Debt Register, prioritizing by business impact and risk vs. effort, and embedding 10-20% continuous sprint capacity plus DoD standards turns debt into an aligned business investment."
+  },
+  {
+    "id": "q-01-035",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "During Stage 4 (Execute Safely) of handling technical debt on a fragile, untested billing module, what must the engineering team do BEFORE refactoring the implementation?",
+    "options": [
+      "Rewrite the module from scratch in a new programming language",
+      "Merge directly to main without PR review to save sprint capacity",
+      "Disable production logging to speed up deployment",
+      "Write automated regression or characterization tests first, then refactor incrementally and update documentation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Safe debt execution requires establishing a safety net of automated regression/characterization tests before making incremental refactoring changes and updating documentation."
+  },
+  {
+    "id": "q-01-036",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "In Stage 5 (Monitor & Report) of the Technical Debt governance process, which concrete metrics should appear on stakeholder dashboards to demonstrate progress?",
+    "options": [
+      "Lines of code written per developer and total Git commits",
+      "Number of Scrum meetings attended per sprint",
+      "Cyclomatic Complexity, code smells, and Technical Debt Ratio trends",
+      "Browser market share and marketing click-through rate"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tracking objective health metrics—such as Cyclomatic Complexity, code smells, and Technical Debt Ratio—gives stakeholders transparent evidence of improving maintainability and reduced risk."
+  },
+  {
+    "id": "q-01-037",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "A monolithic e-commerce backend has grown too large for 6 product squads, causing constant merge conflicts and coupled releases. Under the 12 Scaling Dimensions, which dimension guides how to split the monolith cleanly?",
+    "options": [
+      "Vertical Scaling by doubling primary DB RAM",
+      "Functional Decomposition along bounded business domains using DDD and Event Storming",
+      "Adding a CDN in front of the monolith without changing code boundaries",
+      "Switching from JWT to local server-memory sessions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Functional Decomposition uses Domain-Driven Design (DDD) and Event Storming to split a monolith along coherent business domain boundaries so squads can deploy independently."
+  },
+  {
+    "id": "q-01-038",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "In a dynamic auto-scaling microservices cluster where pod IP addresses constantly change, which two scaling dimensions work together to locate healthy instances and enforce mTLS traffic policies?",
+    "options": [
+      "Service Discovery (Consul, Eureka, Kubernetes DNS) and Service Mesh (Istio, Linkerd)",
+      "Vertical Scaling and Static HTML caching",
+      "Manual /etc/hosts editing and Sticky Sessions",
+      "Functional Decomposition and ESLint static analysis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Service Discovery dynamically registers and resolves ephemeral instance endpoints, while a Service Mesh manages inter-service routing, mTLS security, retries, and observability."
+  },
+  {
+    "id": "q-01-039",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "Using the skyscraper analogy for Software Architecture, why does a Lead focus architectural effort on load-bearing decisions early while deferring cosmetic details?",
+    "options": [
+      "Because cosmetic UI colors cannot be changed after deployment",
+      "Because stakeholders only review visual mockups and never care about NFRs",
+      "Because ADRs prohibit changing any library after Sprint 1",
+      "Because structural decisions (components, boundaries, data topology) are expensive to reverse once built, directly serving early Decision Making, Risk Management, and Cost Efficiency"
+    ],
+    "correctIndex": 3,
+    "explanation": "Architecture locks in hard-to-reverse structural decisions early (like load-bearing columns in a building), giving Leads leverage over risk management, long-term cost efficiency, and controlled evolution."
+  },
+  {
+    "id": "q-01-040",
+    "deckId": "01-architecture-system-design",
+    "deckTitle": "Architecture & System Design",
+    "difficulty": "hard",
+    "question": "An enterprise client mandates that the new platform must be able to migrate from AWS to Azure or on-premises Linux servers with minimal rework. Which Quality Attribute governs this requirement and which techniques satisfy it?",
+    "options": [
+      "Interoperability — Pact contract tests and Figma prototypes",
+      "Scalability — BlazeMeter stress tests and Vertical Scaling",
+      "Portability — Docker containers, Kubernetes, abstracted cloud interfaces, and cross-platform CI",
+      "Usability — Heuristic audits and WCAG 2.1 AA compliance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Portability measures the ease of moving software across OS or cloud environments, implemented via Docker containers, Kubernetes, and abstracted cloud interfaces, and verified with cross-platform CI."
+  }
+]

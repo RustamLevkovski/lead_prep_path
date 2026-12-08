@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-09-001",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "What does the Definition of Ready (DoR) represent in agile delivery?",
+    "options": [
+      "An entry checklist a user story must pass—such as clear acceptance criteria, estimation, ready designs, and no blockers—before entering Sprint Planning",
+      "An exit quality checklist verifying code review, passing tests, staging deployment, and PO acceptance before closing a story",
+      "A probabilistic forecast based on historical cycle time percentiles indicating when a ticket will finish",
+      "A hierarchical decomposition of project deliverables following the 100% Rule"
+    ],
+    "correctIndex": 0,
+    "explanation": "DoR acts as the entry gate before Sprint Planning so the team does not pull vague, unestimated, or blocked stories into a sprint. DoD is the exit gate before a story is considered complete."
+  },
+  {
+    "id": "q-09-002",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "Which checklist serves as the exit quality gate confirming code is reviewed, tests pass, documentation is updated, staging is deployed, and the PO has accepted the work?",
+    "options": [
+      "Definition of Ready (DoR)",
+      "Definition of Done (DoD)",
+      "Scope of Work (SOW)",
+      "Service Level Expectation (SLE)"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Definition of Done (DoD) is the exit quality checklist that guarantees every completed increment meets production readiness and acceptance standards before closure."
+  },
+  {
+    "id": "q-09-003",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "How do Lead Time and Cycle Time differ in flow-based delivery metrics?",
+    "options": [
+      "Lead Time measures only automated CI/CD pipeline execution, whereas Cycle Time measures manual QA testing",
+      "Lead Time measures active coding hours only, whereas Cycle Time includes backlog waiting time",
+      "Lead Time is total time from request creation to production delivery, whereas Cycle Time is active work time from In Progress to Done",
+      "Lead Time is tracked exclusively in Scrum sprints, whereas Cycle Time is tracked exclusively in Waterfall Gantt charts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lead Time captures the full customer-facing wait from ticket creation to production delivery, while Cycle Time isolates active execution from In Progress to Done."
+  },
+  {
+    "id": "q-09-004",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "In Kanban metrics, what is a Cumulative Flow Diagram (CFD) primarily used to expose?",
+    "options": [
+      "Individual developer velocity across 2-week sprints",
+      "Cost variance against the Earned Value Management baseline",
+      "The exact probability of finishing a single user story within 24 hours",
+      "Workflow bottlenecks, revealed immediately when a stacked column band widens over time"
+    ],
+    "correctIndex": 3,
+    "explanation": "A CFD is a stacked area chart showing ticket counts per workflow column over time; when a band widens, work is accumulating in that stage and exposing a bottleneck."
+  },
+  {
+    "id": "q-09-005",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "What does a Service Level Expectation (SLE) communicate to stakeholders?",
+    "options": [
+      "A probabilistic delivery forecast derived from historical cycle time percentiles, such as '85% of tickets finish in 6 days or less'",
+      "A legally binding penalty clause triggered when a sprint velocity drops below target",
+      "The maximum number of story points allowed in a single sprint backlog",
+      "The contractual uptime guarantee provided by a third-party cloud vendor"
+    ],
+    "correctIndex": 0,
+    "explanation": "An SLE uses historical cycle time percentiles to give stakeholders a data-backed probabilistic forecast of how long an item typically takes to complete."
+  },
+  {
+    "id": "q-09-006",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "How do a Scope of Work (SOW) and a Work Breakdown Structure (WBS) complement each other?",
+    "options": [
+      "SOW maps team roles to tasks, while WBS sets the team's daily WIP limits",
+      "SOW defines 'the What' (deliverables, boundaries, timeline), while WBS defines 'the How' (hierarchical work packages following the 100% Rule)",
+      "SOW replaces architectural design documents, while WBS replaces automated integration testing",
+      "SOW is created during Sprint Retrospectives, while WBS is used only for incident post-mortems"
+    ],
+    "correctIndex": 1,
+    "explanation": "The SOW establishes contractual deliverables, timeline, and out-of-scope boundaries ('the What'), and the WBS decomposes 100% of that scope into assignable work packages ('the How')."
+  },
+  {
+    "id": "q-09-007",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "Which strict governance rule governs every row of a RACI Matrix?",
+    "options": [
+      "Every row must have at least two Accountable owners for redundancy",
+      "Every team member must be marked Consulted on every deliverable row",
+      "Every row must have at least one Responsible (R) doer and strictly one Accountable (A) decision owner",
+      "Accountable and Informed must always be assigned to the same person"
+    ],
+    "correctIndex": 2,
+    "explanation": "A RACI matrix prevents ownership ambiguity by requiring at least one Responsible person doing the work and strictly one Accountable owner per row."
+  },
+  {
+    "id": "q-09-008",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "In Three-Point PERT estimation using Optimistic (O), Most Likely (M), and Pessimistic (P) values, what is the formula for Expected Time (TE)?",
+    "options": [
+      "TE = (O + M + P) / 3",
+      "TE = (O + 2M + P) / 4",
+      "TE = (P - O) / 6",
+      "TE = (O + 4M + P) / 6"
+    ],
+    "correctIndex": 3,
+    "explanation": "PERT weights the Most Likely estimate four times to calculate TE = (O + 4M + P) / 6, while (P - O) / 6 gives the standard deviation (sigma)."
+  },
+  {
+    "id": "q-09-009",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "What is the primary output of a Spike in agile software estimation?",
+    "options": [
+      "Knowledge gained from a short, time-boxed research or prototype effort to reduce estimation uncertainty",
+      "A production-ready microservice deployed directly to customers without QA",
+      "An unscheduled scope addition accepted mid-sprint without Product Owner approval",
+      "A formal HR document initiating a Performance Improvement Plan"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Spike is a short, time-boxed investigation or prototype whose sole deliverable is knowledge that de-risks unknowns so the team can estimate accurately."
+  },
+  {
+    "id": "q-09-010",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "plain",
+    "question": "Which Scrum configuration accurately reflects its standard roles and ceremonies?",
+    "options": [
+      "2 roles (PM, Tech Lead) and 3 ceremonies (Planning, Demo, Post-Mortem)",
+      "3 roles (Product Owner, Scrum Master, Cross-Functional Dev Team) and 4 ceremonies (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective)",
+      "4 roles (PO, BA, QA Lead, Architect) and 2 ceremonies (Standup, Release)",
+      "3 roles (Project Manager, QA Manager, Sponsor) and 5 phase gates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scrum defines 3 roles (Product Owner, Scrum Master, Cross-Functional Self-Organizing Dev Team) operating within time-boxed sprints through 4 ceremonies."
+  },
+  {
+    "id": "q-09-011",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "According to Little's Law (Cycle Time = WIP / Throughput), what is the most direct operational lever a Lead can pull to speed up Cycle Time without adding headcount?",
+    "options": [
+      "Increase the number of parallel tickets in progress so everyone stays 100% busy",
+      "Remove the Definition of Done so tickets move to Done faster",
+      "Lower Work In Progress (WIP) limits so fewer items compete for active team attention",
+      "Switch from Kanban to Waterfall with a frozen 6-month scope baseline"
+    ],
+    "correctIndex": 2,
+    "explanation": "Little's Law shows Cycle Time equals WIP divided by Throughput; enforcing stricter WIP limits reduces context switching and waiting queues, directly lowering Cycle Time."
+  },
+  {
+    "id": "q-09-012",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "Why does a Lead Engineer pair both DoR and DoD rather than relying on DoD alone?",
+    "options": [
+      "DoR replaces the need for automated unit tests, while DoD replaces Sprint Planning",
+      "DoR defines contractual pricing in the SOW, while DoD tracks team velocity",
+      "DoR applies only to Waterfall projects, while DoD applies only to Kanban boards",
+      "DoR prevents the team from pulling vague or blocked work into a sprint, while DoD guarantees completed increments meet production quality"
+    ],
+    "correctIndex": 3,
+    "explanation": "DoD catches quality gaps at the exit, but without DoR as an entry gate, teams waste sprint capacity discovering missing designs, unclear acceptance criteria, or external blockers mid-sprint."
+  },
+  {
+    "id": "q-09-013",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "When comparing Scrum and Kanban, which scenario strongly favors Kanban over Scrum?",
+    "options": [
+      "A support and maintenance stream where urgent production priorities shift daily and continuous flow matters more than fixed sprint goals",
+      "A brand-new product build requiring regular stakeholder demos around bi-weekly sprint commitments",
+      "A heavily regulated fixed-price contract requiring exhaustive upfront specifications and zero requirement changes",
+      "A project that needs Sprint Velocity and Release Burndown charts to measure bi-weekly story point commitments"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kanban excels in continuous-flow environments like support and maintenance where priorities change daily, optimizing flow via WIP limits, Cycle Time, Throughput, and Aging WIP."
+  },
+  {
+    "id": "q-09-014",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "Why does Planning Poker require team members to reveal their modified Fibonacci estimates simultaneously?",
+    "options": [
+      "To convert story points directly into individual developer billable hours",
+      "To prevent psychological anchoring bias from loud or senior voices and surface hidden assumptions",
+      "To eliminate the need for a Product Owner during Sprint Planning",
+      "To satisfy Earned Value Management audit requirements in Waterfall delivery"
+    ],
+    "correctIndex": 1,
+    "explanation": "Simultaneous reveal stops junior or quieter engineers from anchoring on the first senior number spoken, forcing outliers to discuss technical assumptions and complexity."
+  },
+  {
+    "id": "q-09-015",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "What is the core trade-off between Top-Down and Bottom-Up software estimation?",
+    "options": [
+      "Top-Down requires a completed WBS first, whereas Bottom-Up guesses based on T-shirt sizes alone",
+      "Top-Down guarantees zero variance under high uncertainty, whereas Bottom-Up introduces optimism bias",
+      "Top-Down provides a fast macro ballpark early, whereas Bottom-Up sums detailed WBS leaf tasks—taking longer but yielding higher accuracy",
+      "Top-Down is used exclusively for NFRs, whereas Bottom-Up ignores NFRs and contingency buffers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Top-Down gives quick executive ballparks for early discovery, while Bottom-Up takes more effort to sum granular WBS work packages in exchange for significantly greater accuracy."
+  },
+  {
+    "id": "q-09-016",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "Which principle best summarizes what a Lead Engineer can and cannot delegate?",
+    "options": [
+      "You can delegate final accountability and PIPs, as long as you keep routine reporting yourself",
+      "You should never delegate technical implementation or customer updates to teammates",
+      "You can delegate strategic architectural vision, provided you review code at the end of the quarter",
+      "You can delegate execution (modular implementation, research, routine updates), but never final accountability, performance management, or strategic vision"
+    ],
+    "correctIndex": 3,
+    "explanation": "Effective Leads delegate modular implementation, research, low-risk reversible decisions, and routine reporting with clear checkpoints while retaining non-delegable accountability, strategic vision, and HR/performance duties."
+  },
+  {
+    "id": "q-09-017",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "Why does pairing Autonomy, Mastery, and Purpose with SMART goals outperform relying solely on extrinsic perks for engineer retention?",
+    "options": [
+      "Intrinsic motivation sustains long-term engagement and ownership among senior engineers far longer than transactional perks alone",
+      "Intrinsic motivation eliminates the need for fair compensation or recognition",
+      "Autonomy removes the requirement for code reviews, DoD, and architectural guardrails",
+      "SMART goals allow Leads to skip 1-on-1 check-ins throughout the year"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fair extrinsic recognition matters, but Autonomy, Mastery, and Purpose paired with co-created SMART career goals drive deep intrinsic commitment that retains experienced engineers."
+  },
+  {
+    "id": "q-09-018",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "In the Eisenhower Matrix, how should a Lead handle tasks in Quadrant 2 (Important, Not Urgent) versus Quadrant 3 (Urgent, Not Important)?",
+    "options": [
+      "Eliminate Q2 tasks completely and personally execute all Q3 tasks immediately",
+      "Proactively schedule Q2 tasks (architecture, mentoring, tech debt) and delegate Q3 tasks (interruptions/routine requests)",
+      "Defer both Q2 and Q3 until the end of the release cycle",
+      "Move all Q2 tasks into Q4 and apply Pomodoro only to Q3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scheduling Quadrant 2 work protects strategic Lead priorities like mentoring and architecture, while delegating Quadrant 3 noise keeps urgent distractions from consuming the Lead's day."
+  },
+  {
+    "id": "q-09-019",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "What is the key rule when delivering negative feedback to a teammate?",
+    "options": [
+      "Raise the issue in the team Daily Scrum so everyone learns from the mistake simultaneously",
+      "Focus on the engineer's personality traits so they understand how they are perceived",
+      "Hold the conversation in private using concrete objective examples, critiquing behavior/outcomes rather than the person, and co-create an action plan",
+      "Wait until the annual performance review to group all negative examples together"
+    ],
+    "correctIndex": 2,
+    "explanation": "Private, timely, fact-based feedback targeting observable behavior and outcomes preserves psychological safety and shifts the conversation to a joint action plan."
+  },
+  {
+    "id": "q-09-020",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "medium",
+    "question": "In a Technical Risk Register, which response strategy matches building a quick Proof of Concept (PoC) and adding automated failover tests for a risky integration?",
+    "options": [
+      "Avoid",
+      "Transfer",
+      "Accept",
+      "Reduce / Mitigate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reduce/Mitigate lowers the probability or impact of a risk through proactive engineering actions like PoCs, tests, and redundancy, whereas Avoid changes the design to eliminate it and Transfer shifts liability via vendor SLAs."
+  },
+  {
+    "id": "q-09-021",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "You are kicking off a greenfield enterprise project from scratch. Stakeholders want feature coding to start tomorrow morning. What should you insist on establishing before the first feature commit?",
+    "options": [
+      "Align scope, NFRs, and out-of-scope boundaries; choose the SDLC methodology; establish WBS, Risk Register, RACI, architecture blueprint, Dev/Staging/Prod CI/CD, and DoR/DoD",
+      "Generate the entire 6-month backlog of detailed subtasks in Jira and freeze every UI screen before discussing CI/CD",
+      "Skip the SOW and RACI to stay agile, and configure Staging and Production environments only after Sprint 3",
+      "Assign every team member as Accountable in the RACI and defer NFRs until pre-launch hardening"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strong kick-off governance aligns scope/NFRs, methodology, WBS, Risk Register, RACI, architecture, Dev/Staging/Prod CI/CD pipelines, and DoR/DoD upfront so delivery is predictable from Sprint 1."
+  },
+  {
+    "id": "q-09-022",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "A client operates in a heavily regulated medical device domain with fixed contractual scope, strict phase-gate audit documentation, and zero tolerance for mid-stream requirement shifts. Which SDLC methodology best fits, and why?",
+    "options": [
+      "Kanban, because eliminating sprint commitments removes the need for compliance documentation",
+      "Waterfall, because sequential phase gates provide upfront budget predictability and exhaustive compliance documentation for fixed, regulated scope",
+      "Unstructured ad-hoc iterations, because formal requirements analysis (SRS) slows down medical deployments",
+      "Scrum with 1-week sprints and no DoD, so testing can be deferred until final regulatory submission"
+    ],
+    "correctIndex": 1,
+    "explanation": "Among the 10 methodology factors, regulatory criticality and stable fixed scope favor Waterfall's sequential phase gates and thorough compliance artifacts, despite its rigidity to change."
+  },
+  {
+    "id": "q-09-023",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "During a production release audit, you discover the 'Security Sign-Off' row in the project RACI lists both the Tech Lead and the QA Lead as 'A' (Accountable), and a critical vulnerability slipped through because each thought the other approved it. How do you fix the governance gap?",
+    "options": [
+      "Add the Product Owner as a third 'A' so three people double-check future releases",
+      "Convert all 'A' entries to 'I' (Informed) so the whole team shares equal blame",
+      "Enforce the strict RACI rule of one 'A' per row to designate a single decision owner, while keeping others as 'R' or 'C'",
+      "Replace the RACI matrix with a Cumulative Flow Diagram to track security sign-offs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shared 'A' ownership creates diffusion of responsibility ('I thought they owned it'). Every RACI row must have strictly one Accountable decision owner, supported by Responsible doers and Consulted SMEs."
+  },
+  {
+    "id": "q-09-024",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Your team estimates a complex legacy data migration using PERT: Optimistic = 3 days, Most Likely = 6 days, Pessimistic = 15 days. What are the Expected Time (TE) and Standard Deviation (sigma), and how should you present this to leadership?",
+    "options": [
+      "TE = 8 days, sigma = 4 days; commit to exactly 8 days as a fixed single-date deadline",
+      "TE = 6 days, sigma = 3 days; report only the Most Likely value to appear confident",
+      "TE = 7 days, sigma = 3 days; absorb all uncertainty via mandatory weekend overtime",
+      "TE = 7 days, sigma = 2 days; present a confidence range (e.g., 7 +/- 2 days) rather than false single-date precision"
+    ],
+    "correctIndex": 3,
+    "explanation": "TE = (3 + 4*6 + 15) / 6 = 42 / 6 = 7 days, and sigma = (15 - 3) / 6 = 2 days. Presenting a confidence range sets realistic executive expectations under uncertainty."
+  },
+  {
+    "id": "q-09-025",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Sales asks you to estimate a 9-month enterprise platform integration full of unfamiliar third-party APIs and vague requirements. Which strategy produces the most defensible estimate?",
+    "options": [
+      "Decompose via WBS to separate knowns from unknowns, run time-boxed Spikes on unknowns, consult experts (Delphi/historical benchmarks), include NFRs and reserves, and give confidence ranges refined via Rolling Wave Planning",
+      "Multiply a single developer's gut-feel coding hours by 1.1 and commit to an exact launch day",
+      "Use Planning Poker on the entire 9-month epic as one giant story without breaking it down or accounting for NFRs",
+      "Refuse to provide any range until every line of third-party vendor documentation is rewritten"
+    ],
+    "correctIndex": 0,
+    "explanation": "High uncertainty and large scope require WBS decomposition, time-boxed Spikes, historical/Delphi triangulation, explicit NFRs and risk buffers, and confidence ranges refined iteratively via Rolling Wave Planning."
+  },
+  {
+    "id": "q-09-026",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Midway through a milestone, your team realizes an API integration estimate was off by 40% due to undocumented legacy debt. Following the 7-Step Failed Estimation Protocol, what is the right sequence of actions?",
+    "options": [
+      "Hide the slippage until the Sprint Review, demand unpaid overtime, and blame the previous team",
+      "Acknowledge early and transparently, run root-cause analysis, re-estimate remaining work, present Iron Triangle options (MoSCoW de-scope, specialist, or timeline extension), tighten check-ins, retro, and recalibrate baselines",
+      "Quietly drop automated tests and code reviews from the DoD so the original date looks met on paper",
+      "Immediately add three new junior engineers to the current sprint to double coding capacity"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stakeholders forgive early, data-backed course corrections—not last-minute surprises. Raising the flag immediately with root-cause data and Iron Triangle options preserves trust and delivery quality."
+  },
+  {
+    "id": "q-09-027",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "On Day 4 of a 2-week sprint, a stakeholder demands adding an urgent 5-point feature immediately. When you ask for capacity, they offer to 'temporarily lend' a brand-new developer from another account for this sprint. What should you do?",
+    "options": [
+      "Accept both the new story and the new developer immediately so sprint velocity increases by 5 points",
+      "Force the team to work nights and weekends every sprint to absorb unplanned work without touching the backlog",
+      "Assess urgency with the PO and swap an unstarted 5-point sprint story to protect the Sprint Goal, while declining a mid-sprint new developer due to Brooks's Law onboarding overhead",
+      "Cancel the Sprint Review and convert the team to Waterfall mid-sprint"
+    ],
+    "correctIndex": 2,
+    "explanation": "Swapping equivalent unstarted scope with the PO protects the Sprint Goal and sustainable pace, whereas adding a brand-new developer mid-sprint triggers Brooks's Law—onboarding overhead slows the active sprint further."
+  },
+  {
+    "id": "q-09-028",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "You are leading a fixed-scope Waterfall project where a backend database migration task on the Gantt Critical Path is slipping, and the client keeps emailing informal change requests. Which traditional controls keep the timeline intact?",
+    "options": [
+      "Daily standups, story point velocity tracking, and informal Slack approvals",
+      "Removing the WBS and switching to unestimated T-shirt sizing",
+      "Allowing developers to accept informal email requests directly into the critical path",
+      "Enforcing the Frozen Scope Baseline via a formal Change Control Board, tracking Critical Path & Earned Value Management (EVM), applying Resource Leveling, and using Schedule Buffers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Traditional Waterfall timelines rely on a Frozen Scope Baseline gated by a Change Control Board, alongside Critical Path tracking, Resource Leveling, Schedule Buffers, and EVM."
+  },
+  {
+    "id": "q-09-029",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Your team is overloaded, so you decide to delegate two items to a trusted Senior Engineer: (A) owning the modular checkout microservice implementation and routine client status updates, and (B) conducting an underperforming teammate's formal PIP review and assuming final contractual accountability for the release. Which assessment is correct?",
+    "options": [
+      "Delegating (A) is appropriate with clear boundaries, whereas delegating (B) violates non-delegable Lead responsibilities",
+      "Both (A) and (B) should be delegated so the Lead can focus exclusively on pre-sales",
+      "Delegating (B) is fine, whereas routine technical customer updates in (A) can never be delegated",
+      "Neither (A) nor (B) can be delegated because a Lead must write all microservice code personally"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modular technical implementation and routine technical updates can be delegated with checkpoints, but final accountability and HR performance management (reviews, PIPs, terminations) can never be delegated."
+  },
+  {
+    "id": "q-09-030",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "An ambitious Junior Engineer asks to take over a high-risk, complex distributed payment module single-handedly. How do you grow them without jeopardizing production SLAs?",
+    "options": [
+      "Deny the request permanently and restrict them to fixing CSS typos for the next year",
+      "Assess readiness, carve a well-bounded lower-risk pilot slice with clear guardrails and checkpoints, pair them with a Senior mentor for design review, and stay ready to step in if delivery is at risk",
+      "Hand over the entire payment module without checkpoints so they experience true sink-or-swim autonomy",
+      "Assign the whole module to them in secret without informing the team or Senior engineers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Incremental complexity via a bounded pilot slice, clear checkpoints, senior mentor pairing, and open team communication stretches juniors safely while protecting delivery."
+  },
+  {
+    "id": "q-09-031",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "New hires on your account spend their first three weeks waiting for repo/VPN access and guessing how the architecture works, delaying productivity and hurting retention. What onboarding overhaul fixes this?",
+    "options": [
+      "Ask new hires to spend their first month reading raw production commit logs with no mentor assigned",
+      "Skip 1-on-1s during the first 90 days so new hires aren't distracted from setup",
+      "Pre-provision access before Day 1, establish a 30-60-90 plan, assign a dedicated Buddy/Mentor and starter tickets, run regular 1-on-1s, and maintain living docs (Setup Guide, ADRs, Org Chart, FAQ)",
+      "Give them the highest-complexity production bug on Day 1 without a local setup guide"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pre-boarding access, a structured 30-60-90 plan, a dedicated buddy, curated starter tickets, and living onboarding/ADR docs cut ramp-up time dramatically."
+  },
+  {
+    "id": "q-09-032",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "As a Lead, your calendar is fragmented by constant Slack pings, ad-hoc PR reviews, and open-ended architecture meetings that drag on for hours without decisions. Which combination of time-management techniques directly resolves this?",
+    "options": [
+      "Multitasking across 8 browser tabs simultaneously and eliminating all written agendas",
+      "Handling every Slack message and PR review the exact second it arrives to minimize queue count",
+      "Working longer evenings so Parkinson's Law naturally compresses meeting durations",
+      "Using Time Blocking for deep work, Batch Processing for emails and PR reviews, and strict Timeboxing to counter Parkinson's Law"
+    ],
+    "correctIndex": 3,
+    "explanation": "Batch Processing stops context-switching on messages/PRs, Time Blocking protects deep Quadrant 2 focus, and strict Timeboxing counters Parkinson's Law so meetings end with decisions."
+  },
+  {
+    "id": "q-09-033",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Two senior engineers are deadlocked in a heated dispute—one insists on Event Sourcing and the other demands a simple CRUD service—stalling Sprint 2. As Lead, how do you mediate a Win-Win resolution?",
+    "options": [
+      "Intervene early as a neutral mediator, use 'I' statements, separate underlying Interests (scalability/audit vs delivery speed) from rigid Positions, anchor on shared project goals and objective data, document the agreement, and follow up",
+      "Let them fight it out in Slack until the loudest engineer concedes, to preserve team autonomy",
+      "Pick your personal favorite framework publicly without listening to either side to save time",
+      "Assign each engineer to build half the app in their preferred style without telling the other"
+    ],
+    "correctIndex": 0,
+    "explanation": "Win-Win mediation separates underlying engineering interests (e.g., auditability vs simplicity) from entrenched positions, using objective NFRs and shared project goals to reach a documented consensus."
+  },
+  {
+    "id": "q-09-034",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Despite neutral mediation, a cross-team conflict over API ownership remains deadlocked and threatens the release date. When escalating to the Project Manager / Delivery Manager (PM/DM), what must you bring?",
+    "options": [
+      "Emotional complaints about the other team's attitude so the PM/DM disciplines them",
+      "Documented facts, clear business/delivery impact, and 2-3 proposed Win-Win options for decision",
+      "A single ultimatum demanding the other team be removed from the account",
+      "No prior documentation—let both teams re-argue from scratch in front of the client"
+    ],
+    "correctIndex": 1,
+    "explanation": "Effective Lead escalation to a PM/DM arrives solution-ready with objective facts, quantified delivery impact, and 2-3 concrete Win-Win options rather than raw complaints."
+  },
+  {
+    "id": "q-09-035",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "A mid-level engineer has missed three consecutive sprint commitments and submitted buggy PRs. How should you progress through the 6-stage underperformance process?",
+    "options": [
+      "Skip directly to HR termination on Friday because three missed sprints prove incompetence",
+      "Publicly call out their missed tickets in the Sprint Retrospective to trigger peer pressure",
+      "Collect objective data, hold a private empathetic 1-on-1 to diagnose root cause (skill, motivation, workload, or personal), run an informal coaching plan with weekly check-ins, and escalate to a formal PIP with HR only if coaching fails",
+      "Quietly reassign all their tasks to senior engineers without telling them to avoid awkward conversations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Structured performance management moves from objective data and empathetic root-cause diagnosis to a measurable informal coaching plan before ever escalating to a formal PIP or termination as a last resort."
+  },
+  {
+    "id": "q-09-036",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "A client VP joins a call furious about a delayed staging release and blames your team's competence. What is the most effective Lead response sequence?",
+    "options": [
+      "Interrupt immediately to prove with Jira logs that their Product Owner changed two requirements last month",
+      "Promise an unrealistic overnight fix immediately just to end the angry call quickly",
+      "Forward the call silently to sales and avoid documenting the meeting in writing",
+      "Listen actively and let them vent, empathize and paraphrase, apologize sincerely without defensiveness, ask diagnostic questions, propose multiple Win-Win options transparently, and document the agreed plan"
+    ],
+    "correctIndex": 3,
+    "explanation": "De-escalation starts with active listening, empathy, and sincere non-defensive ownership before pivoting to diagnostic questions and a documented, multi-option Win-Win recovery plan."
+  },
+  {
+    "id": "q-09-037",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "During Sprint Reviews, your team walks business stakeholders through backend JSON logs and technical jargon, and client suggestions seem to disappear into a black hole. How do you transform customer focus in demos and feedback loops?",
+    "options": [
+      "Frame outcomes in business ROI, 'Show, Don't Tell' using realistic client data with interactive Q&A, categorize and prioritize feedback with the PO, and explicitly close the loop showing how past feedback was acted on",
+      "Replace live demos with a static 40-slide architecture deck explaining database normalization",
+      "Implement every stakeholder suggestion immediately mid-demo without Product Owner prioritization",
+      "Stop inviting business stakeholders to Sprint Reviews so engineers can focus on code"
+    ],
+    "correctIndex": 0,
+    "explanation": "Effective demos translate engineering progress into business ROI using realistic data ('Show, Don't Tell'), while structured PO triage and closing the loop prove client feedback drives real outcomes."
+  },
+  {
+    "id": "q-09-038",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Your architecture relies on a niche third-party OCR vendor that refuses uptime SLAs, while your own team lacks experience in their SDK. In the Technical Risk Register, which pairing of risk actions is strongest?",
+    "options": [
+      "Mark both risks as 'Accept' with no contingency plan so the Risk Register stays clean",
+      "Score Probability x Impact with owners: 'Reduce/Mitigate' the skill gap via a time-boxed PoC and tests, and 'Avoid' or 'Transfer' vendor fragility by switching to a design with a proven SLA-backed provider",
+      "Hide both risks from the client until User Acceptance Testing begins",
+      "Delegate final risk accountability to an onboarding junior engineer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scoring Probability x Impact with named owners enables targeted strategies: mitigating internal skill gaps via PoCs/tests while avoiding or transferring third-party SLA exposure via architecture or vendor terms."
+  },
+  {
+    "id": "q-09-039",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "You are pulled into a Pre-Sales RFP for a major new retail client. What defines an L4 Lead Engineer's core contribution during Pre-Sales?",
+    "options": [
+      "Signing legal master service agreements and setting final sales commission margins",
+      "Writing 100% of production features for free during the RFP pitch before the contract is signed",
+      "Leading discovery Q&A, assessing feasibility and target architecture (+ PoC/demo), authoring technical proposal/SOW boundaries/risks/estimates, defending technically to the client, and aligning with Delivery upon closing",
+      "Handing Sales an unvalidated 1-line cost guess and avoiding the Delivery handover after closing"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Pre-Sales, the Lead acts as a trusted technical advisor—running discovery, designing feasible architecture and PoCs, scoping SOW boundaries/risks/estimates, defending the solution, and ensuring smooth Delivery handover."
+  },
+  {
+    "id": "q-09-040",
+    "deckId": "09-leadership-sdlc",
+    "deckTitle": "Leadership, SDLC & Estimations",
+    "difficulty": "hard",
+    "question": "Your Kanban board's CFD shows the 'In QA' band doubling in width over two weeks, and Aging WIP alerts show tickets sitting in QA for 11 days while developers keep pulling new tickets into 'In Dev'. Which intervention directly resolves the flow collapse?",
+    "options": [
+      "Raise the 'In Dev' WIP limit so developers can finish even more coding tickets per day",
+      "Stop tracking Cycle Time and SLE so stakeholders don't see the 11-day Aging WIP",
+      "Ask developers to start a second Kanban board exclusively for unreviewed code",
+      "Enforce strict column WIP limits (especially capping In QA/In Dev) and have idle developers swarm on QA/automation bottlenecks to restore Throughput and SLE predictability"
+    ],
+    "correctIndex": 3,
+    "explanation": "By Little's Law, allowing developers to keep inflating WIP upstream of a QA bottleneck worsens Cycle Time and Aging WIP. Enforcing WIP limits triggers swarming on the bottleneck to restore flow and meet SLE."
+  }
+]

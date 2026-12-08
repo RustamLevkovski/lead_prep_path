@@ -11,7 +11,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: FIREBASE_PROJECT_ID
-        value: aurora-arena-poc
+        value: lead-path
       - key: ALLOWED_EMAILS
         value: rustam.levkovsky@gmail.com,alexandragubar@gmail.com
       - key: ADMIN_EMAILS

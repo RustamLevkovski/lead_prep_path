@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-05-001",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "In the Node.js `libuv` Event Loop, which callback queue always executes before Macrotasks such as `setTimeout`?",
+    "options": [
+      "Microtasks such as `Promise.then` callbacks",
+      "OS kernel TCP socket accept queues",
+      "Child process IPC message handlers",
+      "Worker Thread synchronous pool callbacks"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Node.js's single-threaded Event Loop, the Microtask queue (`Promise.then`) is drained completely before advancing to Macrotasks like `setTimeout`. Knowing this execution priority prevents subtle async ordering bugs."
+  },
+  {
+    "id": "q-05-002",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "What is the primary purpose of the Address Resolution Protocol (ARP) on a local area network?",
+    "options": [
+      "Translating public domain names into Layer 3 IP addresses",
+      "Mapping a logical Layer 3 IP address to a physical Layer 2 MAC address",
+      "Negotiating TLS 1.3 session keys before TCP handshake completion",
+      "Routing packets across autonomous systems on the public internet"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARP is a link-layer broadcast protocol that asks which host owns an IP address on a LAN and maps that Layer 3 IP to a physical Layer 2 MAC address. Because it is unauthenticated, it is vulnerable to ARP Spoofing."
+  },
+  {
+    "id": "q-05-003",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "In the Richardson Maturity Model, what does HATEOAS stand for and signify at Level 3?",
+    "options": [
+      "HTTP Asynchronous Transport Encoding Over Application Streams—multiplexed binary payloads",
+      "Hierarchical API Token Exchange Over Authenticated Sessions—stateless client auth",
+      "Hypermedia as the Engine of Application State—responses embed links guiding valid next actions",
+      "Host-Agnostic Endpoint Addressing Over TCP—dynamic service discovery"
+    ],
+    "correctIndex": 2,
+    "explanation": "HATEOAS (Hypermedia as the Engine of Application State) defines Level 3 REST, where API responses include hypermedia links that dynamically guide clients to valid next state transitions."
+  },
+  {
+    "id": "q-05-004",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "What is the N+1 Query Problem commonly encountered in GraphQL resolvers and ORMs?",
+    "options": [
+      "Requiring N+1 HTTP redirects before reaching the final resource endpoint",
+      "Retrying a failed database transaction N+1 times without exponential backoff",
+      "Opening N+1 separate TCP connections per browser origin under HTTP/1.1",
+      "Fetching 1 list of N parent records triggers N additional database queries for child records"
+    ],
+    "correctIndex": 3,
+    "explanation": "The N+1 Query Problem occurs when loading a list of N parent entities causes N separate round-trip queries for their children. It is typically solved by batching and caching lookups with DataLoader."
+  },
+  {
+    "id": "q-05-005",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "Which set of responsibilities belongs to Layer 6 (Presentation Layer) of the OSI 7-Layer Model?",
+    "options": [
+      "Encoding, compression, and encryption such as TLS/SSL, UTF-8, and JSON",
+      "Logical IP addressing and inter-network packet routing such as ICMP and BGP",
+      "Physical frames, MAC addresses, and local switch forwarding",
+      "End-to-end transport ports, segmentation, and reliable delivery via TCP"
+    ],
+    "correctIndex": 0,
+    "explanation": "OSI Layer 6 (Presentation) handles data representation—encoding (UTF-8, JSON), compression, and encryption (TLS/SSL)—bridging transport/session data and Layer 7 application protocols."
+  },
+  {
+    "id": "q-05-006",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "How do IPv4 and IPv6 primarily differ in address space and network translation requirements?",
+    "options": [
+      "IPv4 uses 64-bit hex addresses without NAT, while IPv6 uses 128-bit decimal addresses requiring NAT",
+      "IPv4 uses 32-bit addresses (~4.3B) requiring NAT, while IPv6 uses 128-bit hex addresses (~340 undecillion) eliminating NAT",
+      "IPv4 operates at OSI Layer 2 with MAC binding, while IPv6 operates at OSI Layer 4 with port multiplexing",
+      "IPv4 supports UDP transport only, while IPv6 natively mandates TCP for all packets"
+    ],
+    "correctIndex": 1,
+    "explanation": "IPv4's 32-bit address space (~4.3 billion addresses) relies on NAT and subnetting, whereas IPv6's 128-bit hexadecimal space (~340 undecillion addresses) eliminates the need for NAT and simplifies packet headers."
+  },
+  {
+    "id": "q-05-007",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "Which exact packet sequence establishes a connection-oriented TCP session?",
+    "options": [
+      "HELLO → TLS-ACK → READY",
+      "REQUEST → RESPONSE → FIN",
+      "SYN → SYN-ACK → ACK",
+      "ARP → PING → CONNECT"
+    ],
+    "correctIndex": 2,
+    "explanation": "TCP establishes a reliable, ordered session using a 3-way handshake: the client sends `SYN`, the server replies with `SYN-ACK`, and the client confirms with `ACK`."
+  },
+  {
+    "id": "q-05-008",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "Which level of the Richardson Maturity Model is considered the practical production sweet spot for REST APIs?",
+    "options": [
+      "Level 0 (Swamp of POX), tunneling RPC actions inside a single URI",
+      "Level 1 (Resources), modeling unique resource URIs while using POST for all actions",
+      "Level 3 (HATEOAS), embedding dynamic hypermedia state links in every response",
+      "Level 2 (HTTP Verbs & Status Codes), combining resource URIs with standard methods and status codes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Level 2 uses resource URIs alongside proper HTTP verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) and semantic status codes (`200`, `201`, `404`, etc.), delivering HTTP caching and idempotency without Level 3 client complexity."
+  },
+  {
+    "id": "q-05-009",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "Which characteristic accurately describes Server-Sent Events (SSE)?",
+    "options": [
+      "One-way server-to-client streaming over `text/event-stream` with automatic `EventSource` reconnection",
+      "Full-duplex bidirectional binary messaging upgraded via `HTTP 101 Switching Protocols`",
+      "Client-initiated periodic HTTP timer requests polling for database changes",
+      "Server-held HTTP requests that terminate and require manual re-subscription after every message"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSE streams one-way updates from server to client over a standard HTTP `text/event-stream` connection and provides built-in automatic reconnection via the browser's `EventSource` API."
+  },
+  {
+    "id": "q-05-010",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "plain",
+    "question": "What defines Consumer-Driven Contracts (CDC) using tools like Pact?",
+    "options": [
+      "The API provider generates Swagger docs and requires consumers to pass manual QA",
+      "Each API consumer defines exact request/response expectations that the provider verifies automatically in its own CI",
+      "A shared end-to-end staging environment continuously replays production traffic across all services",
+      "API gateways rewrite breaking schema payloads dynamically at runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Consumer-Driven Contracts, consumers write automated contract tests specifying the exact fields they rely on and publish them to a broker, allowing the provider to verify compatibility in its own fast CI pipeline."
+  },
+  {
+    "id": "q-05-011",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "Why should a Node.js service process large file uploads or exports using Streams and `.pipe()` instead of `fs.readFile`?",
+    "options": [
+      "Streams automatically offload compression and parsing to Python worker processes",
+      "Streams convert synchronous TCP sockets into zero-copy UDP datagrams",
+      "Streams process data chunk-by-chunk via Buffers and manage backpressure so memory does not spike",
+      "Streams bypass the V8 heap by writing directly into browser `localStorage`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading an entire large payload into memory risks exhausting RAM and stalling the Event Loop; Streams process chunks via Buffers and `.pipe()` automatically handles backpressure between fast producers and slower consumers."
+  },
+  {
+    "id": "q-05-012",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "When comparing Node.js, Django, and Flask for a new backend service, why would a Lead pick Django over Node.js or Flask?",
+    "options": [
+      "Django runs on `libuv` to achieve lower single-threaded WebSocket latency than Node.js",
+      "Django has zero built-in ORM or auth layers, making it lighter than Flask for tiny prototypes",
+      "Django shares TypeScript types seamlessly with an Angular frontend without codegen",
+      "Django provides a batteries-included ORM, admin panel, and auth ideal for rapid database-driven apps or ML/AI integration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node.js excels at high-concurrency I/O workloads and TypeScript sharing, Flask fits minimalist Python prototypes, and Django shines when teams want a batteries-included framework (ORM, admin, auth) or tight Python ML/AI integration."
+  },
+  {
+    "id": "q-05-013",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "In NestJS's IoC Container, how do provider scopes (`DEFAULT`, `REQUEST`, `TRANSIENT`) differ?",
+    "options": [
+      "`DEFAULT` shares one singleton instance app-wide, `REQUEST` creates a fresh instance per incoming request, and `TRANSIENT` creates a dedicated instance per consumer",
+      "`DEFAULT` creates one instance per module, `REQUEST` persists across WebSocket reconnects, and `TRANSIENT` executes only in Middleware",
+      "`DEFAULT` runs on Worker Threads, `REQUEST` runs inside Guards, and `TRANSIENT` skips dependency injection",
+      "`DEFAULT` binds to Express only, `REQUEST` binds to Fastify only, and `TRANSIENT` binds to `useFactory` providers"
+    ],
+    "correctIndex": 0,
+    "explanation": "NestJS providers default to app-wide singletons (`DEFAULT`); `REQUEST` scopes instantiate a new provider per request lifecycle (useful for per-request context at a performance cost), and `TRANSIENT` gives each injecting class its own instance."
+  },
+  {
+    "id": "q-05-014",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "Why does Nginx proxying to a local Node.js backend via a UNIX Domain Socket outperform a loopback TCP socket (`127.0.0.1`)?",
+    "options": [
+      "UNIX Domain Sockets encrypt traffic automatically using TLS 1.3 0-RTT",
+      "UNIX Domain Sockets operate via local filesystem inodes in OS kernel memory, bypassing TCP headers, checksums, and network routing",
+      "Loopback TCP sockets force traffic out to the physical NIC and external gateway switch",
+      "UNIX Domain Sockets enable multi-host clustering across separate Kubernetes nodes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Even on `localhost`, TCP sockets traverse the full network stack; UNIX Domain Sockets use local filesystem inodes purely in kernel memory, avoiding TCP overhead and providing host-only filesystem access control."
+  },
+  {
+    "id": "q-05-015",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "Why do VoIP, live video streaming, and QUIC choose UDP instead of TCP?",
+    "options": [
+      "UDP enforces a sliding receive window that guarantees zero packet loss on congested links",
+      "UDP provides built-in ordered retransmission with a 20-byte header",
+      "UDP eliminates connection handshakes and retransmission stalls using a minimal 8-byte header for lowest tail latency",
+      "UDP operates at Layer 7 to compress HTTP headers automatically with QPACK"
+    ],
+    "correctIndex": 2,
+    "explanation": "UDP is connectionless with an 8-byte header and no handshake, ordering, or retransmission delays—trading strict reliability for minimal latency in real-time media, gaming, DNS, and QUIC."
+  },
+  {
+    "id": "q-05-016",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "How did HTTP/2 improve latency compared to HTTP/1.1?",
+    "options": [
+      "By moving transport from TCP to UDP via QUIC and adopting QPACK compression",
+      "By opening 12 parallel plain-text TCP connections per origin instead of 6",
+      "By eliminating TLS handshakes completely in favor of unencrypted binary frames",
+      "By introducing binary framing, HPACK header compression, and stream multiplexing over a single TCP connection"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTTP/2 replaced HTTP/1.1's plain-text, 6-connection-per-origin model with binary framing, HPACK header compression, and multiplexed streams over one TCP connection, eliminating application-layer HOL blocking."
+  },
+  {
+    "id": "q-05-017",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "What is a major trade-off when adopting GraphQL over REST for a public, read-heavy API?",
+    "options": [
+      "GraphQL relies on HTTP `POST` queries that bypass standard HTTP/CDN caching and introduce N+1 and nested-query DoS risks",
+      "GraphQL cannot represent nested object relationships in a single client request",
+      "GraphQL requires a `gRPC-Web` proxy because browsers cannot parse JSON responses",
+      "GraphQL lacks any strongly typed schema or introspection capabilities"
+    ],
+    "correctIndex": 0,
+    "explanation": "While GraphQL solves REST's over- and under-fetching in a single `POST` request, it sacrifices built-in HTTP/CDN `GET` caching and requires DataLoader plus depth limits to prevent N+1 queries and nested DoS attacks."
+  },
+  {
+    "id": "q-05-018",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "Why is gRPC favored for internal polyglot microservices yet constrained when called directly from web browsers?",
+    "options": [
+      "It runs over SOAP/XML, which browsers block due to Same-Origin Policy",
+      "It uses binary Protobuf over HTTP/2 (3–10x smaller/faster) with strict `.proto` contracts, so browsers need a `gRPC-Web` proxy",
+      "It relies on UDP datagrams that browser JavaScript APIs cannot read",
+      "It only supports unidirectional short polling rather than streaming"
+    ],
+    "correctIndex": 1,
+    "explanation": "gRPC delivers compact binary Protobuf payloads, strict `.proto` contracts, and HTTP/2 bidirectional streaming—ideal for internal microservices—while browser clients require a `gRPC-Web` proxy because browser fetch/XHR APIs lack raw HTTP/2 frame control."
+  },
+  {
+    "id": "q-05-019",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "Why is SSE generally preferred over WebSockets for an AI token-streaming UI or live notification feed?",
+    "options": [
+      "SSE supports full-duplex binary client-to-server audio streaming natively",
+      "SSE works over UDP to bypass corporate HTTP proxies",
+      "Updates flow strictly server-to-client, so SSE avoids stateful WebSocket load-balancer complexity while offering HTTP/2 compatibility and auto-reconnect",
+      "SSE caches every pushed token automatically inside CDN edge nodes"
+    ],
+    "correctIndex": 2,
+    "explanation": "When traffic is strictly one-way (server to client), SSE runs over standard HTTP/2 with automatic `EventSource` reconnection, avoiding the stateful connection management overhead of full-duplex WebSockets."
+  },
+  {
+    "id": "q-05-020",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "medium",
+    "question": "How do OpenAPI/Swagger and Postman/Newman complement each other in a design-first REST workflow?",
+    "options": [
+      "OpenAPI handles Layer 2 ARP resolution while Newman proxies gRPC traffic to browsers",
+      "OpenAPI replaces unit tests while Newman compiles `.proto` files into TypeScript",
+      "OpenAPI enforces runtime CORS headers while Newman provides HATEOAS link discovery",
+      "OpenAPI defines the YAML/JSON contract for docs, validation, and SDK generation (`OpenAPI Generator`), while Postman/Newman automates shared API test collections in CI"
+    ],
+    "correctIndex": 3,
+    "explanation": "OpenAPI serves as the machine-readable source of truth for Swagger UI docs, validation, and SDK/stub generation via `OpenAPI Generator`, while Postman collections executed by the Newman CLI verify API behavior in CI."
+  },
+  {
+    "id": "q-05-021",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "What is the exact NestJS execution order for an incoming HTTP request from entry to error/response handling?",
+    "options": [
+      "Middleware → Guards → Interceptors (in) → Pipes → Controller/Service → Interceptors (out) → Exception Filters",
+      "Guards → Middleware → Pipes → Interceptors (in) → Controller/Service → Exception Filters → Interceptors (out)",
+      "Middleware → Pipes → Guards → Interceptors (in) → Controller/Service → Interceptors (out) → Exception Filters",
+      "Interceptors (in) → Middleware → Guards → Pipes → Controller/Service → Exception Filters → Interceptors (out)"
+    ],
+    "correctIndex": 0,
+    "explanation": "NestJS processes requests strictly in this order: Middleware (raw req/res), Guards (AuthN/AuthZ), pre-Interceptors, Pipes (DTO validation/transform), Controller/Service, post-Interceptors, with Exception Filters catching thrown errors."
+  },
+  {
+    "id": "q-05-022",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A teammate proposes validating request bodies in NestJS Middleware before running JWT/RBAC Guards. Why does NestJS's default lifecycle deliberately run Guards before Pipes?",
+    "options": [
+      "Middleware cannot read raw `req` or `res` objects in Express or Fastify",
+      "Guards have `ExecutionContext` access and reject unauthenticated or unauthorized callers before DTO `ValidationPipe` parsing runs",
+      "Pipes run asynchronously on Worker Threads and therefore cannot execute prior to Interceptors",
+      "Guards mutate database entities directly through the Repository Pattern before Pipes inspect params"
+    ],
+    "correctIndex": 1,
+    "explanation": "Running AuthN/AuthZ Guards (which inspect `ExecutionContext`) before Pipes guarantees unauthenticated requests are rejected immediately without wasting CPU or exposing validation error details on untrusted DTO payloads."
+  },
+  {
+    "id": "q-05-023",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Which NestJS capabilities support swapping Express for Fastify, wiring integration tests, and handling graceful container shutdowns?",
+    "options": [
+      "`@Catch` filters for Fastify, Newman CLI for unit tests, and `TRANSIENT` scope for shutdown",
+      "RxJS `tap()` in Interceptors for Fastify, `DataLoader` for tests, and `process.exit(1)` for shutdown",
+      "Swappable HTTP adapter (`Express`/`Fastify`), `Test.createTestingModule` + Supertest for integration tests, and `OnApplicationShutdown` lifecycle hook",
+      "Custom `useFactory` Middleware for Fastify, `OpenAPI Generator` for tests, and `REQUEST` scope for shutdown"
+    ],
+    "correctIndex": 2,
+    "explanation": "NestJS abstracts the underlying HTTP server (Express or Fastify), ships `Test.createTestingModule` + Supertest for DI-wired endpoint testing, and exposes `OnApplicationShutdown` to cleanly close DB pools and connections during container termination."
+  },
+  {
+    "id": "q-05-024",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A Node.js API experiences severe p99 latency spikes across all health checks and endpoints whenever one route runs heavy synchronous cryptographic/JSON work. What is happening and how should a Lead fix it?",
+    "options": [
+      "The V8 garbage collector switched `Promise.then` callbacks into Macrotasks; fix by adding `.pipe()` backpressure",
+      "`libuv` exhausted its 6-connection browser limit; fix by enabling HTTP/2 HPACK compression",
+      "Express Middleware bypassed NestJS Guards; fix by switching the IoC provider to `REQUEST` scope",
+      "The synchronous CPU-bound task blocks the single-threaded Event Loop; offload CPU work to Worker Threads and scale across cores with Clustering/IPC"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because Node.js runs JS on a single main thread, CPU-bound synchronous work stalls the entire Event Loop (`libuv` callbacks). Offloading heavy computation to Worker Threads and scaling across cores via Clustering (Master/Workers + IPC) keeps I/O responsive."
+  },
+  {
+    "id": "q-05-025",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "During a production outage, you isolate three symptoms: (1) DNS lookup timeouts, (2) expired TLS certificate alerts, and (3) VPC security group blocking port 5432. Which OSI layers correspond to (1), (2), and (3) in order?",
+    "options": [
+      "Layer 7 (Application), Layer 6 (Presentation), Layer 4 (Transport)",
+      "Layer 3 (Network), Layer 7 (Application), Layer 2 (Data Link)",
+      "Layer 7 (Application), Layer 5 (Session), Layer 3 (Network)",
+      "Layer 4 (Transport), Layer 6 (Presentation), Layer 1 (Physical)"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS is an Application protocol (Layer 7), TLS encryption/certificates live at Presentation (Layer 6), and TCP/UDP port filtering operates at Transport (Layer 4)."
+  },
+  {
+    "id": "q-05-026",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Why is ARP vulnerable to Man-in-the-Middle (ARP Spoofing) attacks on a local network segment?",
+    "options": [
+      "ARP runs over unencrypted UDP port 53 without QPACK header authentication",
+      "ARP broadcasts 'Who has IP X?' and caches unicast MAC replies without authenticating the sender",
+      "ARP relies on 32-bit IPv4 NAT tables that overflow after 65,535 connections",
+      "ARP skips the TCP 3-way handshake, allowing attackers to inject `SYN-ACK` frames"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARP is stateless and unauthenticated: any host on the LAN can send a forged unicast reply claiming ownership of the gateway's IP, poisoning neighbors' ARP caches with the attacker's MAC address."
+  },
+  {
+    "id": "q-05-027",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "On a mobile network with 2% packet loss, a single lost packet stalls unrelated CSS, JS, and API fetches over HTTP/2—yet does not stall unrelated streams over HTTP/3. Why?",
+    "options": [
+      "HTTP/2 uses plain-text headers that require sequential parsing, whereas HTTP/3 parses JSON in parallel",
+      "HTTP/2 opens 6 separate TCP connections per origin, whereas HTTP/3 opens 1 connection per asset",
+      "HTTP/2 multiplexes all streams over one TCP connection (transport HOL blocking stalls everything on packet loss), whereas HTTP/3 over QUIC/UDP isolates loss to the affected stream",
+      "HTTP/3 disables retransmission and checksums completely, letting stalled streams drop corrupted packets"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTP/2 removes application-layer HOL blocking, but because TCP enforces strict byte ordering across the entire connection, one lost TCP packet stalls every multiplexed HTTP/2 stream. HTTP/3 runs on QUIC over UDP with independent per-stream recovery."
+  },
+  {
+    "id": "q-05-028",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A commuter's phone switches from office Wi-Fi to 5G mid-session. Which two HTTP/3 (QUIC) features reduce reconnection latency and keep the connection alive without a full renegotiation?",
+    "options": [
+      "ARP cache pre-warming and TCP sliding receive windows",
+      "HPACK static tables and HTTP `101 Upgrade` persistence",
+      "6-connection pooling and stateless Level 2 REST verbs",
+      "Integrated TLS 1.3 (1-RTT/0-RTT) handshakes and Connection ID migration independent of IP address"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike TCP/HTTP/2 connections bound to the client's source IP, QUIC identifies sessions via a Connection ID enabling seamless Wi-Fi-to-5G migration, and integrates TLS 1.3 directly for fast 1-RTT/0-RTT handshakes."
+  },
+  {
+    "id": "q-05-029",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "You deploy Nginx and a NestJS backend inside the same host/pod and switch their upstream from `127.0.0.1:3000` to `/var/run/app.sock`. Beyond lower latency, what security advantage do you gain?",
+    "options": [
+      "Host-only filesystem inode permissions prevent remote network exposure while bypassing the TCP stack",
+      "Automatic mTLS X.509 certificate rotation enforced by the UNIX socket kernel driver",
+      "Built-in DataLoader batching for all GraphQL queries passing through the socket",
+      "Automatic removal of HTTP `OPTIONS` preflight checks for cross-origin browsers"
+    ],
+    "correctIndex": 0,
+    "explanation": "UNIX Domain Sockets are represented as filesystem inodes inside OS kernel memory, allowing strict local file-permission isolation (host-only security) with zero TCP routing or checksum overhead."
+  },
+  {
+    "id": "q-05-030",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A legacy API exposes resource URLs like `/orders/482`, but every endpoint uses `POST` with `{ \"action\": \"cancel\" }` in the body and always returns `200 OK` (even on validation failures). What Richardson Maturity Model level is it, and what moves it to Level 2?",
+    "options": [
+      "Level 0 (Swamp of POX); move to Level 2 by adding hypermedia `links` in responses",
+      "Level 1 (Resources); move to Level 2 by using proper HTTP verbs (`GET`, `DELETE`, `PATCH`) and semantic status codes (`200`, `400`, `404`)",
+      "Level 2 (Verbs); move to Level 3 by switching from JSON to Protobuf",
+      "Level 1 (Resources); move to Level 2 by consolidating all routes into a single `POST /api` endpoint"
+    ],
+    "correctIndex": 1,
+    "explanation": "Having distinct resource URIs (`/orders/482`) while tunneling actions through `POST` and `200 OK` is RMM Level 1; adopting proper HTTP verbs and semantic status codes advances it to Level 2."
+  },
+  {
+    "id": "q-05-031",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Which set accurately lists the 5 mandatory constraints of Roy Fielding's REST architecture (excluding the single optional constraint)?",
+    "options": [
+      "Client-Server, Stateful Sessions, Binary Framing, Uniform Interface, Layered System",
+      "Client-Server, Statelessness, HATEOAS, Protobuf Schema, Eventual Consistency",
+      "Client-Server, Statelessness, Cacheability, Uniform Interface, Layered System (Code on Demand is optional)",
+      "Statelessness, Multiplexing, Uniform Interface, Webhooks, Consumer-Driven Contracts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Roy Fielding defined 6 REST constraints: Client-Server, Statelessness, Cacheability, Uniform Interface, Layered System, and the single optional constraint, Code on Demand."
+  },
+  {
+    "id": "q-05-032",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A public GraphQL BFF suffers from slow database spikes when querying nested lists and faces a DoS risk from deeply nested cyclical queries like `user { friends { friends { ... } } }`. Which pair of controls resolves both issues?",
+    "options": [
+      "Switching from `POST` to `GET` caching and enabling `HTTP 101 Upgrade`",
+      "Replacing JSON with WSDL XML contracts and adding `gRPC-Web` proxies",
+      "Turning off introspection and moving resolvers into NestJS Middleware",
+      "Batching child lookups with DataLoader (for N+1 queries) and enforcing query depth limits (for nested query DoS)"
+    ],
+    "correctIndex": 3,
+    "explanation": "DataLoader coalesces N child queries into batched database lookups to defeat the N+1 problem, while query depth limits reject maliciously deep nested queries before execution."
+  },
+  {
+    "id": "q-05-033",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "In a polyglot enterprise platform, you need: (A) high-throughput internal service-to-service calls, (B) complex multi-client mobile BFF queries, (C) Stripe payment notifications, and (D) a legacy banking ERP requiring WS-Security and distributed ACID transactions. Which mapping fits best?",
+    "options": [
+      "A: gRPC + Protobuf, B: GraphQL, C: Signed Webhooks, D: SOAP",
+      "A: SOAP, B: WebSockets, C: Short Polling, D: REST Level 0",
+      "A: REST + JSON, B: gRPC-Web, C: SSE, D: GraphQL",
+      "A: GraphQL, B: SOAP, C: Long Polling, D: gRPC + Protobuf"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lead matches boundaries to strengths: gRPC + Protobuf (HTTP/2) for internal microservices, GraphQL for complex mobile BFFs, HMAC-verified Webhooks for 3rd-party event push, and SOAP for legacy banking/ERP systems needing WS-Security and distributed ACID."
+  },
+  {
+    "id": "q-05-034",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "You are building a Webhook consumer endpoint to process asynchronous `POST` events from Stripe and GitHub. Which three engineering controls are mandatory in production?",
+    "options": [
+      "HATEOAS hypermedia links, `EventSource` auto-reconnect, and GraphQL depth limits",
+      "HMAC signature verification, retry handling, and idempotency",
+      "3-way TCP handshake pinning, WSDL schema generation, and SOAP ACID transactions",
+      "CORS wildcard `*` origin, `HTTP 101 Upgrade`, and `TRANSIENT` NestJS providers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Webhooks are unauthenticated inbound `POST` callbacks that providers retry on timeouts, production consumers must verify HMAC signatures, gracefully handle retries, and process events idempotently."
+  },
+  {
+    "id": "q-05-035",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A collaborative trading dashboard requires sub-second bidirectional client/server updates, but some enterprise users sit behind legacy proxies that strip `HTTP 101 Upgrade` and block `text/event-stream`. What primary transport and fallback pattern applies?",
+    "options": [
+      "SSE as primary transport, falling back to gRPC bidirectional streaming",
+      "Short Polling as primary transport, falling back to REST HATEOAS",
+      "WebSockets (`HTTP 101 Upgrade`) as primary full-duplex transport, falling back to Long Polling",
+      "QUIC/HTTP/3 as primary transport, falling back to SOAP over SMTP"
+    ],
+    "correctIndex": 2,
+    "explanation": "WebSockets provide full-duplex persistent TCP communication for chat, trading, and collaborative apps; when old proxies block WebSockets and SSE, Long Polling serves as the standard HTTP fallback."
+  },
+  {
+    "id": "q-05-036",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Across 20 microservices, your shared end-to-end staging environment breaks weekly due to subtle payload mismatches. How does Pact (Consumer-Driven Contracts) solve this without maintaining fragile E2E staging?",
+    "options": [
+      "The provider publishes an OpenAPI file and forces all 20 consumer teams to run manual Newman suites before provider builds",
+      "Each consumer runs a local mock database seeded by the provider's internal ORM models",
+      "API gateways translate breaking JSON fields dynamically using `useFactory` adapters at runtime",
+      "Consumers publish contract tests of exact relied-upon fields to a broker, and each provider verifies all consumer contracts in its own fast CI pipeline before deploying"
+    ],
+    "correctIndex": 3,
+    "explanation": "With CDC (Pact), consumers record their exact expectations and publish them to a broker; the provider verifies every consumer contract inside its own fast CI pipeline before releasing, catching breaking changes in seconds."
+  },
+  {
+    "id": "q-05-037",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "In a NestJS route, a pre-Interceptor starts a latency timer, then the Controller throws an unhandled `NotFoundException` from a Service. What happens next in the lifecycle?",
+    "options": [
+      "The Exception Filter (`@Catch`) catches the error, normalizes the JSON response, and hides stack traces",
+      "Validation Pipes re-run on the error object before Middleware logs the response",
+      "The post-Interceptor wraps the raw stack trace and bypasses all `@Catch` Exception Filters",
+      "The IoC Container destroys the `DEFAULT` singleton Service and switches to `REQUEST` scope"
+    ],
+    "correctIndex": 0,
+    "explanation": "When a Controller or Service throws an exception, NestJS routes it to Exception Filters (`@Catch`), which normalize the error payload and strip internal stack traces before sending the HTTP response."
+  },
+  {
+    "id": "q-05-038",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Why does transitioning from IPv4 to IPv6 simplify global Layer 3 packet routing for modern cloud networks?",
+    "options": [
+      "IPv6 embeds Layer 2 MAC addresses inside HTTP headers, eliminating ARP and DNS",
+      "IPv6's 128-bit address space eliminates the need for NAT and uses simpler packet headers",
+      "IPv6 replaces TCP 3-way handshakes with 0-RTT UDP streams at Layer 3",
+      "IPv6 compresses 32-bit addresses using HPACK so routers store smaller tables"
+    ],
+    "correctIndex": 1,
+    "explanation": "IPv6 provides 128-bit hexadecimal addressing (~340 undecillion addresses), removing the NAT workarounds required by 32-bit IPv4 and streamlining Layer 3 packet headers."
+  },
+  {
+    "id": "q-05-039",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "Why did browsers historically open up to 6 parallel TCP connections per origin under HTTP/1.1, and why does HTTP/2 drop this to a single TCP connection?",
+    "options": [
+      "HTTP/1.1 allowed only 1 TCP handshake per domain; HTTP/2 uses UDP so it needs 1 socket",
+      "HTTP/1.1 had no TLS encryption; HTTP/2 bundles 6 TLS certificates into 1 connection",
+      "HTTP/1.1 lacked multiplexing (causing App HOL blocking per connection), whereas HTTP/2 multiplexes concurrent binary streams over 1 TCP connection",
+      "HTTP/1.1 limited payloads to 8 bytes; HTTP/2 uses Protobuf to fit 6 requests per packet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because HTTP/1.1 handles requests sequentially on a connection (application HOL blocking), browsers opened up to 6 connections per origin; HTTP/2 multiplexes streams concurrently over a single TCP connection with binary framing and HPACK."
+  },
+  {
+    "id": "q-05-040",
+    "deckId": "05-backend-networking-apis",
+    "deckTitle": "Backend, Networking & APIs",
+    "difficulty": "hard",
+    "question": "A Lead wants design-first REST governance that simultaneously gives frontend teams typed SDKs, backend teams automated request validation, and CI pipelines automated endpoint smoke checks. Which toolchain matches this setup?",
+    "options": [
+      "WSDL contracts + SOAP UI + ARP cache monitors",
+      "GraphQL introspection + DataLoader + Long Polling timers",
+      "Pact broker + `gRPC-Web` proxy + UNIX Domain Sockets",
+      "OpenAPI (YAML/JSON) + `OpenAPI Generator` (SDKs/stubs) + Postman collections run via Newman CLI in CI"
+    ],
+    "correctIndex": 3,
+    "explanation": "OpenAPI (Swagger) powers interactive docs, request validation, and SDK/server stub generation via `OpenAPI Generator`, while Postman collections executed by Newman CLI provide automated CI verification."
+  }
+]

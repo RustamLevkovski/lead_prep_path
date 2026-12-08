@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-03-001",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "What is Hydration in the context of Server-Side Rendering (SSR)?",
+    "options": [
+      "Attaching client-side JavaScript event listeners and reactive state to server-rendered HTML without recreating DOM nodes",
+      "Replacing all server-rendered HTML nodes with a fresh Virtual DOM tree on the client after bundle download",
+      "Pre-fetching every lazy-loaded JavaScript chunk into browser LocalStorage before the first paint",
+      "Serializing component CSS styles into inline attributes on the server before streaming bytes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hydration preserves the DOM nodes already delivered by SSR and attaches client-side event listeners and reactive state so the page becomes interactive without a full re-render."
+  },
+  {
+    "id": "q-03-002",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "What defines a Standalone Component in modern Angular?",
+    "options": [
+      "A component compiled exclusively at runtime without Ahead-of-Time (AOT) template checks",
+      "A component that declares its own imports directly without requiring an NgModule",
+      "A component isolated inside a Web Worker thread so it never touches the main DOM",
+      "A component that bypasses Angular Dependency Injection and only accepts global singletons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standalone components declare their own template dependencies directly via their `imports` array, eliminating the boilerplate of wrapping every feature in an `NgModule`."
+  },
+  {
+    "id": "q-03-003",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "Which set represents Angular's core Signal primitives for fine-grained reactive state?",
+    "options": [
+      "observable(), subject(), pipe(), and subscribe()",
+      "useState(), useEffect(), useMemo(), and useRef()",
+      "signal(), computed(), linkedSignal(), and effect()",
+      "store(), action(), reducer(), and selector()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Angular's fine-grained reactive system provides `signal()`, `computed()`, `linkedSignal()`, and `effect()` to track exact template and derivation dependencies."
+  },
+  {
+    "id": "q-03-004",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "What do the four letters in the WCAG POUR accessibility principles stand for?",
+    "options": [
+      "Portable, Observable, Unified, Responsive",
+      "Predictable, Operational, Usable, Resilient",
+      "Public, Open, Universal, Readable",
+      "Perceivable, Operable, Understandable, Robust"
+    ],
+    "correctIndex": 3,
+    "explanation": "W3C's WCAG guidelines are organized around four foundational principles—Perceivable, Operable, Understandable, and Robust (POUR)—across conformance levels A, AA, and AAA."
+  },
+  {
+    "id": "q-03-005",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "How does a Single-Page Application (SPA) differ fundamentally from a Multi-Page Application (MPA) during navigation?",
+    "options": [
+      "An SPA loads one HTML shell and updates views dynamically via JavaScript and the History API, whereas an MPA fetches a fresh HTML page from the server on every navigation",
+      "An SPA requires server-side templating on every route change, whereas an MPA handles all routing inside a Service Worker",
+      "An SPA cannot use client-side JavaScript frameworks, whereas an MPA requires Angular or React",
+      "An SPA always achieves stronger out-of-the-box SEO without pre-rendering than an MPA"
+    ],
+    "correctIndex": 0,
+    "explanation": "SPAs maintain a persistent client runtime using the History API to swap views dynamically, while MPAs request a full server-rendered HTML document for each route transition."
+  },
+  {
+    "id": "q-03-006",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "Which three technical pillars enable a Progressive Web App (PWA) to deliver native-like capabilities in the browser?",
+    "options": [
+      "WebSockets, GraphQL, and IndexedDB",
+      "HTTPS, a Web App Manifest, and a Service Worker",
+      "Webpack Module Federation, Shadow DOM, and CustomEvents",
+      "Server-Side Rendering, HTTP/3, and CSS Modules"
+    ],
+    "correctIndex": 1,
+    "explanation": "A PWA relies on HTTPS for security, a Web App Manifest for home-screen installability, and a Service Worker acting as a client-side network proxy for offline caching, push notifications, and background sync."
+  },
+  {
+    "id": "q-03-007",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "In RxJS, which Subject type requires an initial value and immediately replays the latest emitted value to new subscribers?",
+    "options": [
+      "Subject",
+      "AsyncSubject",
+      "BehaviorSubject",
+      "ReplaySubject(0)"
+    ],
+    "correctIndex": 2,
+    "explanation": "A `BehaviorSubject` stores a current value initialized at creation and emits that latest value immediately upon subscription, making it standard for shared Angular service state."
+  },
+  {
+    "id": "q-03-008",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "In the BEM CSS methodology, what does the selector `.button__icon` represent compared to `.button--primary`?",
+    "options": [
+      "`.button__icon` is a state class, while `.button--primary` is a layout object",
+      "`.button__icon` is a modifier, while `.button--primary` is a child element",
+      "`.button__icon` is an ITCSS utility, while `.button--primary` is a SMACSS theme",
+      "`.button__icon` is an Element inside the `.button` Block, while `.button--primary` is a Modifier"
+    ],
+    "correctIndex": 3,
+    "explanation": "BEM (`Block__Element--Modifier`) uses double underscores (`__`) for elements belonging to a block and double hyphens (`--`) for style or state modifiers while keeping specificity flat."
+  },
+  {
+    "id": "q-03-009",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "What are the two core separations promoted by Object-Oriented CSS (OOCSS)?",
+    "options": [
+      "Separating layout structure from visual skin, and separating container from content",
+      "Separating CSS variables from media queries, and separating animations from typography",
+      "Separating inline styles from Shadow DOM, and separating colors from font families",
+      "Separating mobile breakpoints from desktop breakpoints, and separating resets from themes"
+    ],
+    "correctIndex": 0,
+    "explanation": "OOCSS avoids brittle, duplicated rules by decoupling reusable structural layout classes from visual skin classes and preventing styles from depending on parent container selectors."
+  },
+  {
+    "id": "q-03-010",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "plain",
+    "question": "What is a Monorepo in frontend architecture, and which tools are commonly used to manage one?",
+    "options": [
+      "A single production Docker image bundling all microservices, managed with Kubernetes and Helm",
+      "A single version-controlled repository housing multiple apps and shared libraries, managed with Nx, Turborepo, or Bazel",
+      "A single monolithic JavaScript bundle compiled without code splitting, managed with Gulp or Grunt",
+      "A single-team Git branching strategy that forbids shared UI component libraries"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Monorepo houses multiple applications and shared libraries in one Git repository to enable atomic cross-project PRs and unified tooling, using Nx, Turborepo, or Bazel for affected-graph caching."
+  },
+  {
+    "id": "q-03-011",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "When comparing Server-Side Rendering (SSR) to Client-Side Rendering (CSR), what trade-off occurs on the backend infrastructure?",
+    "options": [
+      "SSR eliminates all server CPU usage because rendering happens inside a Service Worker",
+      "SSR produces lower TTFB than static CDN hosting because HTML never needs to be generated",
+      "SSR increases server CPU load and TTFB because components render per request, whereas CSR keeps server cost very low on static CDNs",
+      "CSR requires higher server CPU per request because the backend must maintain a Virtual DOM for each user"
+    ],
+    "correctIndex": 2,
+    "explanation": "SSR delivers fast FCP/LCP and strong SEO at the cost of per-request server CPU rendering and higher TTFB, while pure CSR serves static assets cheaply from a CDN or S3."
+  },
+  {
+    "id": "q-03-012",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "How do the core rendering and reactivity architectures of Angular, React, and Vue.js differ?",
+    "options": [
+      "Angular uses Virtual DOM diffing, React uses Incremental DOM, and Vue uses Zone.js dirty checking",
+      "All three frameworks rely exclusively on Virtual DOM tree diffing paired with RxJS Observables",
+      "Angular uses ES6 Proxy reactivity, React uses Incremental DOM, and Vue uses linked-list Fiber without a Virtual DOM",
+      "Angular uses Ivy Incremental DOM with Signals/OnPush/Zoneless, React uses Virtual DOM + Fiber, and Vue uses Virtual DOM + ES6 Proxy reactivity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Angular compiles templates via Ivy into direct Incremental DOM instructions paired with Signals, React reconciles a Virtual DOM via Fiber, and Vue combines a Virtual DOM with ES6 Proxy fine-grained reactivity."
+  },
+  {
+    "id": "q-03-013",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "In modern Angular Signals, how does `linkedSignal()` differ from `computed()`?",
+    "options": [
+      "`linkedSignal()` creates a writable derived signal that resets when its source signal changes, whereas `computed()` is read-only, lazy, and memoized",
+      "`linkedSignal()` is strictly for asynchronous HTTP streams, whereas `computed()` runs side effects on the DOM",
+      "`linkedSignal()` disables change detection across the entire component tree, whereas `computed()` forces Zone.js checks",
+      "`linkedSignal()` is deprecated in favor of `BehaviorSubject`, whereas `computed()` replaces `NgModule`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike `computed()`, which is strictly read-only and memoized, `linkedSignal()` allows local writes (such as user selection overrides) while automatically resetting whenever its upstream source signal updates."
+  },
+  {
+    "id": "q-03-014",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "Under Angular's `OnPush` change detection strategy, which set of triggers causes a component subtree to be checked?",
+    "options": [
+      "Every `setTimeout`, `Promise.resolve()`, and mousemove event anywhere in the application",
+      "A new `input()` reference, a local DOM event inside the subtree, an `async` pipe emission, or a Signal read in the template",
+      "Mutating a nested property on an existing `@Input()` object reference in place",
+      "Only manual calls to `ApplicationRef.tick()` from the root bootstrap file"
+    ],
+    "correctIndex": 1,
+    "explanation": "`OnPush` skips unnecessary tree-wide checks by updating a subtree only on new `input()` references, local template events, `async` pipe emissions, or tracked Signal reads."
+  },
+  {
+    "id": "q-03-015",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "What is a key architectural advantage of Angular's `inject()` function over constructor-based dependency injection?",
+    "options": [
+      "It automatically converts every service into a multi-instance prototype instead of a root singleton",
+      "It eliminates the need for `InjectionToken` when providing primitive configuration values",
+      "It works inside functional route guards and HTTP interceptors as well as classes, while respecting hierarchical DI modifiers",
+      "It bypasses the injector tree so components no longer obey `@Optional` or `@Self` boundaries"
+    ],
+    "correctIndex": 2,
+    "explanation": "The `inject()` function enables clean dependency injection inside functional guards, interceptors, and composable helper functions, not just class constructors."
+  },
+  {
+    "id": "q-03-016",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "How does RxJS `ReplaySubject(n)` behave differently from `AsyncSubject`?",
+    "options": [
+      "`ReplaySubject(n)` emits only when the stream completes, whereas `AsyncSubject` emits every value synchronously",
+      "`ReplaySubject(n)` holds at most one initial value, whereas `AsyncSubject` replays all historical values from creation",
+      "`ReplaySubject(n)` automatically unsubscribes on component destroy without `takeUntilDestroyed()`",
+      "`ReplaySubject(n)` replays the last `n` emitted values to new subscribers, whereas `AsyncSubject` emits only the final value upon completion"
+    ],
+    "correctIndex": 3,
+    "explanation": "`ReplaySubject(n)` buffers and replays the last `n` emissions to late subscribers, while `AsyncSubject` withholds all emissions until `complete()` and then emits only the final value."
+  },
+  {
+    "id": "q-03-017",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "Why does React Fiber split its work loop into a Render Phase and a Commit Phase?",
+    "options": [
+      "The Render Phase can be paused, prioritized, and time-sliced within 16.7ms frame budgets, while the Commit Phase mutates the DOM synchronously and atomically",
+      "The Render Phase executes on the server via SSR, while the Commit Phase executes inside a Web Worker",
+      "The Render Phase applies CSS stylesheets, while the Commit Phase compiles JSX templates into HTML strings",
+      "The Render Phase mutates the real DOM incrementally, while the Commit Phase rolls back failed Virtual DOM diffs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Splitting reconciliation into an interruptible, prioritized Render Phase and a synchronous Commit Phase lets React yield to high-priority user input without ever leaving the visible DOM in a half-updated state."
+  },
+  {
+    "id": "q-03-018",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "Which two heuristics allow React's Reconciliation algorithm to reduce general tree diffing from O(n^3) to O(n)?",
+    "options": [
+      "Converting all JSX into Ahead-of-Time Incremental DOM instructions and prohibiting conditional rendering",
+      "Assuming different element types produce different trees (tearing down and rebuilding the subtree) and using stable `key` props to track list items",
+      "Running deep equality checks on every prop object and caching all subtrees in `localStorage`",
+      "Replacing recursive tree traversal with Zone.js dirty checking and immutable Redux reducers"
+    ],
+    "correctIndex": 1,
+    "explanation": "React achieves linear $O(n)$ diffing by tearing down subtrees when element types change and relying on unique, stable `key` props to match list children across renders."
+  },
+  {
+    "id": "q-03-019",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "What is the correct layer ordering in ITCSS (Inverted Triangle CSS) from broadest/lowest specificity to narrowest/highest specificity?",
+    "options": [
+      "Base -> Layout -> Module -> State -> Theme",
+      "Utilities -> Components -> Objects -> Base -> Generic -> Tools -> Settings",
+      "Settings -> Tools -> Generic -> Base -> Objects -> Components -> Utilities",
+      "Generic -> Settings -> Components -> Utilities -> Base -> Objects -> Tools"
+    ],
+    "correctIndex": 2,
+    "explanation": "ITCSS orders stylesheets from low-specificity global variables and resets down to explicit utilities (`Settings -> Tools -> Generic -> Base -> Objects -> Components -> Utilities`) to eliminate specificity wars."
+  },
+  {
+    "id": "q-03-020",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "medium",
+    "question": "Why does TypeScript still require runtime validation libraries like Zod or `class-validator` for external API responses?",
+    "options": [
+      "TypeScript disables structural typing whenever `fetch()` or `HttpClient` is called",
+      "TypeScript interfaces only validate primitive strings and cannot describe nested JSON objects",
+      "TypeScript compiles interfaces into ES6 Proxies that throw silent warnings instead of errors",
+      "TypeScript performs type erasure during compilation, so static types do not exist at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because TypeScript erases all type annotations when emitting JavaScript, malformed payloads from external APIs must be validated at the runtime trust boundary using tools like Zod or `class-validator`."
+  },
+  {
+    "id": "q-03-021",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A Lead Engineer is architecting two portals: (A) an internal authenticated enterprise analytics dashboard and (B) a public high-traffic e-commerce storefront. Which rendering topology best balances LCP, SEO, and infrastructure cost?",
+    "options": [
+      "Pure CSR SPA for Portal A (no SEO needed, low static CDN server cost) and SSR/Hybrid rendering for Portal B (fast FCP/LCP and out-of-the-box SEO)",
+      "SSR for Portal A to protect internal routes from SEO crawlers, and pure CSR for Portal B to minimize TTFB",
+      "MPA with full server page reloads for Portal A, and iframe-embedded CSR for Portal B",
+      "Pure CSR for both portals because Hydration always increases LCP above 4 seconds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Authenticated internal apps gain no value from SEO and benefit from cheap static CDN hosting via pure CSR SPAs, whereas public e-commerce revenue depends on fast initial paint and crawlable HTML via SSR/Hybrid rendering."
+  },
+  {
+    "id": "q-03-022",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A 6-developer startup team proposes splitting their new SaaS frontend into 5 Micro-Frontends using Webpack Module Federation to 'make the code cleaner.' As a Lead Engineer, why should you push back?",
+    "options": [
+      "Module Federation only works with AngularJS 1.7 and cannot load React or Angular 18+ bundles",
+      "Micro-Frontends solve organizational scaling across 5+ autonomous teams, not technical simplicity—for a small team they add bundle duplication, CSS leakage, and shared-state coupling without benefit",
+      "Micro-Frontends forbid using a shared Design System or Application Shell for authentication",
+      "Micro-Frontends cannot be tested independently and require rewriting the backend into a monolith"
+    ],
+    "correctIndex": 1,
+    "explanation": "Micro-Frontends trade technical simplicity for independent team deployment at organizational scale; for a small 6-person team, they introduce unnecessary operational overhead, bundle duplication, and UX consistency risks."
+  },
+  {
+    "id": "q-03-023",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "Your organization migrated 12 frontend apps and 30 shared libraries into a single Monorepo, but CI pipelines now take 45 minutes on every pull request. What is the Lead-level fix?",
+    "options": [
+      "Split every library back into separate Git repositories and publish manual npm tarballs",
+      "Disable TypeScript type checking and unit tests in CI for shared library packages",
+      "Adopt affected-graph caching tooling such as Nx, Turborepo, or Bazel so CI only rebuilds and tests projects impacted by the commit",
+      "Merge all 12 applications into one giant NgModule so Webpack only runs a single compilation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Monorepos eliminate multi-repo dependency hell only when paired with affected-graph and computation-caching tools like Nx, Turborepo, or Bazel so unchanged apps are skipped in CI."
+  },
+  {
+    "id": "q-03-024",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A banking client has 8 distributed squads (60+ frontend engineers) rotating frequently between features, and strict long-term architectural consistency is the top priority. Which framework fits best and why?",
+    "options": [
+      "React, because forcing every squad to independently pick its own router, form library, and state manager maximizes cross-team consistency",
+      "Vanilla JavaScript with jQuery, because avoiding TypeScript eliminates build-pipeline overhead",
+      "Vue.js, because Single-File Components prevent teams from using Dependency Injection",
+      "Angular, because its opinionated, batteries-included TypeScript architecture (DI, Router, Forms, HttpClient, RxJS, CLI) enforces uniform conventions across squads"
+    ],
+    "correctIndex": 3,
+    "explanation": "Angular's opinionated structure and built-in tooling minimize decision fatigue and architectural drift across large enterprise squads, accelerating onboarding and cross-team maintenance."
+  },
+  {
+    "id": "q-03-025",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "In an enterprise Angular 18+ product catalog page, a heavy recommendation carousel below the fold slows down initial bundle execution, and a 500-item list stutters on minor updates. Which combination of modern Angular standards directly solves both?",
+    "options": [
+      "Wrap the carousel in `@defer (on viewport)`, use `@for` with a mandatory unique `track` expression, and use `NgOptimizedImage` (`ngSrc`) for images",
+      "Switch the entire component tree to `ChangeDetectionStrategy.Default` and replace `@for` with `*ngFor` without `trackBy`",
+      "Move the carousel into an `NgModule` with `UpgradeModule` so Zone.js skips it",
+      "Disable Ahead-of-Time (AOT) compilation so templates load lazily via Just-in-Time compilation"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@defer (on viewport)` defers downloading and rendering off-screen feature chunks until scrolled into view, while `@for` with a unique `track` key prevents Angular from tearing down and recreating unchanged list DOM nodes."
+  },
+  {
+    "id": "q-03-026",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "What architectural improvement does moving an Angular application from `Default` change detection to `Zoneless` with Signals achieve?",
+    "options": [
+      "It enables two-way DOM polling via `$rootScope.$digest` inside `Zone.js`",
+      "It removes `Zone.js` monkey-patching and tree-wide async checks, driving fine-grained updates directly from Signal reads",
+      "It switches Angular's rendering engine from Ivy Incremental DOM to React's Stack Reconciler",
+      "It forces every component to re-render synchronously on every mousemove and timer tick"
+    ],
+    "correctIndex": 1,
+    "explanation": "While `Default` mode relies on `Zone.js` to check the entire component tree on every async event, Zoneless Angular eliminates `Zone.js` overhead and triggers targeted updates strictly where Signals change."
+  },
+  {
+    "id": "q-03-027",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "An Angular team wants modular Signal-based feature state without the action/reducer boilerplate of full NgRx Store, yet still needs structured state encapsulation beyond ad-hoc mutable services. What should a Lead recommend?",
+    "options": [
+      "Keep all shared state as public mutable arrays inside `@Injectable({ providedIn: 'root' })` services",
+      "Adopt full Redux NgRx Store with manual Actions, Reducers, and Effects even for simple UI toggles",
+      "Use NgRx SignalStore for modular Signal-first feature state, reserving full NgRx Store for complex cross-domain enterprise workflows needing strict auditability",
+      "Replace Angular services with `AsyncSubject` attached directly to `window`"
+    ],
+    "correctIndex": 2,
+    "explanation": "A tiered state strategy avoids NgRx boilerplate on straightforward features via NgRx SignalStore or encapsulated Signal services, while reserving full NgRx Store for complex transactional workflows."
+  },
+  {
+    "id": "q-03-028",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "An Angular search box fires an HTTP request on every keystroke, causing older slow responses to overwrite newer ones and leaking subscriptions after route navigation. Which RxJS pattern fixes both issues?",
+    "options": [
+      "Use `combineLatest` inside a global `BehaviorSubject` without unsubscribing",
+      "Use `mergeMap` and manually call `unsubscribe()` inside `setTimeout`",
+      "Use `AsyncSubject` with `ChangeDetectionStrategy.Default`",
+      "Use `switchMap` with `catchError` to cancel stale in-flight requests, and clean up via `takeUntilDestroyed()` or `AsyncPipe`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`switchMap` automatically cancels previous in-flight HTTP observables when a new keystroke arrives, and `takeUntilDestroyed()` (or `AsyncPipe`) guarantees subscription teardown when the component destroys."
+  },
+  {
+    "id": "q-03-029",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "You must migrate a revenue-critical legacy AngularJS 1.7.x application to modern Angular without halting feature releases for 6 months. What is the sanctioned phased migration architecture?",
+    "options": [
+      "Bootstrap `@angular/upgrade/static` (`UpgradeModule`) to bridge both DI injectors and `$rootScope.$digest`/`Zone.js`, migrating components (`downgradeComponent`/`UpgradeComponent`) and `RouterModule` routes incrementally",
+      "Run AngularJS and Angular in separate browser tabs communicating through `localStorage` polling",
+      "Freeze all business features for two quarters and rewrite every controller from scratch before deploying",
+      "Wrap AngularJS templates inside React Fiber portals and render them via `React.lazy`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ngUpgrade` (`UpgradeModule`) allows AngularJS 1.7.x and modern Angular to coexist in one tab with bridged DI and synchronized digest/change-detection cycles for zero-downtime incremental migration."
+  },
+  {
+    "id": "q-03-030",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "In a React editable form list, users report that deleting the first row leaves the second row displaying the deleted row's typed input text. What is the root cause?",
+    "options": [
+      "React Fiber's Commit Phase failed to execute synchronously",
+      "The list uses the array index as the `key` prop, causing React's reconciliation to bind existing component state to the wrong item after array indices shift",
+      "`React.memo` cached the deleted component inside a `WeakMap`",
+      "TypeScript erased the `key` prop during compilation to JavaScript"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using array indices as `key` props on dynamic lists breaks React's identity tracking when items are inserted, deleted, or reordered, causing local state to attach to the wrong row."
+  },
+  {
+    "id": "q-03-031",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A React child table wrapped in `React.memo` still re-renders every time its parent updates unrelated state, because the parent passes `onRowSelect={(id) => ...}` and `filterConfig={{ active: true }}`. How do you fix this?",
+    "options": [
+      "Replace `React.memo` with `shouldComponentUpdate` returning `true` on every update",
+      "Move `onRowSelect` and `filterConfig` into a high-frequency React Context provider",
+      "Stabilize the callback reference with `useCallback` and the config object reference with `useMemo` so shallow prop comparison succeeds",
+      "Switch the child component to an Uncontrolled Component inside a Portal"
+    ],
+    "correctIndex": 2,
+    "explanation": "`React.memo` relies on shallow referential equality; inline arrow functions and object literals create new references every render unless stabilized with `useCallback` and `useMemo`."
+  },
+  {
+    "id": "q-03-032",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "Why should a React Lead avoid storing high-frequency changing state (such as mouse coordinates or live form keystrokes across 50 fields) in a single React Context?",
+    "options": [
+      "React Context only works with class components and throws an error in Custom Hooks",
+      "React Context mutates the browser's History API on every provider update",
+      "React Context bypasses the Render Phase and forces full browser page reloads",
+      "Every consumer subscribed to that Context re-renders whenever the Context value changes, so Context should be reserved for low-velocity global state"
+    ],
+    "correctIndex": 3,
+    "explanation": "React Context lacks fine-grained selector subscriptions out of the box—every update to the provider value triggers re-renders across all consuming components, unlike Redux, MobX, or Recoil."
+  },
+  {
+    "id": "q-03-033",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "Which React lifecycle methods are specifically designed to implement an Error Boundary so a failing widget does not crash the entire application tree?",
+    "options": [
+      "`getDerivedStateFromError` and `componentDidCatch`",
+      "`getSnapshotBeforeUpdate` and `componentWillUnmount`",
+      "`shouldComponentUpdate` and `getDerivedStateFromProps`",
+      "`componentDidMount` and `useEffect`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Error Boundaries use `static getDerivedStateFromError` to render fallback UI after a descendant throws during rendering and `componentDidCatch` to log the error telemetry."
+  },
+  {
+    "id": "q-03-034",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "How did React Fiber's internal data structure overcome the blocking behavior of the legacy Stack Reconciler?",
+    "options": [
+      "It compiled React components Ahead-of-Time into Angular Incremental DOM instructions",
+      "It replaced synchronous recursion with a heap-allocated linked list of Fiber nodes (`child`, `sibling`, `return`) so rendering can pause and resume across 16.7ms frame budgets",
+      "It offloaded all DOM mutations directly into a Service Worker thread",
+      "It disabled JSX type checking so the browser executes components without reconciliation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Representing the component tree as a linked list of Fiber nodes (`child`, `sibling`, `return`) allows React's work loop to yield between units of work instead of blocking the call stack recursively."
+  },
+  {
+    "id": "q-03-035",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A large enterprise design system suffers from growing CSS bundles and `!important` overrides every time a new feature ships. Why does Atomic/Utility-First CSS (such as Tailwind) mitigate both issues?",
+    "options": [
+      "It dynamically generates nested ID selectors that override inline styles automatically",
+      "It strips all CSS classes at build time and relies on HTML `style` attributes with `!important`",
+      "Single-property utility classes keep specificity flat and predictable, and CSS bundle size plateaus as new features reuse existing utilities",
+      "It forces every component into a separate iframe so stylesheets never load together"
+    ],
+    "correctIndex": 2,
+    "explanation": "Utility-First CSS reuses a finite set of single-property classes with uniform specificity, preventing stylesheet growth from scaling linearly with new UI features and eliminating specificity wars."
+  },
+  {
+    "id": "q-03-036",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "In a Client-Side Runtime Micro-Frontend architecture (e.g., Module Federation or `single-spa`), what are the recommended mechanisms for isolating CSS and decoupling cross-MFE communication?",
+    "options": [
+      "Global unscoped stylesheets for CSS and shared mutable Redux stores passed on `window` for communication",
+      "Inline `<style>` tags in `<head>` for CSS and direct DOM queries across sibling MFEs for communication",
+      "Build-time npm coupling for CSS and synchronous `localStorage` polling every 16ms for communication",
+      "Shadow DOM or CSS Modules for CSS isolation, and `CustomEvents` or an Event Bus for decoupled communication"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encapsulating MFE styles with Shadow DOM or CSS Modules prevents cross-team CSS leakage, while `CustomEvents` or an Event Bus avoids tight runtime coupling between autonomous domain slices."
+  },
+  {
+    "id": "q-03-037",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "An SSR application suffers from occasional 'uncanny valley' interaction failures where users click a visible button immediately after load, yet nothing happens for two seconds. What is causing this?",
+    "options": [
+      "The Hydration gap: server-rendered HTML painted quickly, but the client JS bundle has not finished downloading, parsing, and attaching event listeners yet",
+      "The browser's Accessibility Tree blocked click events until WCAG AAA contrast checks completed",
+      "Incremental DOM deleted the button node during Ahead-of-Time compilation",
+      "The Service Worker intercepted the click event and routed it to `AsyncSubject`"
+    ],
+    "correctIndex": 0,
+    "explanation": "During the SSR hydration gap, users see complete server-rendered UI before client-side JavaScript finishes hydrating event listeners, resulting in unresponsive clicks until hydration completes."
+  },
+  {
+    "id": "q-03-038",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "An enterprise healthcare portal must strictly pass WCAG 2.1 Level AA—not just Level A—and is considering optional Level AAA enhancements. Which combination accurately reflects AA vs. AAA requirements?",
+    "options": [
+      "Level AA requires `>= 7:1` text contrast and `<= 3` flashes/sec, whereas Level AAA only requires image `alt` text",
+      "Level AA requires `>= 4.5:1` contrast, visible focus indicators, and ARIA `Name, Role, Value`; Level AAA raises contrast to `>= 7:1` with no timing exceptions and `<= 3` flashes/sec",
+      "Level A requires `>= 4.5:1` contrast, while Level AA removes the requirement for keyboard operability",
+      "Level AA only applies to internal tools, whereas Level AAA is legally mandated for all US and EU sites"
+    ],
+    "correctIndex": 1,
+    "explanation": "WCAG Level AA (the global legal standard) mandates `>= 4.5:1` contrast, visible focus, orientation flexibility, and programmatic `Name, Role, Value`, whereas Level AAA tightens contrast to `>= 7:1` and removes timing exceptions."
+  },
+  {
+    "id": "q-03-039",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "A Lead Engineer adds Axe and Pa11y checks to CI and marks the app '100% compliant with US ADA Title III and the EU European Accessibility Act' once CI turns green. Why is this assessment flawed?",
+    "options": [
+      "Axe and Pa11y only test CSS specificity and cannot evaluate HTML `alt` attributes or ARIA roles",
+      "The EU European Accessibility Act only enforces WCAG Level A, not Level AA",
+      "Automated tools like Pa11y, Axe, WAVE, and Lighthouse catch only ~30–50% of WCAG violations, so CI must be paired with manual keyboard (`Tab`) and screen-reader testing",
+      "ADA Title III and Section 508 prohibit running automated accessibility scanners in CI pipelines"
+    ],
+    "correctIndex": 2,
+    "explanation": "Automated accessibility scanners detect only roughly 30–50% of WCAG 2.1 Level AA issues; true legal and UX compliance requires supplementing CI checks (Pa11y/Axe) with manual keyboard navigation and screen-reader audits."
+  },
+  {
+    "id": "q-03-040",
+    "deckId": "03-frontend-architecture",
+    "deckTitle": "Frontend Architecture & Frameworks",
+    "difficulty": "hard",
+    "question": "When designing a shared Angular feature service using RxJS `BehaviorSubject`, how should a Lead expose state to components while preserving encapsulation and testability?",
+    "options": [
+      "Expose the `BehaviorSubject` directly as a `public` field so any Smart or Dumb component can call `.next()`",
+      "Store the `BehaviorSubject` inside a static global class and resolve it with `@Self()` on every Dumb component",
+      "Use `ReplaySubject(100)` without `asObservable()` so components can mutate historical emissions",
+      "Keep the `BehaviorSubject` private inside the `@Injectable` service, expose a read-only Observable via `.asObservable()` (or read-only Signal), and restrict mutations to explicit service methods"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encapsulating the writable `BehaviorSubject` or `signal()` privately and exposing `.asObservable()` or `.asReadonly()` prevents components from mutating shared state arbitrarily and avoids race conditions."
+  }
+]

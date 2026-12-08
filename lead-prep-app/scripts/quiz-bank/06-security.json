@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-06-001",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "In browser security, what exact 3-tuple defines a web Origin?",
+    "options": [
+      "Protocol + domain + port",
+      "Domain + URL path + query string",
+      "IP address + TLS version + cookie domain",
+      "HTTP method + host header + bearer token"
+    ],
+    "correctIndex": 0,
+    "explanation": "A web Origin is defined strictly by the 3-tuple of protocol, domain, and port (for example, `https://app.example.com:443`). Changing any one of those three creates a different origin."
+  },
+  {
+    "id": "q-06-002",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "What vulnerability occurs when modifying an ID in a URL such as `/notes/102` exposes another user's private record?",
+    "options": [
+      "Server-Side Request Forgery (SSRF)",
+      "Insecure Direct Object Reference (IDOR)",
+      "DOM-Based Cross-Site Scripting (XSS)",
+      "HTTP Public Key Pinning (HPKP)"
+    ],
+    "correctIndex": 1,
+    "explanation": "IDOR (Insecure Direct Object Reference) is an OWASP A01 Broken Access Control flaw caused by missing server-side resource ownership checks when looking up records by user-supplied IDs."
+  },
+  {
+    "id": "q-06-003",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "What is a Mass Assignment vulnerability?",
+    "options": [
+      "Forcing a user's browser to follow an external `?returnUrl=` link after sign-in",
+      "Embedding an application inside a transparent `<iframe>` to hijack clicks",
+      "Blindly persisting raw `req.body` to the database, allowing attackers to inject privileged fields like `{ \"role\": \"ADMIN\" }`",
+      "Downgrading an HTTPS connection to plaintext HTTP on public Wi-Fi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mass Assignment happens when an API binds unvalidated request body fields directly to a database model, letting attackers overwrite protected columns such as `role`. It is prevented with whitelisted DTOs (`ValidationPipe({ whitelist: true })`)."
+  },
+  {
+    "id": "q-06-004",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "How does password Hashing differ fundamentally from data Encryption?",
+    "options": [
+      "Hashing is reversible with a private CA key, while Encryption is one-way",
+      "Hashing protects data in transit over TLS, while Encryption only protects Angular `environment.ts` files",
+      "Hashing uses AES-256 symmetric keys, while Encryption uses `argon2` or `bcrypt` with salts",
+      "Hashing (`argon2`/`bcrypt` + salt) is one-way for passwords, whereas Encryption (`AES-256`, `TLS`) is reversible with keys for data at rest or in transit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Passwords must be one-way hashed with salted algorithms like `argon2` or `bcrypt` so plaintext can never be recovered, whereas sensitive data at rest or in transit uses reversible encryption (`AES-256`, `TLS`) with managed keys."
+  },
+  {
+    "id": "q-06-005",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "Which attack tricks a backend server into fetching internal private VPC endpoints or cloud metadata such as `169.254.169.254`?",
+    "options": [
+      "Server-Side Request Forgery (SSRF)",
+      "Cross-Site Request Forgery (CSRF)",
+      "Reflected Cross-Site Scripting (XSS)",
+      "Open Redirect phishing"
+    ],
+    "correctIndex": 0,
+    "explanation": "SSRF (OWASP A10) abuses server-side URL fetching features to reach internal VPC resources, `localhost`, or cloud instance metadata (`169.254.169.254`) that are unreachable from the public internet."
+  },
+  {
+    "id": "q-06-006",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "How does a Clickjacking attack operate?",
+    "options": [
+      "It injects `<script>` tags into database comments to steal `localStorage` tokens",
+      "It embeds a target application inside an invisible `<iframe>` to trick users into clicking sensitive buttons",
+      "It poisons local LAN ARP caches to intercept unencrypted HTTP cookies",
+      "It modifies `Referer` headers to bypass `SameSite=Strict` cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Clickjacking overlays a transparent `<iframe>` of a legitimate app over a decoy UI so users unknowingly click sensitive actions. Modern defenses use CSP `frame-ancestors 'none'` (or legacy `X-Frame-Options`)."
+  },
+  {
+    "id": "q-06-007",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "What does the browser's Same-Origin Policy (SOP) enforce?",
+    "options": [
+      "It forces all HTTP traffic on port 80 to upgrade automatically to TLS 1.3",
+      "It strips `Authorization: Bearer` headers from all same-origin AJAX calls",
+      "It blocks scripts on one origin from reading the DOM, cookies, storage, or HTTP responses of another origin",
+      "It validates server X.509 certificates against Certificate Transparency logs"
+    ],
+    "correctIndex": 2,
+    "explanation": "SOP is a foundational browser isolation boundary that stops scripts executing on Origin A from reading DOM content, storage, cookies, or HTTP responses belonging to Origin B."
+  },
+  {
+    "id": "q-06-008",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "In the OWASP Top 10, storing plaintext/MD5 passwords or placing API secrets in Angular `environment.ts` falls under which category?",
+    "options": [
+      "A06 — Vulnerable and Outdated Components",
+      "A09 — Security Logging and Monitoring Failures",
+      "A04 — Insecure Design",
+      "A02 — Cryptographic Failures"
+    ],
+    "correctIndex": 3,
+    "explanation": "OWASP A02 (Cryptographic Failures) covers weak/plaintext password hashing, unencrypted HTTP traffic, and exposing secrets in client bundles like Angular's `environment.ts`. Outdated npm CVEs fall under A06."
+  },
+  {
+    "id": "q-06-009",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "How do OAuth 2.0 and OpenID Connect (OIDC) relate to one another?",
+    "options": [
+      "OAuth 2.0 handles delegated authorization via scoped access tokens, and OIDC adds an identity layer (ID Token) on top",
+      "OAuth 2.0 is a browser header for Clickjacking, and OIDC is an XML protocol for legacy ERP servers",
+      "OIDC replaces TLS encryption at the transport layer, while OAuth 2.0 hashes user passwords",
+      "OAuth 2.0 only works with SAML 2.0 assertions, while OIDC disables PKCE in SPAs"
+    ],
+    "correctIndex": 0,
+    "explanation": "OAuth 2.0 is a delegated authorization framework (granting scoped access tokens via Authorization Code + PKCE without sharing passwords), while OpenID Connect (OIDC) layers user authentication (ID Token) on top of OAuth 2.0."
+  },
+  {
+    "id": "q-06-010",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "plain",
+    "question": "What attack vector does the response header `X-Content-Type-Options: nosniff` prevent?",
+    "options": [
+      "Account enumeration via verbose login error messages",
+      "Browsers MIME-sniffing uploaded files and executing them as scripts",
+      "Downgrading HTTPS requests to HTTP on public Wi-Fi",
+      "Cross-origin `OPTIONS` preflight cache poisoning"
+    ],
+    "correctIndex": 1,
+    "explanation": "`X-Content-Type-Options: nosniff` instructs browsers to strictly honor the declared `Content-Type` header rather than MIME-sniffing user-uploaded files as executable HTML or JavaScript."
+  },
+  {
+    "id": "q-06-011",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Why are Angular Route Guards and `canMatch` classified as UX and defense-in-depth rather than a true security boundary?",
+    "options": [
+      "Because `canMatch` compiles route secrets directly into `Strict-Transport-Security` headers",
+      "Because Angular Route Guards execute inside `libuv` Worker Threads rather than the browser",
+      "Because all client-side JS runs on the user's device and can be bypassed via DevTools or `curl`; only backend RBAC and ownership checks are authoritative",
+      "Because `canMatch` forces the browser to download lazy admin JS chunks even for anonymous users"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anything executing in the browser sits outside the Trust Boundary and can be bypassed with DevTools or `curl`. While `canMatch` usefully avoids downloading lazy admin JS chunks, authoritative RBAC and DB ownership checks must live on the backend."
+  },
+  {
+    "id": "q-06-012",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Which condition triggers an automatic browser `OPTIONS` Preflight Request before sending a cross-origin API call?",
+    "options": [
+      "Any same-origin `GET` request returning `text/plain`",
+      "Any request sent from `curl` or Postman with a custom `User-Agent`",
+      "Any `POST` request with `Content-Type: application/x-www-form-urlencoded` and no custom headers",
+      "Non-simple requests such as `PUT`/`DELETE`, `Content-Type: application/json`, or an `Authorization` header"
+    ],
+    "correctIndex": 3,
+    "explanation": "Browsers issue an `OPTIONS` preflight check for non-simple cross-origin requests—including methods like `PUT`/`DELETE`, `Content-Type: application/json`, or custom headers like `Authorization`—and cache results using `Access-Control-Max-Age`."
+  },
+  {
+    "id": "q-06-013",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Why must stateless JWT Access Tokens be kept short-lived (5–15 minutes) and paired with rotatable Refresh Tokens?",
+    "options": [
+      "Self-contained signed JWTs (`Header.Payload.Signature`) cannot be revoked mid-flight without introducing a stateful denylist",
+      "JWT signatures expire automatically whenever a browser refreshes the page",
+      "Short-lived JWTs automatically encrypt the payload using `AES-256` without a secret key",
+      "JWTs exceeding 15 minutes are rejected by the browser's Same-Origin Policy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike opaque session cookies stored in Redis (which support instant revocation), stateless JWTs remain valid until `exp` unless checked against a denylist—so keeping access tokens short-lived limits exposure while refresh rotation enables revocation."
+  },
+  {
+    "id": "q-06-014",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "According to SPA token-storage best practices, where should a long-lived Refresh Token vs. a short-lived Access Token be stored?",
+    "options": [
+      "Refresh Token in `localStorage` for reload persistence; Access Token in `sessionStorage`",
+      "Refresh Token in an `HttpOnly; Secure; SameSite` cookie; short-lived Access Token in memory (Signal/RAM)",
+      "Both Access and Refresh Tokens in `localStorage` protected by `X-XSS-Protection`",
+      "Access Token in an `HttpOnly` cookie; Refresh Token in Angular `environment.ts`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`localStorage` is readable by any injected JS (vulnerable to XSS theft). Keeping short-lived access tokens in memory/Signals and long-lived refresh tokens in `HttpOnly; Secure; SameSite` cookies protects refresh credentials from JS access."
+  },
+  {
+    "id": "q-06-015",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Client-side JavaScript reads `location.hash` and writes it directly into `element.innerHTML` without sanitization. Which XSS variant is this?",
+    "options": [
+      "Stored XSS",
+      "Reflected XSS",
+      "DOM-Based XSS",
+      "Cross-Site Request Forgery"
+    ],
+    "correctIndex": 2,
+    "explanation": "DOM-Based XSS occurs entirely on the client side when JS reads an untrusted source (like `location.hash`) and writes it into a dangerous sink (`innerHTML`, `eval()`), unlike Stored (DB-persisted) or Reflected (server-echoed) XSS."
+  },
+  {
+    "id": "q-06-016",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "How does the fundamental trust abuse of CSRF differ from XSS?",
+    "options": [
+      "CSRF runs arbitrary JS in the victim's DOM, while XSS submits hidden cross-origin forms",
+      "CSRF targets APIs using `Authorization: Bearer` headers, while XSS only targets `HttpOnly` cookies",
+      "CSRF requires poisoning DNS caches, while XSS requires ARP spoofing on the LAN",
+      "XSS exploits a user's trust in a site to run attacker JS, whereas CSRF exploits a site's trust in a user's browser automatically sending cookies"
+    ],
+    "correctIndex": 3,
+    "explanation": "XSS tricks the user's browser into executing malicious scripts in the site's origin, whereas CSRF tricks the logged-in user's browser into firing state-changing requests because browsers attach cookies automatically cross-site."
+  },
+  {
+    "id": "q-06-017",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Which three cryptographic guarantees does TLS provide to defeat Man-in-the-Middle (MITM) attacks?",
+    "options": [
+      "Authentication (CA-signed X.509 certs), Confidentiality (Diffie-Hellman key exchange + `AES-GCM`), and Data Integrity (cryptographic MACs/hashes)",
+      "Origin isolation (SOP), Clickjacking defense (`frame-ancestors`), and Password salting (`argon2`)",
+      "Stateless session revocation, CORS preflight caching, and Subresource Integrity (SRI)",
+      "ARP broadcast signing, DNSSEC caching, and `X-XSS-Protection` sanitization"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLS prevents eavesdropping and tampering via three pillars: server identity Authentication via trusted CAs, Confidentiality via asymmetric key exchange negotiating symmetric encryption (`AES-GCM`), and Data Integrity via MACs/hashes."
+  },
+  {
+    "id": "q-06-018",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "In enterprise Single Sign-On (SSO), how do an Identity Provider (IdP) and Service Providers (SPs) interact?",
+    "options": [
+      "Each SP stores the user's plaintext password and shares it via CORS headers",
+      "A user authenticates once with a centralized IdP (e.g., Okta/Azure AD) via SAML 2.0 or OIDC to access multiple SPs",
+      "SPs bypass authentication by trusting client-side Angular `canMatch` guards across domains",
+      "The IdP issues `localStorage` tokens readable across all wildcard `*` origins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enterprise SSO centralizes authentication at a trusted IdP (such as Okta or Azure AD) using SAML 2.0 or OIDC, allowing users to sign in once and securely access multiple Service Providers."
+  },
+  {
+    "id": "q-06-019",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Why does verifying Stripe webhook HMAC signatures on the raw body map to OWASP A08 (Integrity Failures) rather than A04 (Insecure Design)?",
+    "options": [
+      "A08 governs rate limiting with `@nestjs/throttler`, while A04 governs `npm audit` gates",
+      "A08 covers missing TLS certificates, while A04 covers SQL injection",
+      "A08 protects against unverified code, scripts, and webhook data (`HMAC`, `SRI`, locked CI), whereas A04 addresses architectural flaws like missing rate limits or trusting client-sent prices",
+      "A08 only applies to Angular `environment.ts` files, while A04 applies to `helmet()` headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "OWASP A08 (Software and Data Integrity Failures) covers trusting unverified webhooks, `eval()`, or unverified CDN/CI artifacts (mitigated by HMAC checks, SRI, and locked CI), while A04 (Insecure Design) targets missing threat-model controls like rate limiting and server-computed pricing."
+  },
+  {
+    "id": "q-06-020",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "medium",
+    "question": "Which two HTTP security headers are deprecated and considered an interview trap if recommended for new production deployments?",
+    "options": [
+      "`Strict-Transport-Security` and `Referrer-Policy`",
+      "`Content-Security-Policy` and `Permissions-Policy`",
+      "`X-Content-Type-Options` and `Access-Control-Expose-Headers`",
+      "`X-XSS-Protection` (replaced by CSP) and `HPKP` (replaced by Certificate Transparency / `Expect-CT`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`X-XSS-Protection` is deprecated in favor of strict CSP, and `HPKP` (HTTP Public Key Pinning) was deprecated because misconfigured pins could permanently brick a domain—replaced by Certificate Transparency (`Expect-CT`)."
+  },
+  {
+    "id": "q-06-021",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "A backend API sets `Access-Control-Allow-Credentials: true` alongside `Access-Control-Allow-Origin: *`, and a teammate claims CORS also blocks unauthorized `curl` scripts. What are the two bugs in this setup and assumption?",
+    "options": [
+      "Browsers reject wildcard `*` when `Allow-Credentials: true` (must use a strict origin allowlist), and CORS is browser-enforced only—never stopping `curl` or replacing backend auth",
+      "Browsers require `HPKP` whenever credentials are enabled, and `curl` automatically strips `OPTIONS` preflights",
+      "Wildcard `*` works with credentials only over HTTP/2, and CORS prevents SQL injection from `curl`",
+      "`Access-Control-Allow-Credentials` disables `HttpOnly` cookies, and Postman bypasses it via `SameSite=Strict`"
+    ],
+    "correctIndex": 0,
+    "explanation": "The CORS spec forbids `Access-Control-Allow-Origin: *` when `Access-Control-Allow-Credentials: true`; production APIs must echo a strict allowlisted origin. Furthermore, CORS only governs browser cross-origin reads and never protects against `curl` or unauthenticated API calls."
+  },
+  {
+    "id": "q-06-022",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "During a NestJS security review, you discover users can read another tenant's invoices via `GET /invoices/99` and escalate privileges via `PATCH /users/me` with `{ \"role\": \"ADMIN\" }`. Which controls fix both OWASP A01 and A03 flaws?",
+    "options": [
+      "Hiding the edit button in Angular and adding `X-Content-Type-Options: nosniff`",
+      "Deny-by-default Guards + scoping every DB query by verified `req.user.id` (A01 IDOR), plus `ValidationPipe({ whitelist: true })` (A03 Mass Assignment)",
+      "Moving JWTs from `localStorage` to `sessionStorage` and enabling `Access-Control-Max-Age`",
+      "Adding `target=\"_blank\" rel=\"noopener noreferrer\"` and switching from `bcrypt` to `AES-256`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scoping database queries by the authenticated `req.user.id` inside deny-by-default Guards stops A01 IDOR, while NestJS's `ValidationPipe({ whitelist: true })` strips undeclared fields like `role` to stop A03 Mass Assignment."
+  },
+  {
+    "id": "q-06-023",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "Your backend fetches user-submitted link previews (`POST /preview` with `{ url }`). How do you harden this feature against OWASP A10 (SSRF) attacks targeting `http://169.254.169.254` or `localhost`?",
+    "options": [
+      "Validate `url` in an Angular form validator and add `Referrer-Policy: no-referrer`",
+      "Allow any `http://` or `https://` URL as long as the response passes `DOMPurify`",
+      "Enforce a strict HTTPS domain allowlist, block private CIDRs, disable blind HTTP redirects, and mandate IMDSv2 on cloud instances",
+      "Store the fetched response in an `HttpOnly` cookie and run `npm audit` in CI"
+    ],
+    "correctIndex": 2,
+    "explanation": "Preventing A10 SSRF requires server-side controls: allowlisting trusted HTTPS domains, blocking private/link-local CIDRs (`169.254.169.254`, `127.0.0.1`), disabling blind redirects that could bounce into internal IPs, and enforcing AWS IMDSv2."
+  },
+  {
+    "id": "q-06-024",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "A production audit finds: (1) public Swagger UI and raw stack traces on 500 errors, (2) missing security headers, and (3) plaintext JWTs/passwords appearing in CloudWatch error logs with no alerts on 403 spikes. Which OWASP controls remediate these A05 and A09 failures?",
+    "options": [
+      "Enable `CORS: *` for Swagger, add `X-XSS-Protection: 1`, and log full `req.headers` to S3",
+      "Disable `TLS 1.3`, turn on `HPKP`, and move logs into Angular Signals",
+      "Expose stack traces only to authenticated users and replace `helmet()` with `ValidationPipe`",
+      "Use `helmet()`, disable prod Swagger, normalize errors via a global Exception Filter hiding stack traces (A05), and send structured JSON audit logs to SIEM/CloudWatch with strict PII/secret redaction (A09)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A05 (Security Misconfiguration) is resolved with `helmet()`, disabled prod Swagger, and global Exception Filters that strip stack traces; A09 (Logging & Monitoring Failures) requires structured JSON audit logs for 403/login spikes with strict secret/PII redaction."
+  },
+  {
+    "id": "q-06-025",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "An attacker brute-forces passwords and enumerates valid emails via distinct 'Email not found' vs 'Wrong password' responses, while stolen JWTs never expire. Which complete OWASP A07 remediation set addresses all three gaps?",
+    "options": [
+      "MFA, login throttling, generic authentication error messages, and short-lived JWTs with refresh token rotation",
+      "SAML 2.0 `frame-ancestors 'none'`, `localStorage` persistence, and `X-Content-Type-Options: nosniff`",
+      "Client-side Angular password validators, `Access-Control-Expose-Headers`, and `argon2` without salt",
+      "Switching from JWT to opaque cookies without CSRF protection and disabling `SameSite`"
+    ],
+    "correctIndex": 0,
+    "explanation": "OWASP A07 (Authentication Failures) defends against brute force, account enumeration, and eternal tokens using MFA, login throttling, generic error messages, and short-lived JWTs paired with refresh rotation."
+  },
+  {
+    "id": "q-06-026",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "When integrating an Angular SPA with OAuth 2.0 / OIDC, which flow should be used and why is `localStorage` rejected for storing the resulting long-lived credentials?",
+    "options": [
+      "Implicit Flow; `localStorage` is rejected because browsers delete it on every `OPTIONS` preflight",
+      "Authorization Code Flow + PKCE; `localStorage` is readable by JavaScript and therefore vulnerable to XSS token theft",
+      "Client Credentials Flow; `localStorage` is rejected because it attaches tokens automatically to cross-site CSRF forms",
+      "Resource Owner Password Flow; `localStorage` is rejected because it only supports SAML XML assertions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Public SPAs must use OAuth 2.0 Authorization Code Flow with PKCE. Because any XSS payload on the origin can read `localStorage`, long-lived refresh tokens belong in `HttpOnly; Secure; SameSite` cookies while short-lived access tokens stay in memory."
+  },
+  {
+    "id": "q-06-027",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "An Angular app must render user-authored rich HTML bios. A developer proposes `bypassSecurityTrustHtml()` or `nativeElement.innerHTML` because Angular's built-in `[innerHTML]` sanitizer strips custom styles. What should a Lead require instead?",
+    "options": [
+      "Keep `bypassSecurityTrustHtml()` and add `X-XSS-Protection: 1; mode=block`",
+      "Render the raw HTML inside `{{ }}` interpolation and strip `HttpOnly` from session cookies",
+      "Forbid `bypassSecurityTrust*` and raw `innerHTML` on untrusted data; sanitize rich HTML with DOMPurify, backed by `HttpOnly` cookies and a strict CSP",
+      "Switch from Angular templates to `?returnUrl=` redirects verified by `Permissions-Policy`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Never call `bypassSecurityTrustHtml()` or write untrusted data to `nativeElement.innerHTML`. When rich HTML is genuinely required, sanitize it with DOMPurify and maintain defense in depth via `HttpOnly` cookies and a strict CSP."
+  },
+  {
+    "id": "q-06-028",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "Compare CSRF exposure between two API architectures: (A) cookie-authenticated Angular SPA and (B) stateless API authenticating solely via `Authorization: Bearer` headers. How must each be defended?",
+    "options": [
+      "(A) is naturally immune due to SOP; (B) requires `SameSite=Strict` and `withXsrfConfiguration`",
+      "Both (A) and (B) require `Access-Control-Allow-Origin: *` and `X-Frame-Options: SAMEORIGIN` to stop CSRF",
+      "(A) is defended with `localStorage` tokens only; (B) requires Synchronizer Tokens because browsers auto-send `Authorization` headers",
+      "(A) needs `SameSite=Strict/Lax` cookies, anti-CSRF tokens (e.g., Angular `withXsrfConfiguration` Double-Submit Cookie), and `Origin`/`Referer` checks; (B) is naturally immune to classic CSRF"
+    ],
+    "correctIndex": 3,
+    "explanation": "Browsers attach cookies automatically on cross-site requests, requiring `SameSite=Strict/Lax`, anti-CSRF tokens (like Angular's `withXsrfConfiguration`), and `Origin`/`Referer` validation. APIs relying strictly on explicit `Authorization: Bearer` headers are naturally immune to classic CSRF."
+  },
+  {
+    "id": "q-06-029",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "On a rogue public Wi-Fi network, an attacker intercepts a user's initial `http://` navigation before the 301 redirect to `https://` and performs an SSL Stripping MITM attack. Which header prevents browsers from ever making that initial plaintext HTTP request?",
+    "options": [
+      "`Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`",
+      "`X-Content-Type-Options: nosniff`",
+      "`Content-Security-Policy: script-src 'self'`",
+      "`Access-Control-Allow-Credentials: true`"
+    ],
+    "correctIndex": 0,
+    "explanation": "HSTS (`Strict-Transport-Security`) with `includeSubDomains` and `preload` forces browsers to connect exclusively over HTTPS—even on the very first visit via browser preload lists—blocking SSL Stripping downgrade attacks."
+  },
+  {
+    "id": "q-06-030",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "You want to roll out a strict `Content-Security-Policy` (`default-src 'self'; script-src 'self'; frame-ancestors 'none'`) on a large production Angular app without breaking third-party analytics or widgets on day one. What is the recommended rollout workflow?",
+    "options": [
+      "Enable `HPKP` first, then deploy `script-src 'unsafe-inline'` permanently",
+      "Test the policy in `Content-Security-Policy-Report-Only` mode first to catch violations before enforcing",
+      "Set `X-XSS-Protection: 0` and configure CSP inside Angular `canMatch` guards",
+      "Deploy `frame-ancestors *` in `helmet()` and rely on `SameSite=Lax` to block inline scripts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deploying a strict CSP in `Report-Only` mode logs legitimate resource violations in production without blocking users, allowing teams to refine rules safely before switching to enforcement."
+  },
+  {
+    "id": "q-06-031",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "A security scanner flags your app for Clickjacking. How do `X-Frame-Options` and `Content-Security-Policy` compare for fixing this?",
+    "options": [
+      "`X-Frame-Options: ALLOW-ALL` is the modern standard, while CSP `frame-ancestors` is deprecated",
+      "Neither header prevents invisible `<iframe>` embedding; only `SameSite=Strict` cookies prevent Clickjacking",
+      "`X-Frame-Options` (`DENY` / `SAMEORIGIN`) is the legacy defense, whereas CSP `frame-ancestors 'none'` is the modern standard",
+      "`X-Frame-Options` blocks MIME sniffing, whereas CSP `frame-ancestors` prevents SSL Stripping"
+    ],
+    "correctIndex": 2,
+    "explanation": "While legacy `X-Frame-Options` (`DENY` or `SAMEORIGIN`) still offers backward compatibility, CSP's `frame-ancestors 'none'` directive is the modern standard for preventing Clickjacking."
+  },
+  {
+    "id": "q-06-032",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "To fix an Open Redirect vulnerability on `/login?returnUrl=...`, a developer checks `returnUrl.startsWith('/')`. Why does `?returnUrl=//evil.com` still bypass this check, and what is the proper rule?",
+    "options": [
+      "`//evil.com` triggers an `OPTIONS` preflight; fix by adding `Access-Control-Allow-Origin`",
+      "`//evil.com` executes DOM XSS via `eval()`; fix by enabling `X-Content-Type-Options: nosniff`",
+      "`//evil.com` bypasses `bcrypt` hashing; fix by normalizing `returnUrl` with `DOMPurify`",
+      "Protocol-relative URLs (`//evil.com`) start with `/` and redirect off-site; validate that `returnUrl` starts with a single `/` (never `//` or an external host)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Browsers treat `//evil.com` as a protocol-relative external URL, bypassing naive `startsWith('/')` checks for phishing. Always validate that `?returnUrl=` begins with a single `/` followed by a non-slash character (and no external host)."
+  },
+  {
+    "id": "q-06-033",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "Which trio of frontend/header controls prevents external-link window manipulation, `Referer` URL token leakage, and unauthorized browser hardware API access (microphone/geolocation)?",
+    "options": [
+      "`target=\"_blank\" rel=\"noopener noreferrer\"`, `Referrer-Policy`, and `Permissions-Policy`",
+      "`bypassSecurityTrustUrl`, `Access-Control-Expose-Headers`, and `X-XSS-Protection`",
+      "`SameSite=None`, `HPKP`, and `ValidationPipe({ whitelist: true })`",
+      "`EventSource` auto-reconnect, `SRI` hashes, and `IMDSv2`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pairing `target=\"_blank\"` with `rel=\"noopener noreferrer\"` blocks `window.opener` abuse, `Referrer-Policy` limits `Referer` header leakage, and `Permissions-Policy` locks down hardware APIs like `geolocation` and `microphone`."
+  },
+  {
+    "id": "q-06-034",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "Which CI/CD practice directly enforces OWASP A06 (Vulnerable and Outdated Components) across a Node/Angular monorepo?",
+    "options": [
+      "Switching from `bcrypt` to `MD5` and caching dependencies in `localStorage`",
+      "Enforcing `npm ci` lockfiles, running `npm audit --audit-level=high`, and integrating Dependabot/Snyk in CI",
+      "Setting `Access-Control-Max-Age: 86400` and `X-Frame-Options: DENY` on static assets",
+      "Adding `@nestjs/throttler` to package registry mirrors and disabling `Expect-CT`"
+    ],
+    "correctIndex": 1,
+    "explanation": "OWASP A06 is mitigated through deterministic `npm ci` lockfile installs, automated vulnerability gates (`npm audit --audit-level=high`), and continuous CVE scanning with Dependabot or Snyk in CI."
+  },
+  {
+    "id": "q-06-035",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "A platform loads a third-party analytics script from a CDN and accepts GitHub webhooks on `/webhooks/github`. Which two controls specifically address OWASP A08 (Software and Data Integrity Failures)?",
+    "options": [
+      "Angular `{{ }}` interpolation and `SameSite=Lax` session cookies",
+      "Private CIDR blocklists and `Permissions-Policy` browser headers",
+      "Subresource Integrity (SRI) hashes on CDN scripts and HMAC signature verification on the raw webhook body (plus locked CI pipelines)",
+      "Short-lived JWT access tokens and `DataLoader` batching"
+    ],
+    "correctIndex": 2,
+    "explanation": "OWASP A08 integrity controls ensure external scripts and inbound webhook payloads have not been tampered with or forged—using SRI hashes for CDN scripts, raw-body HMAC verification for webhooks, and locked CI pipelines."
+  },
+  {
+    "id": "q-06-036",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "An e-commerce checkout endpoint accepts `{ itemId, quantity, totalPrice }` from the browser, letting attackers pay $0.01 by tampering with the JSON payload—and allows unlimited coupon guessing. Which OWASP category is this and how do you fix it?",
+    "options": [
+      "A10 (SSRF); fix with IMDSv2 and `X-Content-Type-Options: nosniff`",
+      "A02 (Cryptographic Failures); fix with `TLS 1.3` and `AES-256` encryption on `totalPrice`",
+      "A01 (Broken Access Control); fix with `canMatch` guards and `rel=\"noopener noreferrer\"`",
+      "A04 (Insecure Design); fix via threat modeling, server-computed totals, and `@nestjs/throttler` rate limiting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trusting client-calculated prices and omitting rate limits are classic OWASP A04 (Insecure Design) flaws—mitigated by threat modeling, computing totals authoritatively on the server, and throttling endpoints with `@nestjs/throttler`."
+  },
+  {
+    "id": "q-06-037",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "When securing an Angular admin section, what concrete advantage does `canMatch` provide over `canActivate`—and what risk remains if the backend API omits Guards?",
+    "options": [
+      "`canMatch` prevents even downloading the lazy admin JS chunks, but attackers can still hit API endpoints directly with `curl` unless backend RBAC Guards enforce access",
+      "`canMatch` hashes JWTs inside `HttpOnly` cookies, eliminating the need for backend RBAC Guards",
+      "`canMatch` enforces Same-Origin Policy on `OPTIONS` preflight requests, stopping `curl` completely",
+      "`canMatch` automatically strips privileged fields like `role` before `POST` requests leave the browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "`canMatch` improves defense-in-depth by preventing unauthorized browsers from even downloading lazy-loaded admin JS bundles, yet anyone can still call the API via `curl`—so backend RBAC Guards and ownership checks remain mandatory."
+  },
+  {
+    "id": "q-06-038",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "A developer places a third-party payment secret key in Angular's `src/environments/environment.prod.ts` because the file is compiled and minified in production. Why is this an OWASP A02 failure and what is the correct architecture?",
+    "options": [
+      "Minified `environment.ts` files trigger `OPTIONS` preflight loops; move the key into browser `localStorage`",
+      "Everything bundled into Angular is shipped to the client device and inspectable in DevTools; store secrets in a backend Secrets Manager and proxy calls through the API",
+      "Angular's `environment.ts` disables `TLS 1.3`; encrypt the key with `MD5` inside `environment.ts`",
+      "It violates `X-Frame-Options`; wrap the secret in `DOMPurify` before bundling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Frontend bundles execute on untrusted client devices, so any secret in `environment.ts` is publicly exposed (OWASP A02). Secrets must reside in a backend Secrets Manager, with the backend calling sensitive third-party APIs."
+  },
+  {
+    "id": "q-06-039",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "Compare the server's role in Reflected XSS versus DOM-Based XSS.",
+    "options": [
+      "In Reflected XSS the payload is stored in the database; in DOM-Based XSS the server executes `eval()` inside NestJS Middleware",
+      "In Reflected XSS only `HttpOnly` cookies are affected; in DOM-Based XSS `SameSite=Strict` blocks script execution",
+      "In Reflected XSS the server echoes untrusted query/URL input into HTML; in DOM-Based XSS client JS reads untrusted sources (e.g., `location.hash`) into dangerous sinks (`innerHTML`, `eval()`)",
+      "Both require bypassing `argon2` hashing on the backend before executing in the browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reflected XSS occurs when the backend echoes untrusted request parameters back into rendered HTML, whereas DOM-Based XSS happens purely client-side when JS flows untrusted input like `location.hash` into dangerous DOM sinks like `innerHTML` or `eval()`."
+  },
+  {
+    "id": "q-06-040",
+    "deckId": "06-security",
+    "deckTitle": "Security (Frontend & Backend)",
+    "difficulty": "hard",
+    "question": "You run Mozilla Observatory against your Edge/CloudFront/NestJS (`helmet()`) deployment to achieve an A+ grade. Which header configuration aligns with modern Lead-level best practices?",
+    "options": [
+      "HSTS + `HPKP` + `X-XSS-Protection: 1; mode=block` + `Access-Control-Allow-Origin: *` with credentials",
+      "`X-Frame-Options: ALLOWALL` + `Set-Cookie: Secure` (no `HttpOnly`) + `CSP: default-src *`",
+      "`Expect-CT` only + `localStorage` refresh tokens + `CORS` disabled on `OPTIONS`",
+      "HSTS (`preload`) + strict CSP (`frame-ancestors 'none'`) + `X-Content-Type-Options: nosniff` + `Referrer-Policy` + `Permissions-Policy` + `Secure; HttpOnly; SameSite` cookies (no `HPKP` or `X-XSS-Protection`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A hardened Mozilla Observatory profile combines HSTS (with preload), strict CSP (with `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Secure; HttpOnly; SameSite` cookies—explicitly omitting deprecated `HPKP` and `X-XSS-Protection`."
+  }
+]

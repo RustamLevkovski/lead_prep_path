@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-04-001",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "What is the correct 5-step sequence of the browser's Critical Rendering Path (CRP)?",
+    "options": [
+      "DOM -> CSSOM -> Render Tree -> Layout -> Paint",
+      "CSSOM -> Layout -> DOM -> Paint -> Render Tree",
+      "Render Tree -> DOM -> CSSOM -> Paint -> Layout",
+      "DOM -> Render Tree -> CSSOM -> GPU Composite -> Layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Critical Rendering Path converts raw HTML and CSS bytes into pixels in five stages: constructing the DOM and CSSOM, merging them into the Render Tree, computing Layout (Reflow), and Painting/Compositing."
+  },
+  {
+    "id": "q-04-002",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "What distinguishes a Render-Blocking Resource from a Parser-Blocking Resource?",
+    "options": [
+      "A Render-Blocking Resource only affects Web Workers, whereas a Parser-Blocking Resource blocks Service Worker installation",
+      "A Render-Blocking Resource (such as CSS in `<head>`) prevents painting until parsed, whereas a Parser-Blocking Resource (such as a synchronous `<script>`) halts HTML parsing until downloaded and executed",
+      "A Render-Blocking Resource is loaded with `defer`, whereas a Parser-Blocking Resource is loaded with `async`",
+      "A Render-Blocking Resource triggers Reflow, whereas a Parser-Blocking Resource only triggers Repaint"
+    ],
+    "correctIndex": 1,
+    "explanation": "Browsers treat CSS as render-blocking so unstyled flashes are avoided, while synchronous `<script>` tags are parser-blocking because scripts can inspect or mutate the DOM during parsing."
+  },
+  {
+    "id": "q-04-003",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "According to the Web Performance Glossary, what duration defines a Long Task on the JavaScript main thread?",
+    "options": [
+      "Any task taking > 16.7ms",
+      "Any task taking > 200ms",
+      "Any main-thread JavaScript task taking > 50ms",
+      "Any network request taking > 1000ms"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Long Task is any main-thread execution block exceeding `50ms`, which delays input handling and directly degrades responsiveness metrics like INP and TBT."
+  },
+  {
+    "id": "q-04-004",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "How does a Repaint differ from a Reflow (Layout)?",
+    "options": [
+      "Repaint recalculates element width and position across the Render Tree, whereas Reflow only updates colors",
+      "Repaint always triggers a full Reflow, whereas Reflow never triggers a Repaint",
+      "Repaint executes inside a Web Worker, whereas Reflow executes on the GPU compositor",
+      "Repaint redraws visual pixels (like `color` or `visibility`) without changing geometry, whereas Reflow recalculates element size and position across the Render Tree"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reflow recalculates box geometry and cascades to a Repaint, whereas visual-only style updates trigger a cheaper Repaint without altering layout geometry."
+  },
+  {
+    "id": "q-04-005",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "Which three metrics make up Google's Core Web Vitals, and what are their 'Good' thresholds?",
+    "options": [
+      "LCP (<= 2.5s), CLS (<= 0.1), and INP (<= 200ms)",
+      "FCP (<= 1.8s), TBT (<= 200ms), and TTFB (<= 800ms)",
+      "LCP (<= 4.0s), CLS (<= 0.25), and INP (<= 500ms)",
+      "RAIL Response (<= 100ms), Animation (<= 16.7ms), and Load (<= 1.0s)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Core Web Vitals measure real-user loading (`LCP <= 2.5s`), visual stability (`CLS <= 0.1`), and responsiveness (`INP <= 200ms`)."
+  },
+  {
+    "id": "q-04-006",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "What is the difference between Lab Data and Field Data in web performance monitoring?",
+    "options": [
+      "Lab Data comes from Chrome UX Report (CrUX), whereas Field Data comes from Chrome DevTools Lighthouse",
+      "Lab Data comes from controlled simulations (like Lighthouse in DevTools), whereas Field Data (RUM / CrUX) is telemetry collected from real users' browsers",
+      "Lab Data measures INP directly, whereas Field Data can only measure TBT",
+      "Lab Data runs in production CDNs, whereas Field Data runs exclusively in Node.js `heapdump`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lab Data simulates page loads under fixed conditions (e.g., Lighthouse in CI/DevTools), while Field Data (RUM/CrUX) captures actual performance experienced by real users across diverse devices and networks."
+  },
+  {
+    "id": "q-04-007",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "What do the four letters in Google's RAIL performance model stand for?",
+    "options": [
+      "Render, Async, Inline, Lazy",
+      "Reflow, Allocate, Inspect, Layout",
+      "Response, Animation, Idle, Load",
+      "Resource, Audit, Interaction, Latency"
+    ],
+    "correctIndex": 2,
+    "explanation": "RAIL stands for Response, Animation, Idle, and Load—a user-centric framework translating human perception into concrete millisecond budgets."
+  },
+  {
+    "id": "q-04-008",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "Why are `WeakMap` and `WeakSet` useful for preventing memory leaks in JavaScript?",
+    "options": [
+      "They automatically serialize objects into IndexedDB whenever memory exceeds 50MB",
+      "They freeze objects deeply so closures cannot capture outer-scope variables",
+      "They execute inside a background Service Worker thread with zero main-thread heap impact",
+      "They hold object keys weakly, allowing the Garbage Collector to reclaim unused objects instead of keeping them reachable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because `WeakMap` and `WeakSet` do not prevent Garbage Collection of their object keys, metadata associated with removed DOM nodes or destroyed components is reclaimed automatically."
+  },
+  {
+    "id": "q-04-009",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "What is the primary job of a Web Worker compared to a Service Worker?",
+    "options": [
+      "A Web Worker performs parallel CPU-intensive computation (sorting, crypto, parsing), whereas a Service Worker acts as a programmable network proxy (offline caching, Push, Background Sync)",
+      "A Web Worker intercepts `fetch` requests for offline PWAs, whereas a Service Worker runs heavy matrix math on the DOM",
+      "A Web Worker has direct access to `document.querySelector`, whereas a Service Worker can only mutate CSSOM",
+      "A Web Worker persists after all tabs close, whereas a Service Worker dies immediately when the tab closes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both run off the main thread without direct DOM access, but Web Workers offload CPU-heavy computation per page/tab while Service Workers act as domain-scoped network proxies."
+  },
+  {
+    "id": "q-04-010",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "plain",
+    "question": "How do SVG and HTML5 `<canvas>` differ in their fundamental rendering models?",
+    "options": [
+      "SVG is an immediate-mode raster bitmap API, whereas `<canvas>` is declarative XML with live DOM nodes",
+      "SVG is declarative vector XML where every shape is a live DOM node, whereas `<canvas>` is an immediate-mode raster bitmap drawn inside a single DOM tag via JavaScript",
+      "SVG loses sharpness on Retina zoom, whereas `<canvas>` scales losslessly via vector paths",
+      "SVG cannot bind CSS styles or DOM events, whereas `<canvas>` exposes every drawn pixel to screen readers automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "SVG integrates vector elements directly into the DOM (supporting CSS, events, and accessibility), while `<canvas>` paints pixels imperatively onto a single raster bitmap node."
+  },
+  {
+    "id": "q-04-011",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "During Render Tree construction in the Critical Rendering Path, how are elements styled with `display: none` vs. `visibility: hidden` treated?",
+    "options": [
+      "Both `display: none` and `visibility: hidden` are excluded from the Render Tree",
+      "Both `display: none` and `visibility: hidden` remain in the Render Tree and occupy layout space",
+      "`display: none` (along with `<head>`) is excluded from the Render Tree, whereas `visibility: hidden` is kept in the Render Tree because it still occupies layout geometry",
+      "`visibility: hidden` is excluded from the Render Tree, whereas `display: none` triggers GPU compositing"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Render Tree includes only nodes that occupy visual layout space—omitting `<head>` and `display: none` elements while retaining `visibility: hidden` elements."
+  },
+  {
+    "id": "q-04-012",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "How do `<script async>` and `<script defer>` differ in download and execution timing?",
+    "options": [
+      "`async` waits until HTML parsing finishes and executes in order, whereas `defer` executes immediately upon download",
+      "Both `async` and `defer` block HTML parsing while downloading, just like a standard `<script>` tag",
+      "`defer` only works for inline scripts, whereas `async` forces the script to wait for CSSOM and Layout",
+      "Both download in parallel without blocking HTML parsing, but `async` executes immediately when ready (best for analytics), whereas `defer` executes in document order after HTML parsing completes (best for app scripts)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`defer` preserves script execution order after HTML parsing finishes, making it ideal for application bundles, while `async` runs as soon as it downloads regardless of order."
+  },
+  {
+    "id": "q-04-013",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "What causes Layout Thrashing (Forced Synchronous Layout) in JavaScript?",
+    "options": [
+      "Interleaving DOM style writes and geometric reads (like `offsetWidth` or `getBoundingClientRect()`) inside a loop, forcing the browser to flush Reflows synchronously on every iteration",
+      "Updating only `opacity` and `transform` inside a `requestAnimationFrame` callback",
+      "Appending 500 elements into a detached `DocumentFragment` before inserting it once into the DOM",
+      "Using `WeakMap` to cache computed CSS colors outside the Render Tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading layout geometry immediately after writing styles invalidates the browser's cached layout and forces an immediate synchronous Reflow on each loop iteration."
+  },
+  {
+    "id": "q-04-014",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "Which two CSS properties can be animated cleanly on the GPU compositor without triggering expensive Layout (Reflow) or Repaint steps?",
+    "options": [
+      "`width` and `margin-left`",
+      "`transform` and `opacity`",
+      "`top` and `font-size`",
+      "`padding` and `background-color`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Animating only `transform` and `opacity` bypasses main-thread Layout and Paint steps, allowing the GPU compositor to sustain smooth 60 FPS animations."
+  },
+  {
+    "id": "q-04-015",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "In Lighthouse Lab diagnostics, which metric serves as the lab proxy for Field INP, and what are its 'Good' and 'Poor' thresholds?",
+    "options": [
+      "FCP; Good <= 1.8s, Poor > 3.0s",
+      "CLS; Good <= 0.1, Poor > 0.25",
+      "TBT (Total Blocking Time); Good <= 200ms, Poor > 600ms",
+      "LCP; Good <= 2.5s, Poor > 4.0s"
+    ],
+    "correctIndex": 2,
+    "explanation": "Total Blocking Time (TBT) measures main-thread blocking during load (`<= 200ms` Good, `> 600ms` Poor) as a lab proxy for real-user Interaction to Next Paint (INP)."
+  },
+  {
+    "id": "q-04-016",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "Under the Google RAIL model, what are the exact time budgets for the Response and Animation pillars?",
+    "options": [
+      "Response <= 200ms (handler < 100ms); Animation <= 33.3ms per frame (30 FPS)",
+      "Response < 50ms (handler < 16.7ms); Animation <= 100ms per frame (10 FPS)",
+      "Response <= 1000ms (handler < 500ms); Animation <= 50ms per frame",
+      "Response < 100ms (keep JS handler work < 50ms); Animation <= 16.7ms per frame for 60 FPS (~10ms for JS/layout)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RAIL budgets under `100ms` total input response (`< 50ms` JS handler) so users feel instant feedback, and `<= 16.7ms` per animation frame (`~10ms` for JS/layout) to hit 60 FPS."
+  },
+  {
+    "id": "q-04-017",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "Why should production web builds enable JavaScript Minification while avoiding heavy Obfuscation unless strict IP protection is required?",
+    "options": [
+      "Minification (Terser/ESBuild) shrinks file size and speeds up loading, whereas Obfuscation scrambles control flow and encrypts strings—increasing bundle size and hurting runtime speed",
+      "Minification removes TypeScript runtime checks, whereas Obfuscation converts bundles into WebAssembly automatically",
+      "Minification encrypts strings for security, whereas Obfuscation only removes whitespace and comments",
+      "Minification disables Brotli compression, whereas Obfuscation enables HTTP/3 multiplexing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Minification reduces transfer and parse overhead (paired with private source maps), while Obfuscation adds wrapper logic and encrypted strings that bloat payloads and slow execution."
+  },
+  {
+    "id": "q-04-018",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "Which set accurately lists the 4 classic causes of JavaScript memory leaks where objects stay reachable from GC roots?",
+    "options": [
+      "Brotli compression, HTTP/2 multiplexing, `defer` scripts, and CSS transforms",
+      "Accidental global variables, uncleaned timers/intervals, unremoved event listeners/subscriptions, and retained closures",
+      "`WeakMap` keys, `DocumentFragment` batches, `requestIdleCallback`, and `loading=\"lazy\"`",
+      "Tree shaking, Ahead-of-Time compilation, `React.memo`, and Transferable `ArrayBuffer`s"
+    ],
+    "correctIndex": 1,
+    "explanation": "JavaScript leaks typically stem from accidental globals, active `setInterval`/timers, unremoved listeners or RxJS subscriptions, and closures retaining large outer-scope references."
+  },
+  {
+    "id": "q-04-019",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "How do the lifecycle and key APIs of a Service Worker compare with a Dedicated Web Worker?",
+    "options": [
+      "A Web Worker follows `Register -> Install -> Activate`, whereas a Service Worker dies when its owning tab closes",
+      "Both use `Cache API` to intercept `fetch` requests, but only a Web Worker supports `postMessage`",
+      "A Service Worker has an independent domain-scoped lifecycle (`Register -> Install -> Activate`) using `fetch` interception and `Cache API`, whereas a Web Worker is tied to the page/tab and uses `postMessage` and Transferable `ArrayBuffer`s",
+      "A Service Worker accesses `document.body` directly, whereas a Web Worker uses Push API"
+    ],
+    "correctIndex": 2,
+    "explanation": "Service Workers live independently of tabs across `Register -> Install -> Activate` to intercept `fetch` and manage `Cache API`, while Web Workers live with the page/tab and pass data via `postMessage` or Transferable `ArrayBuffer`s."
+  },
+  {
+    "id": "q-04-020",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "medium",
+    "question": "Which combination represents standard framework-level optimization levers in Angular and React?",
+    "options": [
+      "Angular: disable AOT and use `Default` change detection; React: inline anonymous functions inside `React.memo`",
+      "Angular: Obfuscation + `Zone.js` polling; React: array-index `key` props + Context API for high-frequency state",
+      "Angular: load all feature routes eagerly in `AppComponent`; React: render all charts in SVG inside `componentDidMount`",
+      "Angular: `loadChildren`/`loadComponent`/`@defer`, AOT, tree shaking, `OnPush`/Signals/Zoneless, and Webpack Bundle Analyzer; React: `React.lazy`+`Suspense`, `React.memo`, `useMemo`/`useCallback`, SSR, and stable `key`s"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shrinking initial JS payloads (lazy loading, `@defer`, `React.lazy`, tree shaking) and skipping redundant re-renders (`OnPush`/Signals, `React.memo` with `useMemo`/`useCallback`) directly improve TBT, INP, and LCP."
+  },
+  {
+    "id": "q-04-021",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "An e-commerce landing page has a fast server TTFB (120ms) yet suffers from a Poor LCP of 4.4s (> 4.0s). DevTools shows a 180KB global stylesheet and synchronous `<script>` tags in `<head>` delaying discovery of the hero banner JPEG. Which CRP + CWV fix targets this directly?",
+    "options": [
+      "Inline critical above-the-fold CSS, add `defer` to app scripts, convert the hero banner to WebP/AVIF, and add `<link rel=\"preload\">` for the hero image",
+      "Add `loading=\"lazy\"` to the hero image and move the global stylesheet into a Service Worker Push handler",
+      "Enable JavaScript Obfuscation and wrap the hero image inside an HTML5 `<canvas>` element",
+      "Replace `defer` with synchronous `<script>` tags at the top of `<head>` and increase `dns-prefetch` timeouts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eliminating render-blocking CSS and parser-blocking scripts via critical CSS inlining and `defer`, combined with `<link rel=\"preload\">` and WebP/AVIF compression on the hero image, cuts LCP sharply."
+  },
+  {
+    "id": "q-04-022",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A dashboard renders 300 card widths dynamically on window resize by looping over cards, setting `card.style.width = ...`, and immediately reading `card.parentElement.offsetWidth` on each iteration—dropping frame rates below 15 FPS. How do you eliminate this bottleneck?",
+    "options": [
+      "Replace `offsetWidth` with `getBoundingClientRect()` inside the same write-read loop",
+      "Batch geometric reads before style writes, use `DocumentFragment` for DOM insertions, debounce/throttle the resize handler, and animate any transitions via `transform`/`opacity`",
+      "Move the DOM loop into a Dedicated Web Worker so it mutates `card.style.width` off the main thread",
+      "Switch `display: none` to `visibility: hidden` on every card inside the loop"
+    ],
+    "correctIndex": 1,
+    "explanation": "Separating geometric reads (`offsetWidth`) from style writes breaks Forced Synchronous Layout (Layout Thrashing), while debouncing/throttling resize events prevents repeated tree-wide Reflows."
+  },
+  {
+    "id": "q-04-023",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "Your CI Lighthouse score is 98/100 on an M-series MacBook, yet CrUX Field Data shows 35% of mobile users experience Poor INP (> 500ms) when filtering a data grid after page load. Why did Lab testing miss this, and what is the remediation?",
+    "options": [
+      "Lighthouse measures Field CLS only; switch to `WeakSet` to fix INP",
+      "CrUX only measures server TTFB; move the CDN edge cache closer to users",
+      "Lab Lighthouse tests initial load on fast hardware without post-load user interactions; use RUM/CrUX to track real mobile users, profile CPU flame charts for Long Tasks (> 50ms), and break up JS or offload work to Web Workers",
+      "Lighthouse disables JavaScript execution by default; turn on JS Obfuscation to speed up mobile parsing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lab simulations miss real-world low-end mobile CPUs and post-load interaction latency; combining CI Lighthouse budgets with production RUM and breaking up `> 50ms` Long Tasks resolves Field INP failures."
+  },
+  {
+    "id": "q-04-024",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A news portal has a Poor CLS of 0.34 (> 0.25) because product thumbnails pop in without dimensions and third-party ad banners inject dynamically above article text. Which fixes bring CLS into the Good range (<= 0.1)?",
+    "options": [
+      "Preload all third-party ad scripts with `<link rel=\"preload\">` and remove `loading=\"lazy\"`",
+      "Animate the article text downward using `margin-top` instead of `transform`",
+      "Compress thumbnails from PNG to AVIF and enable Brotli compression on the CDN",
+      "Add explicit `width` and `height` attributes on images and reserve fixed-size slots for ads and embeds"
+    ],
+    "correctIndex": 3,
+    "explanation": "Explicit image dimensions allow the browser to reserve aspect-ratio space before download, and reserved ad/embed containers prevent sudden layout jumps after initial paint."
+  },
+  {
+    "id": "q-04-025",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "While tuning an app against the Google RAIL model, a team needs to deliver interactive primary content within <= 1s on mid-tier devices while still running non-urgent search indexing in the background. How should the indexing work be scheduled?",
+    "options": [
+      "Run the deferred background indexing in `< 50ms` chunks via `requestIdleCallback` so it yields to user input and meets RAIL's Idle and Load budgets",
+      "Execute the full indexing script synchronously in `<head>` before DOM construction begins",
+      "Run indexing inside a `setInterval` firing every 5ms at 100ms per chunk during initial load",
+      "Store the search index inside `visibility: hidden` SVG nodes during CSSOM parsing"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAIL's Idle budget maximizes main-thread availability by deferring background work into `< 50ms` chunks via `requestIdleCallback`, preserving `<= 1s` primary interactive load and `< 100ms` input response."
+  },
+  {
+    "id": "q-04-026",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A build engineer replaces Terser minification with aggressive JavaScript Obfuscation in production, expecting smaller bundles and faster FCP. Instead, bundle size grew by 40% and TBT doubled. What explains this regression?",
+    "options": [
+      "Terser requires HTTP/3 QUIC, whereas Obfuscation forces HTTP/1.1 connections",
+      "Obfuscation injects control-flow flattening and string-encryption wrappers to deter reverse engineering, which increases payload size and runtime CPU cost—unlike Minification",
+      "Obfuscation strips `defer` attributes from `<script>` tags during Webpack bundling",
+      "Terser caches AST nodes in a Service Worker, whereas Obfuscation invalidates CDN `Cache-Control` headers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Minification (Terser/ESBuild) removes whitespace and shortens identifiers to speed up downloads and parsing, whereas Obfuscation is an IP-protection trade-off that bloats bundles and degrades runtime speed."
+  },
+  {
+    "id": "q-04-027",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "You are reviewing a network optimization PR for a media-heavy global web app. Which change in the PR would you REJECT as counterproductive for LCP?",
+    "options": [
+      "Enabling Brotli compression and HTTP/2 or HTTP/3 (QUIC) with `Cache-Control` headers on a CDN",
+      "Adding `dns-prefetch` for critical third-party asset origins and `prefetch` for likely next-page routes",
+      "Adding `loading=\"lazy\"` to the above-the-fold LCP hero image alongside below-the-fold gallery thumbnails",
+      "Converting large JPEG/PNG gallery photos to responsive WebP/AVIF formats"
+    ],
+    "correctIndex": 2,
+    "explanation": "While `loading=\"lazy\"` saves bandwidth on below-the-fold images, applying it to the above-the-fold LCP hero image delays its fetch and directly worsens LCP; hero assets should use `preload` instead."
+  },
+  {
+    "id": "q-04-028",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "Users of a long-lived trading SPA report browser tab crashes after 4 hours of open navigation. How should a Lead Engineer systematically locate the leak in Chrome DevTools?",
+    "options": [
+      "Run a single Lighthouse Lab audit and inspect the FCP score",
+      "Disable Brotli compression in the Network tab and check `Cache-Control` headers",
+      "Inspect the Elements tab to verify whether `<canvas>` or `<svg>` is used",
+      "Open the Memory tab, take Heap Snapshots before and after repeated navigation flows, and compare them to identify growing retained objects and Detached DOM trees"
+    ],
+    "correctIndex": 3,
+    "explanation": "Comparing multiple Heap Snapshots in Chrome DevTools' Memory tab isolates objects that remain retained across navigation—especially Detached DOM trees and leaked closures."
+  },
+  {
+    "id": "q-04-029",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "After inspecting Heap Snapshots (and `heapdump` on the SSR Node.js tier), you discover unmounted dashboard widgets remain retained in memory due to active `setInterval` timers, global `window` scroll listeners, and RxJS subscriptions. What is the clean remediation?",
+    "options": [
+      "Enforce strict teardown of timers, global listeners, and subscriptions in `ngOnDestroy` / `useEffect` cleanup returns, and use `WeakMap`/`WeakSet` for object-keyed metadata",
+      "Wrap every `setInterval` inside a closure that captures the entire component instance",
+      "Move the timers into `AsyncSubject` attached to `window` without unsubscribing",
+      "Run `location.reload()` automatically every 10 minutes inside a `requestIdleCallback`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Clearing timers, listeners, and subscriptions in component teardown hooks (`ngOnDestroy` / `useEffect` return) breaks reachability from GC roots, while `WeakMap`/`WeakSet` avoids pinning object keys."
+  },
+  {
+    "id": "q-04-030",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A client-side analytics module runs an $O(n^2)$ nested loop matching 40,000 rows, freezing the UI for 3.2 seconds and spiking INP. What is the recommended escalation order to solve this Long Computation?",
+    "options": [
+      "Enable JavaScript Obfuscation first, then move the loop into CSSOM animations",
+      "First optimize algorithmic complexity ($O(n^2) \\rightarrow O(n)$ using `Map` lookups), then chunk work across `setTimeout`/`requestAnimationFrame` or offload CPU work to a Dedicated Web Worker using Transferable `ArrayBuffer`s",
+      "Convert the data table from HTML into inline `<svg>` nodes and run it inside a Service Worker",
+      "Replace `Map` with nested array `.find()` calls inside `requestIdleCallback` with 500ms chunks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fixing $O(n^2)$ complexity with `Map` lookups often removes the bottleneck outright; remaining heavy CPU work should be chunked across frames or moved to a Web Worker with zero-copy Transferable `ArrayBuffer`s."
+  },
+  {
+    "id": "q-04-031",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A developer proposes moving both (1) offline asset caching and (2) direct DOM table sorting into a single Web Worker. What two architectural mistakes exist in this proposal?",
+    "options": [
+      "Web Workers cannot use `postMessage`, and Service Workers cannot survive tab closure",
+      "Web Workers only support `Cache API`, and direct DOM access is only permitted inside Service Workers",
+      "Web Workers have no direct DOM access (they communicate results back via `postMessage` for main-thread DOM updates), and offline `fetch`/caching belongs in a Service Worker rather than a Web Worker",
+      "Web Workers are deprecated in favor of `DocumentFragment`, and Service Workers cannot run over HTTPS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Neither worker type can touch the DOM directly; Web Workers return sorted data via `postMessage` for the main thread to render, while `fetch` interception and `Cache API` offline caching require a Service Worker."
+  },
+  {
+    "id": "q-04-032",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "An Angular enterprise app shows a 2.8MB initial bundle, 950ms TBT (> 600ms Poor), and sluggish typing in large forms. Which Angular-specific diagnostic and optimization set addresses both payload size and change-detection cost?",
+    "options": [
+      "Switch from `ng build` production mode to JIT compilation and eager-load all feature modules",
+      "Disable tree shaking and convert all `@defer` blocks into synchronous `<script>` tags",
+      "Replace `OnPush` with `ChangeDetectionStrategy.Default` so `Zone.js` batches keystrokes",
+      "Inspect bundle bloat with Webpack Bundle Analyzer, split routes/views with `loadChildren`/`loadComponent`/`@defer`, ensure `ng build` AOT + tree shaking, and adopt `OnPush`/Signals/Zoneless"
+    ],
+    "correctIndex": 3,
+    "explanation": "Webpack Bundle Analyzer reveals oversized dependencies, route/`@defer` lazy loading plus AOT tree shaking shrink initial JS for TBT, and `OnPush`/Signals/Zoneless eliminate unnecessary change-detection cycles."
+  },
+  {
+    "id": "q-04-033",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "In a React e-commerce storefront, initial FCP is slow due to a large JS bundle and rapid filter toggles trigger full-tree re-renders. Which React optimization combination targets both symptoms?",
+    "options": [
+      "Split routes/heavy panels with `React.lazy` + `Suspense` (and consider Next.js SSR for fast initial paint), while guarding child trees with `React.memo`, `useCallback`, `useMemo`, and stable `key` props",
+      "Replace all `useMemo` hooks with `setInterval` polling and use array indices as `key` props",
+      "Disable code splitting so the entire app hydrates in one synchronous Long Task",
+      "Move every component's local state into a single top-level Context Provider"
+    ],
+    "correctIndex": 0,
+    "explanation": "`React.lazy`/`Suspense` and SSR reduce initial JS blocking for FCP/TBT, while `React.memo` paired with `useCallback`/`useMemo` preserves referential equality to prevent cascading re-renders."
+  },
+  {
+    "id": "q-04-034",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A fintech team built a real-time candlestick and scatter chart plotting 50,000 live ticks per second using SVG, and the browser main thread locks up during pan/zoom. Why should they switch to HTML5 `<canvas>`?",
+    "options": [
+      "HTML5 `<canvas>` creates 50,000 accessible XML DOM nodes that scale losslessly on zoom",
+      "HTML5 `<canvas>` uses immediate-mode raster drawing inside a single DOM node, avoiding the massive DOM-node overhead that bottlenecks SVG at tens of thousands of animated elements",
+      "HTML5 `<canvas>` automatically runs inside a Dedicated Web Worker without `postMessage`",
+      "HTML5 `<canvas>` provides built-in DOM hit-testing and CSS styling on every plotted point"
+    ],
+    "correctIndex": 1,
+    "explanation": "SVG degrades when animating thousands of live DOM nodes; `<canvas>` keeps DOM overhead constant at one element, making it ideal for high-frequency games, particle engines, and 50,000-point real-time charts."
+  },
+  {
+    "id": "q-04-035",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A designer suggests replacing all brand logos, UI icons, and a 12-node interactive architecture diagram with HTML5 `<canvas>` elements for 'better performance.' Why should a Lead advise keeping SVG for these assets?",
+    "options": [
+      "SVG renders on the GPU as an immediate-mode bitmap that avoids DOM nodes",
+      "HTML5 `<canvas>` blocks CSSOM construction during the Critical Rendering Path",
+      "SVG scales losslessly on Retina displays, styles cleanly with CSS, binds native DOM events, and preserves accessibility and SEO indexability at low element counts",
+      "HTML5 `<canvas>` cannot render lines or curves in modern browsers without a Service Worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "For crisp icons, logos, and moderate-complexity interactive visuals, SVG's retained-mode XML DOM nodes deliver lossless vector sharpness, CSS theming, native event handling, and screen-reader accessibility."
+  },
+  {
+    "id": "q-04-036",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A page places a synchronous `<script src=\"app.js\"></script>` immediately after a slow external `<link rel=\"stylesheet\" href=\"theme.css\">` in `<head>`. What happens in the Critical Rendering Path?",
+    "options": [
+      "The browser finishes building the entire DOM and paints the page before `theme.css` arrives",
+      "HTML parsing proceeds uninterrupted while `app.js` executes in parallel with `theme.css` downloading",
+      "`app.js` executes immediately even if `theme.css` has not finished downloading, causing a race condition",
+      "HTML parsing halts at the synchronous `<script>`, AND the script waits for CSSOM construction (`theme.css`) to finish before executing and resuming HTML parsing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because synchronous scripts can query computed styles, they not only block HTML parsing—they must also wait for pending CSSOM construction before executing."
+  },
+  {
+    "id": "q-04-037",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "Which DevTools workflow accurately diagnoses the exact JavaScript functions causing Poor INP (> 500ms) during a slow button click?",
+    "options": [
+      "Record an interaction in the Chrome DevTools Performance tab and inspect CPU flame charts for Long Tasks (> 50ms) blocking the main thread",
+      "Open the Memory tab and take a single Heap Snapshot before clicking the button",
+      "Run `heapdump` in Node.js to inspect server-side CSSOM generation",
+      "Check `Cache-Control` response headers in the Network tab after enabling `dns-prefetch`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chrome DevTools' Performance tab CPU flame charts pinpoint the exact call stacks and `> 50ms` Long Tasks monopolizing the main thread between user input and the next painted frame."
+  },
+  {
+    "id": "q-04-038",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A caching utility stores per-element layout metadata in a standard JavaScript `Map<HTMLElement, Metadata>`. When SPA routes unmount and remove those DOM nodes, memory usage climbs steadily. Why, and what fixes it?",
+    "options": [
+      "`Map` automatically triggers Layout Thrashing on every `.get()`; switch to `DocumentFragment`",
+      "`Map` holds strong references to `HTMLElement` keys so the GC cannot reclaim removed Detached DOM nodes; switching to `WeakMap` allows automatic garbage collection",
+      "`Map` leaks variables onto `window`; add `'use strict'` to convert `Map` into a `WeakSet`",
+      "`Map` blocks `requestIdleCallback`; move the `Map` into a Service Worker `Cache API`"
+    ],
+    "correctIndex": 1,
+    "explanation": "A standard `Map` keeps DOM element keys reachable from GC roots even after removal from the document (creating Detached DOM leaks); `WeakMap` holds keys weakly so they can be garbage-collected."
+  },
+  {
+    "id": "q-04-039",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "How should a Lead Engineer pair resource hints (`preload`, `prefetch`, `dns-prefetch`) across a multi-step checkout flow without wasting critical first-load bandwidth?",
+    "options": [
+      "Mark every image and route bundle for pages 2 and 3 with `<link rel=\"preload\">` on page 1",
+      "Use `dns-prefetch` for inline CSS and `preload` for low-priority analytics scripts",
+      "Use `<link rel=\"preload\">` strictly for critical current-page hero/LCP assets, `prefetch` for likely next-navigation resources, and `dns-prefetch` to resolve third-party domains early",
+      "Avoid all resource hints because HTTP/3 (QUIC) eliminates DNS lookups and CSSOM blocking"
+    ],
+    "correctIndex": 2,
+    "explanation": "`preload` prioritizes urgent current-page resources (like the LCP hero asset), whereas `prefetch` hints low-priority next-route assets and `dns-prefetch` warms third-party DNS resolution early."
+  },
+  {
+    "id": "q-04-040",
+    "deckId": "04-web-performance",
+    "deckTitle": "Web Performance Optimization",
+    "difficulty": "hard",
+    "question": "A production site reports Field metrics of LCP = 4.3s (Poor), CLS = 0.18 (Needs Improvement), and INP = 560ms (Poor). Which prioritized action plan correctly maps each Core Web Vital to its primary fixes?",
+    "options": [
+      "LCP: break up Long Tasks with Web Workers; CLS: enable Brotli and CDN; INP: add `width`/`height` to images",
+      "LCP: reserve ad slots; CLS: inline critical CSS and `preload` hero image; INP: convert PNGs to AVIF",
+      "LCP: switch SVG icons to Canvas; CLS: enable JS Obfuscation; INP: add `loading=\"lazy\"` to hero images",
+      "LCP: optimize TTFB/CDN, use WebP/AVIF and `preload` the hero image; CLS: set explicit `width`/`height` and reserve ad/embed slots; INP: break up `> 50ms` Long Tasks, trim JS, and offload heavy CPU work to Web Workers"
+    ],
+    "correctIndex": 3,
+    "explanation": "LCP improves via faster TTFB/CDN and preloaded WebP/AVIF hero assets, CLS stabilizes via explicit media dimensions and reserved ad slots, and INP drops by eliminating `> 50ms` main-thread Long Tasks."
+  }
+]

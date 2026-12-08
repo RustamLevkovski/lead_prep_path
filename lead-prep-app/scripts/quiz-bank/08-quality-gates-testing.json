@@ -1,0 +1,602 @@
+[
+  {
+    "id": "q-08-001",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "What is a Quality Gate in software engineering?",
+    "options": [
+      "An automated pass/fail checkpoint in local hooks or CI/CD that code must clear before merging or deploying",
+      "A manual post-release retrospective held after a production outage",
+      "A runtime feature flag used to gradually ramp canary traffic from 1% to 100%",
+      "A database migration script that drops deprecated columns after deployment"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Quality Gate is an automated pass/fail checkpoint in local hooks or CI/CD pipelines that code must satisfy before merging or deploying."
+  },
+  {
+    "id": "q-08-002",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "What does Shift-Left Testing mean?",
+    "options": [
+      "Delaying all automated tests until production canary monitoring",
+      "Moving static analysis, security checks, and automated tests as early in the SDLC as possible when defects are cheapest to fix",
+      "Replacing unit tests with manual Alpha and Beta user testing",
+      "Shifting QA ownership exclusively to external end users after release"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shift-Left Testing moves static analysis, security checks, and automated tests as early in the SDLC as possible so defects are caught when they are cheapest to fix."
+  },
+  {
+    "id": "q-08-003",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "What is a Characterization Test?",
+    "options": [
+      "A load test measuring maximum requests per second in staging",
+      "A UI snapshot test checking CSS font sizes across browsers",
+      "A test written around undocumented legacy code to lock in its current external behavior before refactoring",
+      "A security scan verifying npm dependencies for known CVEs"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Characterization Test locks in the existing external behavior of undocumented legacy code so you can refactor internal structure safely without unintended regressions."
+  },
+  {
+    "id": "q-08-004",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "Which sequence correctly describes the three steps of the TDD (Test-Driven Development) cycle?",
+    "options": [
+      "Given -> When -> Then",
+      "Build -> Deploy -> Monitor",
+      "Lint -> Compile -> Release",
+      "Red -> Green -> Refactor"
+    ],
+    "correctIndex": 3,
+    "explanation": "TDD follows Red (write a failing test), Green (write the minimum code to pass), and Refactor (clean up internal structure while staying green)."
+  },
+  {
+    "id": "q-08-005",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "Which natural-language structure is used in BDD (Behavior-Driven Development) scenarios?",
+    "options": [
+      "Given-When-Then",
+      "Red-Green-Refactor",
+      "Expand-and-Contract",
+      "Arrange-Mock-Ignore"
+    ],
+    "correctIndex": 0,
+    "explanation": "BDD aligns developers, QA, and business stakeholders around natural-language Given-When-Then scenarios that serve as living documentation and automated acceptance tests."
+  },
+  {
+    "id": "q-08-006",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "In User Acceptance Testing (UAT), how do Alpha and Beta testing differ?",
+    "options": [
+      "Alpha is automated unit testing; Beta is automated integration testing",
+      "Alpha is performed in-house internally; Beta is performed externally by real users",
+      "Alpha verifies non-functional performance; Beta checks TypeScript strict compilation",
+      "Alpha runs in CI on every commit; Beta runs only in local Husky pre-commit hooks"
+    ],
+    "correctIndex": 1,
+    "explanation": "UAT is final functional validation with realistic data, where Alpha testing occurs in-house and Beta testing involves external end users before go-live sign-off."
+  },
+  {
+    "id": "q-08-007",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "What do Contract Tests (using tools like Pact or Spring Cloud Contract) verify?",
+    "options": [
+      "That private helper methods inside a single class are 100% covered",
+      "That CSS styles conform to Prettier and Stylelint rules",
+      "API compatibility between microservice consumers and providers",
+      "End-user satisfaction during external Beta acceptance testing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Contract Tests verify API schema and interaction compatibility between microservice consumers and providers without needing a full end-to-end environment."
+  },
+  {
+    "id": "q-08-008",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "Which code smell occurs when a method uses another class's data far more than its own?",
+    "options": [
+      "Lazy Class",
+      "Duplicated Code",
+      "Long Method",
+      "Feature Envy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Feature Envy is a code smell where a method excessively accesses another class's data instead of its own, signaling misplaced behavior."
+  },
+  {
+    "id": "q-08-009",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "What is the strict engineering definition of Refactoring?",
+    "options": [
+      "Restructuring internal code design without changing its external observable behavior",
+      "Rewriting an entire legacy application from scratch in a new framework",
+      "Adding new user-facing features while relaxing existing CI coverage thresholds",
+      "Removing unit tests that fail after modifying a method's business logic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Refactoring improves internal code structure and readability without altering the system's external observable behavior."
+  },
+  {
+    "id": "q-08-010",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "plain",
+    "question": "In the F.I.R.S.T. principles of testing, what does the 'S' (Self-Validating) require?",
+    "options": [
+      "Tests must run in parallel across multiple cloud regions",
+      "Tests must produce a clear binary Pass/Fail result without manual log inspection",
+      "Tests must mock every external and internal dependency",
+      "Tests must share a single global database fixture to save setup time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Self-Validating means every automated test outputs an unambiguous binary Pass/Fail assertion rather than requiring developers to read console logs."
+  },
+  {
+    "id": "q-08-011",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "How do TDD and BDD complement each other in a team's workflow?",
+    "options": [
+      "TDD is a manual QA checklist; BDD replaces all automated unit tests",
+      "TDD replaces static code analysis; BDD replaces database integration tests",
+      "TDD is an inside-out developer practice driving modular internal design, while BDD is an outside-in collaborative practice defining user-visible behavior",
+      "TDD uses Given-When-Then specs; BDD uses Red-Green-Refactor solely on private functions"
+    ],
+    "correctIndex": 2,
+    "explanation": "TDD is developer-centric and inside-out (Red-Green-Refactor) to verify unit correctness and design, whereas BDD is outside-in and collaborative (Given-When-Then) to align business and engineering."
+  },
+  {
+    "id": "q-08-012",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "How does Google's Testing Cone differ from Mike Cohn's classic Testing Pyramid?",
+    "options": [
+      "The Testing Cone eliminates unit tests entirely in favor of manual UAT",
+      "The Testing Cone puts E2E tests as the widest base layer",
+      "The Testing Cone replaces runtime tests with static type checking alone",
+      "The Testing Cone expands the Integration test layer alongside a strong Unit base to catch bugs at component boundaries in distributed systems"
+    ],
+    "correctIndex": 3,
+    "explanation": "While Cohn's Pyramid has a wide Unit base and medium Integration layer, Google's Testing Cone expands the Integration layer because distributed-system bugs cluster at component boundaries."
+  },
+  {
+    "id": "q-08-013",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "Why is Kent C. Dodds's Testing Trophy especially well-suited for modern React, Angular, and full-stack SPAs?",
+    "options": [
+      "It establishes Static Analysis (40-50%) as the base and makes Integration tests (30-40%) the largest runtime layer, testing user-visible behavior over implementation details",
+      "It bans TypeScript and ESLint so runtime E2E tests account for 80% of the suite",
+      "It requires 100% isolated unit test coverage on boilerplate getters and setters",
+      "It eliminates Integration tests and relies solely on Alpha/Beta UAT"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Testing Trophy uses Static Analysis (40-50%) as its foundation and prioritizes runtime Integration tests (30-40%) over focused Unit (10-20%) and small E2E (5-10%) to maximize user-behavior confidence."
+  },
+  {
+    "id": "q-08-014",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "What are the twin pitfalls of the 'Ice Cream Cone' anti-pattern versus over-mocked isolated unit tests?",
+    "options": [
+      "Ice Cream Cone builds too fast; over-mocked unit tests catch every production integration bug",
+      "Over-investing in brittle E2E tests creates slow, flaky CI pipelines, while over-mocked unit tests can stay green even when components fail to integrate",
+      "Ice Cream Cone only affects backend SQL queries; over-mocking only affects CSS stylesheets",
+      "Both patterns eliminate the need for Contract and Integration testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top-heavy E2E suites (Ice Cream Cone) slow CI and flake frequently, whereas heavily mocked unit tests give false confidence when real module wiring breaks."
+  },
+  {
+    "id": "q-08-015",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "What is the key distinction between System Testing and User Acceptance Testing (UAT)?",
+    "options": [
+      "System Testing is written in Jest by developers; UAT is written in Supertest for HTTP routes",
+      "System Testing checks only UI copy; UAT benchmarks database CPU saturation",
+      "System Testing is performed by QA against both functional and non-functional requirements (performance, security, usability); UAT is pure functional validation by end users/PO for go-live sign-off",
+      "System Testing happens in production; UAT runs only on developer laptops"
+    ],
+    "correctIndex": 2,
+    "explanation": "QA performs System Testing end-to-end against both functional and non-functional requirements, whereas end users, customers, or POs perform UAT purely to validate business functionality for go-live."
+  },
+  {
+    "id": "q-08-016",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "How do Unit, Component, and Integration tests differ in scope and tooling?",
+    "options": [
+      "Unit tests require Testcontainers; Integration tests mock every dependency",
+      "Component tests test microservices via Pact; Integration tests check single pure functions",
+      "Unit tests validate full-system NFRs; Component tests validate SQL migrations",
+      "Unit tests isolate a single function/class with mocks (Jest/Vitest); Component tests mount UI components (TestBed/RTL); Integration tests verify multiple modules, HTTP routes, or real DB queries (Supertest/Testcontainers)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each tier targets a distinct layer: Unit tests isolate single units with mocks, Component tests verify mounted UI rendering and interaction, and Integration tests validate real wiring across modules, HTTP, and databases."
+  },
+  {
+    "id": "q-08-017",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "How does the 'Inappropriate Intimacy' code smell differ from 'Lazy Class'?",
+    "options": [
+      "Inappropriate Intimacy means classes are tightly coupled to each other's internals; Lazy Class means a class does too little to justify existing",
+      "Inappropriate Intimacy means a class has 2,000 lines; Lazy Class means duplicate copy-pasted functions",
+      "Inappropriate Intimacy refers to missing JSDoc comments; Lazy Class refers to slow unit tests",
+      "Inappropriate Intimacy only occurs in CSS; Lazy Class only occurs in SQL schemas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inappropriate Intimacy describes classes overly coupled to each other's internal details, while a Lazy Class carries too little responsibility to warrant its own abstraction."
+  },
+  {
+    "id": "q-08-018",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "In a three-layer quality gate setup, which checks belong in Local Pre-Commit Hooks versus Pull Request CI Gates?",
+    "options": [
+      "Local hooks run full E2E and performance load tests; PR CI runs only Prettier",
+      "Local hooks (`Husky` + `lint-staged`) run Prettier, ESLint/Stylelint, and fast `tsc --noEmit`; PR CI runs peer review, SonarQube static analysis, automated tests + coverage thresholds, and SAST/SCA",
+      "Local hooks run SonarQube and Snyk; PR CI only checks commit message capitalization",
+      "Both layers run identical manual checklists with no automation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Local pre-commit hooks give instant feedback on formatting, linting, and fast type checks, while PR CI gates enforce peer review, SonarQube metrics, test coverage on new code, and security scans."
+  },
+  {
+    "id": "q-08-019",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "Why should a Lead Engineer discourage chasing 100% unit test coverage on trivial boilerplate getters?",
+    "options": [
+      "Because unit test runners like Jest and Vitest cannot execute getter methods",
+      "Because coverage metrics are banned in SonarQube quality gates",
+      "Because it wastes time and creates fragile tests tied to implementation details instead of focusing on high-ROI logic like business rules, edge cases, state reducers, and algorithms",
+      "Because boilerplate getters are always tested thoroughly during external Beta UAT"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vanity 100% coverage wastes effort on trivial boilerplate; prioritizing the 7 high-value targets (pure utilities, domain rules, edge cases, algorithms, state, UI logic, API adapters) maximizes defect prevention."
+  },
+  {
+    "id": "q-08-020",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "medium",
+    "question": "What is the primary team benefit of automating formatting and linting (Prettier, ESLint, Husky) before code review?",
+    "options": [
+      "It removes the need for peer code reviews altogether",
+      "It guarantees zero business logic bugs or architectural flaws",
+      "It allows teams to skip Integration, Contract, and System testing",
+      "It removes subjective style nitpicking from code reviews, freeing human reviewers to focus on architecture and domain logic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Automating objective style and lint checks turns standards into deterministic habits and lets human reviewers concentrate on architecture, maintainability, and domain logic."
+  },
+  {
+    "id": "q-08-021",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "A senior developer proposes rewriting a 3,000-line undocumented legacy invoicing service over three sprints without writing tests first, arguing the existing code is 'too messy to test.' Following the 5-step legacy refactoring protocol, how do you respond?",
+    "options": [
+      "Reject the blind rewrite: first understand existing code paths and telemetry, then write Characterization and Regression safety-net tests locking in current behavior before any structural changes",
+      "Approve the 3-sprint big-bang rewrite in a separate branch so CI isn't slowed down by legacy tests",
+      "Run Prettier and ESLint auto-fix across the 3,000 lines and deploy directly to production",
+      "Ask external Beta UAT users to manually verify every invoicing edge case after the rewrite merges"
+    ],
+    "correctIndex": 0,
+    "explanation": "Refactoring without tests is rewriting blind. The safe legacy protocol requires understanding code/telemetry and writing Characterization/Regression safety-net tests before incremental refactoring."
+  },
+  {
+    "id": "q-08-022",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "You have limited engineering capacity to pay down technical debt across four legacy modules. Which module represents the highest-ROI refactoring hotspot?",
+    "options": [
+      "A stable, ugly CSV date-formatting utility that hasn't changed in four years and has zero bugs",
+      "A core checkout pricing module with high code-smell density (Long Method, Feature Envy) that receives frequent business feature changes every sprint",
+      "A small Lazy Class DTO wrapper used once during startup initialization",
+      "A third-party npm package's compiled output inside `node_modules`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Step 3 of the legacy refactoring strategy targets High-ROI Hotspots: areas combining high code-smell density with frequent business change."
+  },
+  {
+    "id": "q-08-023",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "During a legacy refactoring initiative, a developer opens a single 120-file PR modifying both architecture and external API payloads while leaving outdated design docs untouched. Which refactoring guardrails were violated?",
+    "options": [
+      "Skipping Red-Green-Refactor unit tests in favor of Testing Trophy static analysis",
+      "Violating F.I.R.S.T. Fast principle by running tests in milliseconds",
+      "Breaking small incremental atomic PRs, altering external observable behavior during a refactor, and failing to update documentation after verification",
+      "Using Husky pre-commit hooks instead of running SonarQube locally"
+    ],
+    "correctIndex": 2,
+    "explanation": "Refactoring must preserve external observable behavior, proceed in small incremental atomic PRs behind green CI tests, and update documentation once verified."
+  },
+  {
+    "id": "q-08-024",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "A Jest suite passes on developers' laptops in UTC+2 at noon, but randomly fails in CI when tests execute in a different order or right after UTC midnight. Which two F.I.R.S.T. principles are being violated?",
+    "options": [
+      "Fast and Thorough",
+      "Self-Validating and Fast",
+      "Thorough and Self-Validating",
+      "Isolated (shared mutable state causing order dependence) and Repeatable (uncontrolled clocks/timezones causing environment variance)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Order-dependent failures violate Isolated (shared mutable state), while timezone/clock-dependent failures violate Repeatable (failing across CI containers or timezones)."
+  },
+  {
+    "id": "q-08-025",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "You review a PR containing an integration test that executes an API call, prints the JSON payload with `console.log`, and contains no `expect(...)` assertions because 'QA can check the CI logs.' Which F.I.R.S.T. principle fails here?",
+    "options": [
+      "Self-Validating — automated tests must provide clear binary Pass/Fail assertions without manual log inspection",
+      "Fast — `console.log` always exceeds the millisecond threshold",
+      "Isolated — printing to stdout mutates the database",
+      "Repeatable — CI logs are deleted after every run"
+    ],
+    "correctIndex": 0,
+    "explanation": "A test without explicit Pass/Fail assertions violates the Self-Validating principle of F.I.R.S.T., forcing human log inspection and undermining CI trustworthiness."
+  },
+  {
+    "id": "q-08-026",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "You are establishing end-to-end Quality Gates for a new TypeScript full-stack project. Which configuration accurately implements all three layers?",
+    "options": [
+      "Local: SonarQube + Snyk; PR CI: Prettier only; Staging: unit tests only",
+      "Local: Husky + lint-staged (Prettier, ESLint, `tsc --noEmit`); PR CI: peer review, SonarQube (complexity/duplication), tests + new-code coverage, SAST/`npm audit`/Snyk; Staging: Integration, Contract, E2E, Performance, Build/Deploy verify + Manual Checklist",
+      "Local: Manual checklist; PR CI: Beta UAT; Staging: Husky + Stylelint",
+      "Local: E2E Playwright suite; PR CI: `tsc --noEmit` only; Staging: zero automated checks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Layered quality gates combine fast local Husky/lint-staged checks, deterministic PR CI gates (review, SonarQube, coverage, SAST/SCA), and Staging/Pre-Prod verification (Integration, Contract, E2E, Performance, Manual Checklist)."
+  },
+  {
+    "id": "q-08-027",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Two microservices (`orders-api` and `billing-api`) have 95% unit test coverage using mocked HTTP clients, yet production breaks after `billing-api` renames a response field. Full E2E staging suites are too slow to run on every PR. What test layer solves this cleanly?",
+    "options": [
+      "Add more mocked unit tests inside `orders-api`",
+      "Run manual Alpha UAT before every microservice commit",
+      "Introduce Contract Tests (e.g., Pact or Spring Cloud Contract) to verify consumer-provider API compatibility in CI",
+      "Increase Prettier and ESLint strictness on both repositories"
+    ],
+    "correctIndex": 2,
+    "explanation": "Contract Tests (Pact, Spring Cloud Contract) directly verify API compatibility between microservice consumers and providers without needing slow, brittle full E2E environments on every commit."
+  },
+  {
+    "id": "q-08-028",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "With a tight sprint deadline, a frontend+BFF team asks which code MUST receive unit tests versus what can be skipped at the unit level. Which prioritization follows the 7 high-value targets?",
+    "options": [
+      "Unit test simple TypeScript interface getters/setters and static HTML markup; skip NgRx reducers and tax calculation edge cases",
+      "Unit test third-party CSS library classes; skip custom sorting algorithms and API error mapping",
+      "Skip unit tests entirely and rely solely on manual System Testing in Staging",
+      "Prioritize pure utilities, core business rules (tax/discounts), null/boundary edge cases, custom algorithms, NgRx/Redux reducers & selectors, isolated UI logic/validators, and API client adapters"
+    ],
+    "correctIndex": 3,
+    "explanation": "High-ROI unit testing targets the 7 critical areas—pure functions, domain logic, edge/error handling, algorithms, state management, isolated UI logic, and API adapters—rather than trivial boilerplate."
+  },
+  {
+    "id": "q-08-029",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Every unit test in a Node.js backend passes in 200ms because repositories and HTTP layers are heavily mocked, yet the staging deploy crashes immediately on a malformed PostgreSQL query and Express route middleware ordering. Which model insight explains this?",
+    "options": [
+      "Over-mocked isolated unit tests can stay green even when components fail to integrate; you need Integration tests (e.g., Supertest + Testcontainers) verifying real HTTP and DB wiring",
+      "Unit tests violated F.I.R.S.T. Fast by finishing in 200ms",
+      "The team should remove Integration tests and adopt Mike Cohn's Pyramid with 95% mocked unit tests",
+      "Only external Beta UAT can detect Express middleware ordering bugs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Isolated unit tests with mocks do not verify real module or database wiring; Integration tests (Supertest, Testcontainers) catch SQL, serialization, and HTTP routing failures."
+  },
+  {
+    "id": "q-08-030",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "You are sizing the automated test suite for a modern Angular/React + Node.js application using Kent C. Dodds's Testing Trophy. Which allocation matches the model?",
+    "options": [
+      "E2E 50%, Unit 30%, Integration 15%, Static Analysis 5%",
+      "Static Analysis 40-50%, Integration 30-40%, focused Unit 10-20%, E2E 5-10%",
+      "Unit 70%, E2E 20%, Static Analysis 10%, Integration 0%",
+      "Manual UAT 50%, Contract 30%, Static Analysis 20%"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Testing Trophy anchors on Static Analysis (40-50%), invests most runtime effort in Integration tests (30-40%), keeps Unit tests focused (10-20%), and uses a small E2E cap (5-10%)."
+  },
+  {
+    "id": "q-08-031",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "You inherit a legacy repo with only 18% overall test coverage. Setting a global 80% coverage CI gate immediately blocks every urgent bugfix PR. How should you configure PR CI Quality Gates pragmatically?",
+    "options": [
+      "Disable all coverage and SonarQube checks permanently",
+      "Require 100% coverage across the entire legacy codebase before any PR can merge",
+      "Enforce SonarQube coverage thresholds on *new code*, zero duplicated blocks, complexity limits, and SAST/SCA scans so quality improves on every PR without blocking delivery",
+      "Move coverage checks from PR CI into a manual post-production checklist"
+    ],
+    "correctIndex": 2,
+    "explanation": "PR CI gates enforce coverage thresholds on *new code* alongside SonarQube complexity, zero duplicated blocks, and security scans—raising quality incrementally without stalling delivery."
+  },
+  {
+    "id": "q-08-032",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Even with automated Integration, Contract, E2E, and Performance tests passing in Staging, why does a complete Pre-Prod Quality Gate still include a concise Manual Checklist?",
+    "options": [
+      "To manually reformat code whitespace that Prettier missed",
+      "To replace automated security scanning (`npm audit` and Snyk)",
+      "To let QA rewrite unit tests on the staging server",
+      "To verify non-automatable release readiness items such as backward compatibility, updated documentation, and tricky edge cases"
+    ],
+    "correctIndex": 3,
+    "explanation": "Staging/Pre-Prod gates pair automated Integration, Contract, E2E, and Performance checks with a Manual Checklist confirming backward compatibility, updated docs, and edge cases."
+  },
+  {
+    "id": "q-08-033",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "During a peer review, you notice `OrderCalculator` reaches into `CustomerProfile`'s internal arrays and mutates private fields, while `CustomerProfile` directly reads `OrderCalculator`'s internal state caches. Which two code smells are present?",
+    "options": [
+      "Inappropriate Intimacy and Feature Envy",
+      "Lazy Class and Duplicated Code",
+      "Shift-Left Testing and Ice Cream Cone",
+      "Characterization Test and Red-Green-Refactor"
+    ],
+    "correctIndex": 0,
+    "explanation": "Two classes coupled to each other's internal state exhibit Inappropriate Intimacy, while a class operating predominantly on another class's data exhibits Feature Envy."
+  },
+  {
+    "id": "q-08-034",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "A junior developer adds comments to every line of a function (e.g., `// increment counter by 1` above `counter += 1;`) and names a class `user_service_helper`. What coding-style feedback should you give?",
+    "options": [
+      "Keep line-by-line 'what' comments and enforce `snake_case` for all class names",
+      "Use `PascalCase` for classes and `camelCase` for vars/functions, keep functions small, add JSDoc, and write comments only to explain *why* (not *what*)",
+      "Delete all comments and JSDoc everywhere, including non-obvious business invariants",
+      "Configure Prettier to rewrite variable casing automatically during `git commit`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Clean coding standards use `PascalCase` classes, `camelCase` vars/functions, small focused functions, JSDoc for public APIs, and comments explaining *why* rather than restating *what*."
+  },
+  {
+    "id": "q-08-035",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Developers complain that PR reviews are bogged down by formatting debates and CI fails 10 minutes into builds due to missing semicolons or TypeScript syntax errors. What Shift-Left change eliminates this friction immediately?",
+    "options": [
+      "Require QA engineers to fix formatting manually during System Testing",
+      "Turn off TypeScript strict checks and ESLint in CI",
+      "Configure local pre-commit hooks using `Husky` + `lint-staged` to run Prettier, ESLint/Stylelint, and fast `tsc --noEmit` before commits even reach CI",
+      "Move Prettier and ESLint checks to the Staging/Pre-Prod gate after E2E tests pass"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shifting Prettier, ESLint/Stylelint, and fast `tsc --noEmit` into local `Husky` + `lint-staged` pre-commit hooks catches formatting and type issues in seconds before PRs are opened."
+  },
+  {
+    "id": "q-08-036",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Before a major enterprise release, Product Owners verify checkout workflows with realistic customer scenarios, while QA runs load, security, and usability validation in a prod-like environment. How do you classify these two activities?",
+    "options": [
+      "PO validation is Unit Testing; QA validation is Component Testing",
+      "PO validation is System Testing; QA validation is Alpha UAT",
+      "Both activities are Contract Testing because they test prod-like data",
+      "QA's functional + NFR (performance, security, usability) validation is System Testing; PO/end-user functional sign-off with realistic data is Acceptance Testing (UAT)"
+    ],
+    "correctIndex": 3,
+    "explanation": "System Testing covers complete functional and non-functional requirements (performance, security, usability) by QA, whereas UAT is pure functional validation by POs/end users for go-live sign-off."
+  },
+  {
+    "id": "q-08-037",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "When writing Unit Tests for an API Client / Adapter module, what should the tests verify while staying aligned with F.I.R.S.T.?",
+    "options": [
+      "Request serialization and HTTP error mapping using a mocked HTTP transport so tests stay Fast and Isolated",
+      "Real network round-trips against the live third-party production payment gateway",
+      "Browser CSS layout rendering of the loading spinner inside Angular `TestBed`",
+      "Database index performance under 10,000 concurrent users"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unit tests for API Clients & Adapters verify request serialization and error mapping against mocked HTTP so they remain Fast, Isolated, and Repeatable."
+  },
+  {
+    "id": "q-08-038",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "A developer extracting a Long Method from a legacy tax calculator skips writing Characterization Tests because 'I'm only moving code into smaller private functions, nothing can break.' Why must you enforce safety-net tests first?",
+    "options": [
+      "Because SonarQube deletes any private function without a Characterization Test",
+      "Because refactoring without tests is rewriting blind—subtle side effects or implicit order dependencies in legacy code frequently break external behavior",
+      "Because Characterization Tests automatically generate JSDoc and update system architecture diagrams",
+      "Because `tsc --noEmit` refuses to compile extracted private functions without Jest tests"
+    ],
+    "correctIndex": 1,
+    "explanation": "Legacy code often hides subtle side effects and implicit assumptions; writing Characterization and Regression tests first locks in external behavior so incremental refactors stay provably safe."
+  },
+  {
+    "id": "q-08-039",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "Your team is kicking off a complex subscription-cancellation feature where Product, QA, and Developers disagree on edge-case refund rules. How should you combine BDD and TDD to deliver it cleanly?",
+    "options": [
+      "Use TDD with Product Owners writing Jest unit tests, and skip BDD scenarios",
+      "Write BDD Given-When-Then specs only after production release as post-hoc documentation",
+      "Collaborate with PO and QA on BDD Given-When-Then acceptance scenarios first (outside-in), then have developers drive modular internal implementation using TDD Red-Green-Refactor unit tests (inside-out)",
+      "Replace both BDD and TDD with a single 40-step manual QA spreadsheet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Combining BDD outside-in (aligning PO, QA, and devs on Given-When-Then acceptance specs) with TDD inside-out (driving clean, loosely coupled unit design via Red-Green-Refactor) bridges business intent and code quality."
+  },
+  {
+    "id": "q-08-040",
+    "deckId": "08-quality-gates-testing",
+    "deckTitle": "Quality Gates, Testing & Refactoring",
+    "difficulty": "hard",
+    "question": "A developer writes only a single happy-path unit test for a discount engine because 'adding `null`, empty list, zero-division, and boundary tests would make the suite slow.' How do you coach them under F.I.R.S.T.?",
+    "options": [
+      "Agree with them and move all boundary and error-path tests to manual Beta UAT",
+      "Tell them to keep only the happy path and rely on ESLint to catch division by zero",
+      "Move the discount unit tests into Staging Performance Testing",
+      "Explain that Thorough tests cover happy paths, edge cases, boundaries (`null`/`undefined`, empty lists, division by zero), and negative error paths—and pure unit tests still execute in milliseconds (Fast)"
+    ],
+    "correctIndex": 3,
+    "explanation": "F.I.R.S.T. pairs Fast with Thorough: well-isolated unit tests execute in milliseconds while covering happy paths, boundary limits, `null`/`undefined`, division by zero, and negative error scenarios."
+  }
+]

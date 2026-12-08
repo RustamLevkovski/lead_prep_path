@@ -119,6 +119,78 @@ export interface WhitelistEntry {
   isAdmin: boolean;
 }
 
+export type QuizDifficulty = 'plain' | 'medium' | 'hard';
+
+export interface QuizAttemptSummary {
+  id: string;
+  mode: 'short' | 'full';
+  deckId: string;
+  totalQuestions: number;
+  correctCount: number;
+  scorePercent: number;
+  passed: boolean;
+  durationSeconds: number;
+  byDifficulty: {
+    plain: { correct: number; total: number };
+    medium: { correct: number; total: number };
+    hard: { correct: number; total: number };
+  };
+  completedAt: string;
+}
+
+export interface QuizMetaResponse {
+  totalQuestions: number;
+  counts: { plain: number; medium: number; hard: number };
+  modes: Array<{
+    id: 'short' | 'full';
+    title: string;
+    questionCount: number;
+    recommendedMinutes: number;
+    mix: { plain: number; medium: number; hard: number };
+    description: string;
+  }>;
+  decks: Array<{ id: string; title: string; count: number }>;
+  history: QuizAttemptSummary[];
+}
+
+export interface QuizSessionQuestion {
+  id: string;
+  deckId: string;
+  deckTitle: string;
+  difficulty: QuizDifficulty;
+  question: string;
+  options: string[];
+}
+
+export interface QuizStartResponse {
+  mode: 'short' | 'full';
+  deckId: string;
+  totalQuestions: number;
+  recommendedMinutes: number;
+  startedAt: string;
+  questions: QuizSessionQuestion[];
+}
+
+export interface QuizReviewItem {
+  id: string;
+  deckId: string;
+  deckTitle: string;
+  difficulty: QuizDifficulty;
+  question: string;
+  options: string[];
+  selectedIndex: number;
+  correctIndex: number;
+  isCorrect: boolean;
+  explanation: string;
+}
+
+export interface QuizSubmitResponse {
+  summary: QuizAttemptSummary;
+  byDeck: Array<{ deckId: string; deckTitle: string; correct: number; total: number }>;
+  review: QuizReviewItem[];
+  syncedToFirestore: boolean;
+}
+
 export const CONFIDENCE_META: Record<
   1 | 2 | 3 | 4 | 5,
   { label: string; shortLabel: string; color: string; bg: string; text: string }

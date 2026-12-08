@@ -4,6 +4,9 @@ import { Observable } from 'rxjs';
 import {
   ClassOverview,
   GlossaryResponse,
+  QuizMetaResponse,
+  QuizStartResponse,
+  QuizSubmitResponse,
   RateCardResponse,
   StudySessionResponse,
   WhitelistEntry,
@@ -114,5 +117,22 @@ export class ApiService {
     return this.http.delete<{ entries: WhitelistEntry[] }>(
       `/api/auth/whitelist/${encodeURIComponent(email)}`,
     );
+  }
+
+  getQuizMeta(): Observable<QuizMetaResponse> {
+    return this.http.get<QuizMetaResponse>('/api/quiz/meta');
+  }
+
+  startQuiz(mode: 'short' | 'full', deckId = 'all'): Observable<QuizStartResponse> {
+    return this.http.post<QuizStartResponse>('/api/quiz/start', { mode, deckId });
+  }
+
+  submitQuiz(payload: {
+    mode: 'short' | 'full';
+    deckId: string;
+    durationSeconds: number;
+    answers: Array<{ questionId: string; selectedIndex: number }>;
+  }): Observable<QuizSubmitResponse> {
+    return this.http.post<QuizSubmitResponse>('/api/quiz/submit', payload);
   }
 }

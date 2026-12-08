@@ -14,7 +14,7 @@ export class FirestoreDbService {
   readonly projectId: string;
 
   constructor() {
-    this.projectId = process.env.FIREBASE_PROJECT_ID || 'aurora-arena-poc';
+    this.projectId = process.env.FIREBASE_PROJECT_ID || 'lead-path';
   }
 
   private getAdminDb(): admin.firestore.Firestore | null {
