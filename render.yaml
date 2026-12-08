@@ -13,6 +13,6 @@ services:
       - key: FIREBASE_PROJECT_ID
         value: aurora-arena-poc
       - key: ALLOWED_EMAILS
-        value: rustam.levkovsky@gmail.com
+        value: rustam.levkovsky@gmail.com,alexandragubar@gmail.com
       - key: ADMIN_EMAILS
         value: rustam.levkovsky@gmail.com
