@@ -73,7 +73,7 @@ interface SessionRatingLog {
         </div>
 
         <!-- Main Study Stage -->
-        <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 pb-36 relative">
+        <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 pb-56 md:pb-36 relative">
           <!-- Floating +N Confidence Delta Animation -->
           @if (floatingDelta(); as deltaBadge) {
             <div
@@ -230,9 +230,9 @@ interface SessionRatingLog {
           }
         </div>
 
-        <!-- Fixed Bottom Brainscape 1-5 Confidence Rating Bar (with iOS safe-area support) -->
+        <!-- Fixed Bottom Brainscape 1-5 Confidence Rating Bar (sits above Mobile Bottom Nav on < md) -->
         @if (!finished() && currentCard()) {
-          <div class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-3 sm:px-4 pt-3 pb-[calc(0.85rem+env(safe-area-inset-bottom))]">
+          <div class="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-3 sm:px-4 py-3 md:pb-[calc(0.85rem+env(safe-area-inset-bottom))]">
             <div class="max-w-4xl mx-auto">
               @if (!revealed()) {
                 <button

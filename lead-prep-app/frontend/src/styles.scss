@@ -20,7 +20,12 @@ body {
   color: #0F172A;
 }
 
-/* Rich markdown rendering inside flashcards */
+/* Rich markdown rendering inside flashcards & E-Book */
+.card-md {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .card-md p {
   margin-bottom: 0.65rem;
   line-height: 1.65;
@@ -45,15 +50,18 @@ body {
   padding: 0.12rem 0.35rem;
   border-radius: 0.25rem;
   border: 1px solid #E2E8F0;
+  word-break: break-word;
 }
 .card-md pre {
   background: #0F172A;
   color: #E2E8F0;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 0.95rem;
   border-radius: 0.625rem;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 0.75rem 0;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   line-height: 1.5;
 }
 .card-md pre code {
@@ -62,12 +70,15 @@ body {
   border: none;
   padding: 0;
   font-size: inherit;
+  word-break: normal;
+  white-space: pre;
 }
 .card-md table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
   margin: 0.75rem 0;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 .card-md th,
 .card-md td {

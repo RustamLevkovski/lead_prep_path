@@ -17,7 +17,7 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 overflow-x-hidden">
       @if (loading()) {
         <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
           <div class="w-10 h-10 border-4 border-[#00A8E8] border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
@@ -44,10 +44,10 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
             }
           </div>
 
-          <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start min-w-0">
             <!-- ==================== LEFT SIDEBAR: E-BOOK CHAPTER TREE ==================== -->
             <aside
-              class="lg:col-span-3 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+              class="min-w-0 w-full lg:col-span-3 lg:sticky lg:top-28 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
               [class.hidden]="!mobileNavOpen()"
               [class.lg:block]="true"
             >
@@ -126,12 +126,12 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
 
             <!-- ==================== CENTER: E-BOOK READING PANE ==================== -->
             @if (activeChapter(); as chapter) {
-              <article class="lg:col-span-9 xl:col-span-7 space-y-6">
+              <article class="min-w-0 w-full lg:col-span-9 xl:col-span-7 space-y-5 sm:space-y-6">
                 <!-- Chapter Header Card -->
                 <header class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                   <div class="h-2 w-full" [style.backgroundColor]="chapter.accent"></div>
-                  <div class="p-6 sm:p-8">
-                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 mb-2">
+                  <div class="p-4 sm:p-8">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-500 mb-2">
                       <span>E-Book</span>
                       <span>/</span>
                       <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
@@ -143,10 +143,10 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
                       <span>{{ chapter.topics.length }} Topics</span>
                     </div>
 
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1A2B49] tracking-tight">
+                    <h1 class="text-xl sm:text-3xl font-extrabold text-[#1A2B49] tracking-tight break-words">
                       {{ chapter.title }}
                     </h1>
-                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed break-words">
                       {{ chapter.description }}
                     </p>
 
@@ -172,7 +172,7 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
                 @if (chapter.glossary.length > 0) {
                   <section
                     id="glossary"
-                    class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7"
+                    class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 min-w-0 overflow-hidden"
                   >
                     <div class="flex items-center justify-between gap-2 mb-4">
                       <h2 class="text-lg font-extrabold text-[#1A2B49]">
@@ -197,14 +197,14 @@ import { ReaderChapter, ReaderLibraryResponse, ReaderTopic } from '../../core/mo
                 @for (topic of chapter.topics; track topic.id) {
                   <section
                     [id]="topic.id"
-                    class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5"
+                    class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 space-y-4 sm:space-y-5 min-w-0 overflow-hidden"
                   >
-                    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
-                      <div>
+                    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 sm:pb-4">
+                      <div class="min-w-0">
                         <span class="text-[11px] font-mono font-bold text-slate-400">
                           {{ chapter.order }}.{{ topic.order }}
                         </span>
-                        <h2 class="text-xl font-extrabold text-[#1A2B49] leading-snug mt-0.5">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-[#1A2B49] leading-snug mt-0.5 break-words">
                           {{ topic.title }}
                         </h2>
                       </div>

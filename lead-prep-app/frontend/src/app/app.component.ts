@@ -151,15 +151,15 @@ import { PwaService } from './core/pwa.service';
     }
 
     <main
-      class="min-h-[calc(100vh-6.25rem)]"
-      [class.pb-24]="auth.isAuthorized() && !isStudyRoute()"
+      class="min-h-[calc(100vh-6.25rem)] overflow-x-hidden"
+      [class.pb-24]="auth.isAuthorized()"
       [class.md:pb-0]="true"
     >
       <router-outlet />
     </main>
 
-    <!-- Mobile Bottom Navigation Panel (always visible < 768px except on active Flashcard Study screen) -->
-    @if (auth.isAuthorized() && !isStudyRoute()) {
+    <!-- Mobile Bottom Navigation Panel (always visible < 768px on all authenticated pages including Study) -->
+    @if (auth.isAuthorized()) {
       <nav
         aria-label="Mobile Bottom Navigation"
         class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1A2B49] text-slate-300 border-t border-white/15 shadow-[0_-6px_24px_rgba(15,23,42,0.28)] pb-[env(safe-area-inset-bottom)]"
