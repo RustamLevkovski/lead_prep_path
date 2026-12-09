@@ -73,6 +73,9 @@ export class PodcastsService {
 
   resolveLocalAudioPath(episode: RawPodcastEpisode): string | null {
     const candidates = [
+      path.resolve(__dirname, '..', '..', 'media', 'podcasts', episode.fileName),
+      path.resolve(process.cwd(), 'media', 'podcasts', episode.fileName),
+      path.resolve(process.cwd(), 'backend', 'media', 'podcasts', episode.fileName),
       path.resolve(process.cwd(), '..', '..', 'Podcasts', episode.folder, episode.fileName),
       path.resolve(process.cwd(), '..', 'Podcasts', episode.folder, episode.fileName),
       path.resolve(__dirname, '..', '..', '..', '..', 'Podcasts', episode.folder, episode.fileName),
