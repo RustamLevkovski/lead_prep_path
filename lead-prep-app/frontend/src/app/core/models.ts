@@ -240,8 +240,9 @@ export interface PodcastEpisode {
   estimatedMinutes: number;
   hasTranscript: boolean;
   transcript: string;
+  storagePath: string;
   audioUrl: string;
-  sourceMode: 'local' | 'release';
+  sourceMode: 'local' | 'firebase-storage';
   progress: PodcastProgress;
 }
 

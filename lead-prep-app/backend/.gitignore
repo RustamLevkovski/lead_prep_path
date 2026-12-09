@@ -3,4 +3,5 @@ dist/
 *.tsbuildinfo
 .env
 /data/
+/media/
 serviceAccountKey.json

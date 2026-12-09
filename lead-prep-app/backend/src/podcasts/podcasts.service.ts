@@ -37,18 +37,17 @@ export interface PodcastProgressRecord {
 }
 
 const USERS_COLLECTION = 'leadPrepUsers';
-const DEFAULT_RELEASE_BASE =
-  'https://github.com/RustamLevkovski/lead_prep_path/releases/download/v1.0-podcasts';
 
 @Injectable()
 export class PodcastsService {
   private readonly logger = new Logger(PodcastsService.name);
   private readonly dataset: PodcastsDataset;
   private readonly localProgress = new Map<string, Record<string, PodcastProgressRecord>>();
-  private readonly releaseBaseUrl: string;
+  private readonly storageBucket: string;
 
   constructor(private readonly firestore: FirestoreDbService) {
-    this.releaseBaseUrl = (process.env.PODCAST_BASE_URL || DEFAULT_RELEASE_BASE).replace(/\/$/, '');
+    const projectId = process.env.FIREBASE_PROJECT_ID || 'lead-path';
+    this.storageBucket = process.env.FIREBASE_STORAGE_BUCKET || `${projectId}.firebasestorage.app`;
 
     const candidates = [
       path.resolve(__dirname, '..', 'data', 'podcasts.generated.json'),
@@ -83,8 +82,15 @@ export class PodcastsService {
     return candidates.find((p) => fs.existsSync(p)) || null;
   }
 
+  getStoragePath(episode: RawPodcastEpisode): string {
+    return `podcasts/${episode.fileName}`;
+  }
+
   getRemoteAudioUrl(episode: RawPodcastEpisode): string {
-    return `${this.releaseBaseUrl}/${encodeURIComponent(episode.fileName)}`;
+    const encodedPath = encodeURIComponent(this.getStoragePath(episode));
+    return `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(
+      this.storageBucket,
+    )}/o/${encodedPath}?alt=media`;
   }
 
   getEpisodeOrThrow(id: string): RawPodcastEpisode {
@@ -122,8 +128,9 @@ export class PodcastsService {
         estimatedMinutes: ep.estimatedMinutes,
         hasTranscript: ep.hasTranscript,
         transcript: ep.transcript,
+        storagePath: this.getStoragePath(ep),
         audioUrl: `/api/podcasts/${encodeURIComponent(ep.id)}/stream`,
-        sourceMode: hasLocalFile ? 'local' : 'release',
+        sourceMode: hasLocalFile ? 'local' : 'firebase-storage',
         progress: prog || {
           episodeId: ep.id,
           positionSeconds: 0,
