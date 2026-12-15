@@ -28,35 +28,49 @@ import { ClassOverview, ConfidenceDistribution, DeckSummary } from '../../core/m
           <span class="text-[#1A2B49]">{{ data.classTitle }}</span>
         </div>
 
-        <!-- Class Hero Card -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
-          <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="flex items-start gap-5">
-              <!-- Mastery Ring -->
-              <div class="relative w-24 h-24 shrink-0">
-                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="42" stroke="#E2E8F0" stroke-width="10" fill="none" />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    stroke="#00A8E8"
-                    stroke-width="10"
-                    stroke-linecap="round"
-                    fill="none"
-                    [attr.stroke-dasharray]="ringCircumference"
-                    [attr.stroke-dashoffset]="ringOffset()"
-                    class="transition-all duration-500"
-                  />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span class="text-xl font-extrabold text-[#1A2B49] leading-none">{{ data.overallMasteryPercent }}%</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">Mastery</span>
+        <!-- Class Hero Card (Mobile-First) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6 sm:mb-8">
+          <div class="p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+            <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
+              <!-- Mobile top row: Ring + Title side-by-side -->
+              <div class="flex items-center gap-4 sm:block w-full sm:w-auto">
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+                  <svg class="w-20 h-20 sm:w-24 sm:h-24 -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="#E2E8F0" stroke-width="10" fill="none" />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      stroke="#00A8E8"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      fill="none"
+                      [attr.stroke-dasharray]="ringCircumference"
+                      [attr.stroke-dashoffset]="ringOffset()"
+                      class="transition-all duration-500"
+                    />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-lg sm:text-xl font-extrabold text-[#1A2B49] leading-none">{{ data.overallMasteryPercent }}%</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">Mastery</span>
+                  </div>
+                </div>
+
+                <div class="sm:hidden min-w-0 flex-1">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-[#00A8E8] mb-1">
+                    EPAM L4 Assessment
+                  </span>
+                  <h1 class="text-xl font-extrabold text-[#1A2B49] tracking-tight leading-tight">
+                    {{ data.classTitle }}
+                  </h1>
+                  <div class="text-[11px] font-semibold text-slate-500 mt-1">
+                    {{ data.totalDecks }} Decks · {{ data.totalCards }} Cards
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <div class="inline-flex items-center gap-2 mb-1.5">
+              <div class="w-full">
+                <div class="hidden sm:inline-flex items-center gap-2 mb-1.5">
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-50 text-[#00A8E8]">
                     EPAM L4 Assessment
                   </span>
@@ -64,51 +78,51 @@ import { ClassOverview, ConfidenceDistribution, DeckSummary } from '../../core/m
                     {{ data.totalDecks }} Decks · {{ data.totalCards }} Cards · {{ data.totalGlossaryTerms }} Terms
                   </span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1A2B49] tracking-tight">
+                <h1 class="hidden sm:block text-2xl sm:text-3xl font-extrabold text-[#1A2B49] tracking-tight">
                   {{ data.classTitle }}
                 </h1>
-                <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+                <p class="text-xs sm:text-sm text-slate-600 sm:mt-1 max-w-2xl">
                   {{ data.classSubtitle }}
                 </p>
 
-                <!-- KPI Strip -->
-                <div class="flex flex-wrap items-center gap-4 mt-4 text-xs font-semibold text-slate-600">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#2F855A]"></span>
-                    <span><strong>{{ data.masteredCount }}</strong> Mastered (5/5)</span>
+                <!-- Mobile-First 2x2 KPI Grid -> Desktop Inline Strip -->
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 mt-3.5 sm:mt-4 text-xs font-semibold text-slate-600">
+                  <div class="flex items-center gap-1.5 bg-slate-50 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#2F855A] shrink-0"></span>
+                    <span><strong>{{ data.masteredCount }}</strong> Mastered</span>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#00A8E8]"></span>
-                    <span><strong>{{ data.studiedCount }}</strong> / {{ data.totalCards }} Studied</span>
+                  <div class="flex items-center gap-1.5 bg-slate-50 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#00A8E8] shrink-0"></span>
+                    <span><strong>{{ data.studiedCount }}</strong>/{{ data.totalCards }} Studied</span>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#ED8936]"></span>
-                    <span><strong>{{ data.totalReviews }}</strong> Total Reviews</span>
+                  <div class="flex items-center gap-1.5 bg-slate-50 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#ED8936] shrink-0"></span>
+                    <span><strong>{{ data.totalReviews }}</strong> Reviews</span>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#6366F1]"></span>
-                    <span><strong>{{ data.streakDays }}d</strong> Study Streak</span>
+                  <div class="flex items-center gap-1.5 bg-slate-50 sm:bg-transparent px-2.5 py-1.5 sm:p-0 rounded-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#6366F1] shrink-0"></span>
+                    <span><strong>{{ data.streakDays }}d</strong> Streak</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Primary CTA -->
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <!-- Primary CTA (full-width thumb buttons on mobile) -->
+            <div class="grid grid-cols-2 sm:flex lg:flex-col gap-2.5 shrink-0 w-full lg:w-auto">
               <a
                 routerLink="/study/smart-mix"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00A8E8] hover:bg-[#0090C8] text-white font-extrabold text-sm shadow-sm transition"
+                class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl bg-[#00A8E8] hover:bg-[#0090C8] text-white font-extrabold text-xs sm:text-sm shadow-sm transition"
               >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z" />
                 </svg>
-                Study Smart Mix
+                <span>Smart Mix</span>
               </a>
               <a
                 routerLink="/glossary"
-                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition"
+                class="inline-flex items-center justify-center px-4 sm:px-5 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition"
               >
-                Browse {{ data.totalGlossaryTerms }} Glossary Terms
+                Glossary ({{ data.totalGlossaryTerms }})
               </a>
             </div>
           </div>

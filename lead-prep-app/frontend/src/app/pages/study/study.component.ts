@@ -246,18 +246,21 @@ interface SessionRatingLog {
                 <div class="text-center text-xs font-bold text-slate-500 mb-2">
                   How well did you know this? Rate your confidence (keys 1–5):
                 </div>
-                <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-3">
                   @for (lvl of confidenceLevels; track lvl) {
                     <button
                       type="button"
                       (click)="rate(lvl)"
                       [disabled]="submitting()"
-                      class="group py-2.5 sm:py-3 px-2 rounded-xl text-white font-extrabold transition transform hover:-translate-y-0.5 active:translate-y-0 shadow-sm disabled:opacity-60 flex flex-col items-center justify-center"
+                      class="group min-h-[52px] py-2 sm:py-3 px-1 sm:px-2 rounded-xl text-white font-extrabold transition transform hover:-translate-y-0.5 active:scale-95 shadow-sm disabled:opacity-60 flex flex-col items-center justify-center"
                       [style.backgroundColor]="confidenceMeta[lvl].color"
                     >
                       <span class="text-lg sm:text-xl leading-none">{{ lvl }}</span>
-                      <span class="text-[10px] sm:text-[11px] font-semibold opacity-95 mt-1 truncate max-w-full">
+                      <span class="hidden sm:block text-[11px] font-semibold opacity-95 mt-1 truncate max-w-full">
                         {{ confidenceMeta[lvl].label }}
+                      </span>
+                      <span class="sm:hidden text-[9px] font-bold opacity-95 mt-0.5 leading-tight">
+                        {{ lvl === 1 ? 'None' : lvl === 2 ? 'Low' : lvl === 3 ? 'Mid' : lvl === 4 ? 'Good' : 'Done' }}
                       </span>
                     </button>
                   }

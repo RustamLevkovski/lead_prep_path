@@ -57,7 +57,15 @@ export function renderFlashcardMarkdown(md: string): string {
           .split('|')
           .map((cell) => cell.trim());
 
+      const stripMarkdown = (raw: string) =>
+        raw
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/\*([^*]+)\*/g, '$1')
+          .trim();
+
       const headers = parseRow(line);
+      const plainHeaders = headers.map((h) => escapeHtml(stripMarkdown(h)));
       i += 2; // skip header + separator
       const rows: string[][] = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
@@ -67,9 +75,17 @@ export function renderFlashcardMarkdown(md: string): string {
 
       const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead>`;
       const tbody = `<tbody>${rows
-        .map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`)
+        .map(
+          (r) =>
+            `<tr>${r
+              .map(
+                (c, idx) =>
+                  `<td data-label="${plainHeaders[idx] || ''}">${renderInline(c)}</td>`,
+              )
+              .join('')}</tr>`,
+        )
         .join('')}</tbody>`;
-      html.push(`<div class="overflow-x-auto"><table>${thead}${tbody}</table></div>`);
+      html.push(`<div class="table-wrap"><table class="responsive-table">${thead}${tbody}</table></div>`);
       continue;
     }
 
