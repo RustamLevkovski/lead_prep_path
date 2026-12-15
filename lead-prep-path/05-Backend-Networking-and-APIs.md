@@ -42,7 +42,11 @@ Node excels at high-concurrency I/O-bound workloads (APIs, BFFs, real-time WebSo
 ### NestJS Architecture & Request Lifecycle
 
 **What is it?**
-**NestJS** is a progressive, Angular-inspired TypeScript backend framework running on top of Express or Fastify (swappable). It structures APIs into **Modules (`@Module`)**, thin **Controllers (`@Controller`)**, business-logic **Services (`@Injectable`)** managed by an **IoC Container** (`DEFAULT` Singleton, `REQUEST`, or `TRANSIENT` scopes; custom `useValue`/`useClass`/`useFactory` providers), and a strict **Request Lifecycle**:
+**NestJS** is a progressive, Angular-inspired TypeScript backend framework running on top of Express or Fastify (swappable). It structures APIs into clear building blocks:
+- **Modules (`@Module`)**: Organize related features, controllers, and providers into cohesive domain boundaries.
+- **Controllers (`@Controller`)**: Thin HTTP/transport handlers that delegate work to services.
+- **Services (`@Injectable`)**: Encapsulate business logic and are managed by the **IoC Container** (`DEFAULT` Singleton, `REQUEST`, or `TRANSIENT` scopes; custom `useValue`/`useClass`/`useFactory` providers).
+- **Strict Request Lifecycle**: Predictable pipeline from incoming request to response/error handling:
 
 ```text
 Incoming HTTP Request

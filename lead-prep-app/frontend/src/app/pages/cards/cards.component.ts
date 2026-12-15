@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/api.service';
+import { renderFlashcardMarkdown } from '../../core/markdown.util';
 
 interface BankCardItem {
   id: string;
@@ -210,18 +211,18 @@ interface BankCardItem {
               </div>
             </summary>
 
-            <div class="px-5 pb-5 pt-2 border-t border-slate-100 space-y-3 text-xs text-slate-700">
+            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-4 text-sm text-slate-700">
               <div>
-                <div class="font-extrabold uppercase text-[#00A8E8] mb-0.5">What is it?</div>
-                <p class="leading-relaxed">{{ card.whatIsIt }}</p>
+                <div class="text-xs font-extrabold uppercase text-[#00A8E8] mb-1.5">What is it?</div>
+                <div class="card-md" [innerHTML]="renderMd(card.whatIsIt)"></div>
               </div>
               <div>
-                <div class="font-extrabold uppercase text-indigo-600 mb-0.5">Why do we use it?</div>
-                <p class="leading-relaxed">{{ card.whyWeUseIt }}</p>
+                <div class="text-xs font-extrabold uppercase text-indigo-600 mb-1.5">Why do we use it?</div>
+                <div class="card-md" [innerHTML]="renderMd(card.whyWeUseIt)"></div>
               </div>
-              <div class="rounded-xl bg-[#1A2B49] text-slate-100 p-3.5 border-l-4 border-[#00A8E8]">
+              <div class="rounded-xl bg-[#1A2B49] text-slate-100 p-4 border-l-4 border-[#00A8E8]">
                 <div class="font-extrabold uppercase text-[#00A8E8] text-[10px] mb-1">Interview Answer</div>
-                <p class="italic leading-relaxed">“{{ card.interviewAnswer }}”</p>
+                <p class="text-xs sm:text-sm italic leading-relaxed">“{{ card.interviewAnswer }}”</p>
               </div>
             </div>
           </details>
@@ -248,6 +249,15 @@ export class CardsBankComponent implements OnInit {
   readonly formWhatIsIt = signal<string>('');
   readonly formWhyWeUseIt = signal<string>('');
   readonly formInterviewAnswer = signal<string>('');
+  private readonly mdCache = new Map<string, string>();
+
+  renderMd(md: string): string {
+    const cached = this.mdCache.get(md);
+    if (cached !== undefined) return cached;
+    const html = renderFlashcardMarkdown(md);
+    this.mdCache.set(md, html);
+    return html;
+  }
 
   ngOnInit(): void {
     this.load();
