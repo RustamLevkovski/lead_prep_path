@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T12:38:23.491Z",
+  "generatedAt": "2026-12-15T09:24:51.087Z",
   "classTitle": "EPAM Lead Software Engineer (L4)",
   "classSubtitle": "Adaptive Flashcards · What is it? · Why do we use it? · Interview Answer",
-  "totalDecks": 10,
-  "totalCards": 92,
-  "totalGlossaryTerms": 91,
+  "totalDecks": 12,
+  "totalCards": 115,
+  "totalGlossaryTerms": 109,
   "decks": [
     {
       "id": "01-architecture-system-design",
@@ -316,7 +316,7 @@
       "category": "Frontend Engineering",
       "accent": "#EC4899",
       "description": "Angular vs React vs Vue, Angular Signals/DI/RxJS/NgRx/Ivy, React Fiber, SPA/MPA, SSR/CSR, Micro-Frontends, Monorepos, PWA, TypeScript, and WCAG.",
-      "cardCount": 11,
+      "cardCount": 14,
       "glossaryCount": 8,
       "glossary": [
         {
@@ -473,6 +473,39 @@
           "practiceMarkdown": "",
           "interviewAnswer": "Web accessibility ensures all users can navigate our UI via the Accessibility Tree and keyboard, guided by WCAG's POUR principles. Enterprise apps must target **WCAG 2.1 Level AA**—including 4.5:1 color contrast, visible focus, semantic HTML, and ARIA Name/Role/Value—to comply with US ADA/Section 508 and the EU European Accessibility Act. I enforce automated checks with Pa11y and Axe in CI and pair them with manual keyboard and screen-reader audits.",
           "rawMarkdown": "**What is it?**\nDesigning web apps so assistive technologies (screen readers, keyboard navigation) can operate them via the browser's Accessibility Tree, governed by W3C's **WCAG** four principles (**POUR**: Perceivable, Operable, Understandable, Robust):\n- **Level A (Baseline)**: `alt` text, keyboard operability, page `lang`, bypass blocks (skip links), no context change on focus.\n- **Level AA (Global Legal Standard)**: Contrast ratio `>= 4.5:1`, orientation flexibility, visible focus indicators, link purpose in context, consistent navigation, programmatic `Name, Role, Value` (WAI-ARIA).\n- **Level AAA (Strictest)**: Contrast `>= 7:1`, user-selectable colors, no timing exceptions, `<= 3` flashes/sec, definitions for jargon/abbreviations.\n\n**Why do we use it?**\nBeyond inclusive UX, **WCAG 2.1 Level AA** is a strict legal mandate under US law (**ADA Title III**, **Section 508**) and EU law (**European Accessibility Act**, **Web Accessibility Directive**). Automated tools (**Pa11y**, **Axe**, **WAVE**, **Lighthouse**) run in CI to catch ~30–50% of violations, complemented by manual keyboard (`Tab`) and screen-reader testing.\n\n**Interview answer**\n\"Web accessibility ensures all users can navigate our UI via the Accessibility Tree and keyboard, guided by WCAG's POUR principles. Enterprise apps must target **WCAG 2.1 Level AA**—including 4.5:1 color contrast, visible focus, semantic HTML, and ARIA Name/Role/Value—to comply with US ADA/Section 508 and the EU European Accessibility Act. I enforce automated checks with Pa11y and Axe in CI and pair them with manual keyboard and screen-reader audits.\""
+        },
+        {
+          "id": "03-frontend-architecture__angular-dependency-injection-hierarchy-root-elementinjector-resolution-modifiers",
+          "deckId": "03-frontend-architecture",
+          "order": 12,
+          "question": "Angular Dependency Injection Hierarchy (root, ElementInjector & Resolution Modifiers)",
+          "whatIsIt": "Angular's **Hierarchical Dependency Injection (DI)** resolves tokens (`Services`, `InjectionToken`) by walking two trees: first the **ElementInjector** tree (component `providers` / `viewProviders` up to the root component), then the **EnvironmentInjector** tree (route-level `providers` → `providedIn: 'root'` → `platform` → `null`). **Resolution Modifiers** control lookup behavior: `@Optional()` (return `null` instead of throwing), `@Self()` (only current host), `@SkipSelf()` (start at parent), and `@Host()` (stop at host component boundary).",
+          "whyWeUseIt": "Tree-shakeable `providedIn: 'root'` singletons keep bundles small, while component-level `providers` isolate per-instance state (e.g., a reusable form store destroyed automatically when the component unmounts). Using `InjectionToken` with `inject()` lets Leads swap implementations cleanly (e.g., real API vs. mock/stub in tests) without coupling to concrete classes.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Angular resolves dependencies first up the ElementInjector tree and then through the EnvironmentInjector tree, with modifiers like `optional`, `self`, `skipSelf`, and `host` to control scope. As a Lead, I default to tree-shakeable `providedIn: 'root'` singletons, use component-level providers for scoped state that auto-destroys with the view, and abstract environment/config contracts behind typed `InjectionToken`s.",
+          "rawMarkdown": "**What is it?**\nAngular's **Hierarchical Dependency Injection (DI)** resolves tokens (`Services`, `InjectionToken`) by walking two trees: first the **ElementInjector** tree (component `providers` / `viewProviders` up to the root component), then the **EnvironmentInjector** tree (route-level `providers` → `providedIn: 'root'` → `platform` → `null`). **Resolution Modifiers** control lookup behavior: `@Optional()` (return `null` instead of throwing), `@Self()` (only current host), `@SkipSelf()` (start at parent), and `@Host()` (stop at host component boundary).\n\n**Why do we use it?**\nTree-shakeable `providedIn: 'root'` singletons keep bundles small, while component-level `providers` isolate per-instance state (e.g., a reusable form store destroyed automatically when the component unmounts). Using `InjectionToken` with `inject()` lets Leads swap implementations cleanly (e.g., real API vs. mock/stub in tests) without coupling to concrete classes.\n\n**Interview answer**\n\"Angular resolves dependencies first up the ElementInjector tree and then through the EnvironmentInjector tree, with modifiers like `optional`, `self`, `skipSelf`, and `host` to control scope. As a Lead, I default to tree-shakeable `providedIn: 'root'` singletons, use component-level providers for scoped state that auto-destroys with the view, and abstract environment/config contracts behind typed `InjectionToken`s.\""
+        },
+        {
+          "id": "03-frontend-architecture__angular-change-detection-deep-dive-default-vs-onpush-vs-zoneless-signals",
+          "deckId": "03-frontend-architecture",
+          "order": 13,
+          "question": "Angular Change Detection Deep Dive (Default vs. OnPush vs. Zoneless & Signals)",
+          "whatIsIt": "**Change Detection** synchronizes component state with the DOM:\n- **Default**: Triggered on *every* async browser event patched by `Zone.js` (clicks, timers, HTTP, mousemove), checking the entire component tree top-to-bottom.\n- **`OnPush`**: Skips a component subtree unless an `@Input` reference changes, a DOM event fires inside the subtree, an `async` pipe emits, a **Signal** read in the template updates, or `markForCheck()` is called.\n- **Zoneless (`provideExperimentalZonelessChangeDetection`) + Signals**: Removes `Zone.js` (~35 KB) entirely; Angular schedules targeted re-renders strictly from Signal updates, template events, and `async` pipe notifications.",
+          "whyWeUseIt": "In large enterprise dashboards, `Default` change detection wastes CPU cycles re-checking hundreds of unchanged components on every timer or hover event. Standardizing on `OnPush` + Signals cuts rendering latency dramatically and prepares the codebase for Zoneless Angular.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Default change detection relies on Zone.js monkey-patching async APIs and checking the entire tree on every event, which hurts large apps. I enforce `ChangeDetectionStrategy.OnPush` and Signals across all new Angular components so Angular only updates subtrees whose inputs or signals actually changed—paving a clean path to Zoneless Angular with smaller bundles and better INP.",
+          "rawMarkdown": "**What is it?**\n**Change Detection** synchronizes component state with the DOM:\n- **Default**: Triggered on *every* async browser event patched by `Zone.js` (clicks, timers, HTTP, mousemove), checking the entire component tree top-to-bottom.\n- **`OnPush`**: Skips a component subtree unless an `@Input` reference changes, a DOM event fires inside the subtree, an `async` pipe emits, a **Signal** read in the template updates, or `markForCheck()` is called.\n- **Zoneless (`provideExperimentalZonelessChangeDetection`) + Signals**: Removes `Zone.js` (~35 KB) entirely; Angular schedules targeted re-renders strictly from Signal updates, template events, and `async` pipe notifications.\n\n**Why do we use it?**\nIn large enterprise dashboards, `Default` change detection wastes CPU cycles re-checking hundreds of unchanged components on every timer or hover event. Standardizing on `OnPush` + Signals cuts rendering latency dramatically and prepares the codebase for Zoneless Angular.\n\n**Interview answer**\n\"Default change detection relies on Zone.js monkey-patching async APIs and checking the entire tree on every event, which hurts large apps. I enforce `ChangeDetectionStrategy.OnPush` and Signals across all new Angular components so Angular only updates subtrees whose inputs or signals actually changed—paving a clean path to Zoneless Angular with smaller bundles and better INP.\""
+        },
+        {
+          "id": "03-frontend-architecture__angular-routing-functional-guards-interceptors-deferrable-views-defer",
+          "deckId": "03-frontend-architecture",
+          "order": 14,
+          "question": "Angular Routing, Functional Guards, Interceptors & Deferrable Views (@defer)",
+          "whatIsIt": "Modern Angular replaces class-based boilerplate with lightweight **functional APIs** powered by `inject()`:\n- **Lazy Routes (`loadComponent` / `loadChildren`)**: Split feature code into on-demand JS chunks.\n- **Functional Guards (`CanActivateFn`, `CanMatchFn`) & Resolvers**: Protect routes (Auth/RBAC) before loading or activating chunks.\n- **Functional HTTP Interceptors (`HttpInterceptorFn`)**: Centralize Bearer token attachment, `401` refresh/logout handling, correlation IDs, and error logging.\n- **Deferrable Views (`@defer (on viewport)`)**: Declaratively lazy-load heavy below-the-fold widgets (charts, editors) with built-in `@placeholder`, `@loading`, and `@error` states.",
+          "whyWeUseIt": "Keeping auth, telemetry, and lazy loading in functional guards, interceptors, and `@defer` blocks prevents duplicated logic across components and slashes initial JavaScript bundle size for fast LCP.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Modern Angular uses functional `CanActivateFn`/`CanMatchFn` guards, `HttpInterceptorFn` interceptors, and route-level `loadComponent` lazy loading to keep cross-cutting auth and telemetry out of feature components. Pairing lazy routes with `@defer (on viewport)` for heavy widgets keeps initial bundle size small and Core Web Vitals green.",
+          "rawMarkdown": "**What is it?**\nModern Angular replaces class-based boilerplate with lightweight **functional APIs** powered by `inject()`:\n- **Lazy Routes (`loadComponent` / `loadChildren`)**: Split feature code into on-demand JS chunks.\n- **Functional Guards (`CanActivateFn`, `CanMatchFn`) & Resolvers**: Protect routes (Auth/RBAC) before loading or activating chunks.\n- **Functional HTTP Interceptors (`HttpInterceptorFn`)**: Centralize Bearer token attachment, `401` refresh/logout handling, correlation IDs, and error logging.\n- **Deferrable Views (`@defer (on viewport)`)**: Declaratively lazy-load heavy below-the-fold widgets (charts, editors) with built-in `@placeholder`, `@loading`, and `@error` states.\n\n**Why do we use it?**\nKeeping auth, telemetry, and lazy loading in functional guards, interceptors, and `@defer` blocks prevents duplicated logic across components and slashes initial JavaScript bundle size for fast LCP.\n\n**Interview answer**\n\"Modern Angular uses functional `CanActivateFn`/`CanMatchFn` guards, `HttpInterceptorFn` interceptors, and route-level `loadComponent` lazy loading to keep cross-cutting auth and telemetry out of feature components. Pairing lazy routes with `@defer (on viewport)` for heavy widgets keeps initial bundle size small and Core Web Vitals green.\""
         }
       ]
     },
@@ -915,7 +948,7 @@
       "category": "Cloud & Delivery",
       "accent": "#0284C7",
       "description": "Cloud-native vs traditional, IaaS/PaaS/SaaS/FaaS, AWS/Azure/GCP core services, observability, CI/CD pipelines, Blue/Green/Canary releases, and Git.",
-      "cardCount": 9,
+      "cardCount": 12,
       "glossaryCount": 7,
       "glossary": [
         {
@@ -1046,6 +1079,39 @@
           "practiceMarkdown": "",
           "interviewAnswer": "`git merge` preserves exact branching chronology via a merge commit without rewriting SHAs, while `git rebase` replays commits onto a new base for a linear history—with the strict rule never to rebase shared public branches. On most teams, I recommend Interactive Rebase locally to clean up commits and Squash Merge on Pull Requests so every feature lands on `main` as one atomic, easily revertible commit.",
           "rawMarkdown": "**What is it?**\n- **`git merge`**: Three-way merge creating a 2-parent merge commit—preserves exact chronological branch history and never alters commit SHAs (safe on shared branches, non-linear log).\n- **`git rebase`**: Replays feature commits one-by-one onto the latest `main` tip—creates clean linear history with **new commit SHAs** (**Golden Rule**: never rebase public/shared branches!).\n- **Interactive Rebase (`git rebase -i HEAD~n`)**: Reorder, `reword`, `edit`, `drop`, or `squash` local commits before opening a PR.\n- **Squash Rebase / Squash Merge**: Collapses all noisy WIP commits of a feature branch into **one clean atomic commit** on `main` (trivial `git revert`).\n\n**Why do we use it?**\nStandardizing on `Squash Merge` (or linear rebase before PR) keeps `main` readable, bisectable (`git bisect`), and instantly revertible when a feature causes a production incident.\n\n**Interview answer**\n\"`git merge` preserves exact branching chronology via a merge commit without rewriting SHAs, while `git rebase` replays commits onto a new base for a linear history—with the strict rule never to rebase shared public branches. On most teams, I recommend Interactive Rebase locally to clean up commits and Squash Merge on Pull Requests so every feature lands on `main` as one atomic, easily revertible commit.\""
+        },
+        {
+          "id": "07-cloud-devops-cicd__multi-region-high-availability-disaster-recovery-rporto-active-active-vs-active-passive",
+          "deckId": "07-cloud-devops-cicd",
+          "order": 10,
+          "question": "Multi-Region High Availability, Disaster Recovery (RPO/RTO) & Active-Active vs. Active-Passive",
+          "whatIsIt": "**High Availability (HA)** keeps a system running through component or single-AZ failures; **Disaster Recovery (DR)** restores service after a catastrophic regional outage. DR is governed by two business metrics:\n- **RPO (Recovery Point Objective)**: Maximum acceptable data loss measured in time (e.g., `RPO = 5 min` → continuous replication or frequent WAL backups).\n- **RTO (Recovery Time Objective)**: Maximum acceptable downtime before service is restored (e.g., `RTO < 15 min`).\n\n#### DR Strategies Spectrum\n\n| Strategy | RPO | RTO | Cost | How It Works |\n| :--- | :--- | :--- | :--- | :--- |\n| **Backup & Restore** | Hours | Hours | Lowest | Scheduled snapshots to cross-region S3; spin up infra on disaster |\n| **Pilot Light** | Minutes | Tens of min | Low | Replicated DB stays live in DR region; app servers scale up on failover |\n| **Warm Standby** | Seconds–Min | Minutes | Medium | Scaled-down copy of full stack always running in DR region |\n| **Multi-Region Active-Active** | Near-zero | Near-zero | Highest | Both regions serve live traffic via GeoDNS/Route 53; complex DB conflict resolution |",
+          "whyWeUseIt": "Choosing Active-Active when the business only needs Warm Standby triples cloud bills and introduces multi-master data conflict bugs; conversely, relying on nightly backups when compliance demands `RPO < 5 min` fails audits. Leads match DR architecture directly to agreed RPO/RTO SLAs and run regular failover game days.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I design Disaster Recovery around two explicit business targets: RPO (maximum tolerable data loss) and RTO (maximum tolerable downtime). Rather than defaulting to expensive Active-Active multi-region setups, I map the SLA to the right tier—Backup & Restore, Pilot Light, Warm Standby, or Active-Active—and validate backups and failover runbooks regularly through chaos/DR drills.",
+          "rawMarkdown": "**What is it?**\n**High Availability (HA)** keeps a system running through component or single-AZ failures; **Disaster Recovery (DR)** restores service after a catastrophic regional outage. DR is governed by two business metrics:\n- **RPO (Recovery Point Objective)**: Maximum acceptable data loss measured in time (e.g., `RPO = 5 min` → continuous replication or frequent WAL backups).\n- **RTO (Recovery Time Objective)**: Maximum acceptable downtime before service is restored (e.g., `RTO < 15 min`).\n\n#### DR Strategies Spectrum\n\n| Strategy | RPO | RTO | Cost | How It Works |\n| :--- | :--- | :--- | :--- | :--- |\n| **Backup & Restore** | Hours | Hours | Lowest | Scheduled snapshots to cross-region S3; spin up infra on disaster |\n| **Pilot Light** | Minutes | Tens of min | Low | Replicated DB stays live in DR region; app servers scale up on failover |\n| **Warm Standby** | Seconds–Min | Minutes | Medium | Scaled-down copy of full stack always running in DR region |\n| **Multi-Region Active-Active** | Near-zero | Near-zero | Highest | Both regions serve live traffic via GeoDNS/Route 53; complex DB conflict resolution |\n\n**Why do we use it?**\nChoosing Active-Active when the business only needs Warm Standby triples cloud bills and introduces multi-master data conflict bugs; conversely, relying on nightly backups when compliance demands `RPO < 5 min` fails audits. Leads match DR architecture directly to agreed RPO/RTO SLAs and run regular failover game days.\n\n**Interview answer**\n\"I design Disaster Recovery around two explicit business targets: RPO (maximum tolerable data loss) and RTO (maximum tolerable downtime). Rather than defaulting to expensive Active-Active multi-region setups, I map the SLA to the right tier—Backup & Restore, Pilot Light, Warm Standby, or Active-Active—and validate backups and failover runbooks regularly through chaos/DR drills.\""
+        },
+        {
+          "id": "07-cloud-devops-cicd__cloud-cost-optimization-finops-right-sizing",
+          "deckId": "07-cloud-devops-cicd",
+          "order": 11,
+          "question": "Cloud Cost Optimization (FinOps) & Right-Sizing",
+          "whatIsIt": "**FinOps** is the engineering discipline of making cloud spend visible, predictable, and aligned with business value. Core levers include **Cost Allocation Tagging** (by team/env/service), **Right-Sizing** over-provisioned EC2/RDS instances, **Auto-Scaling & Scale-to-Zero** for dev/staging environments, **Commitment Discounts** (Savings Plans / Reserved Instances for steady baseline + Spot Instances for stateless batch jobs), and **Storage Tiering** (S3 Lifecycle rules moving old logs to Glacier).",
+          "whyWeUseIt": "Unmonitored cloud environments routinely waste 30–40% of spend on idle dev environments, unattached EBS volumes, excessive NAT Gateway cross-AZ egress, and over-sized databases. At Lead level, architectural decisions always include unit economics (cost per 1,000 requests or per tenant).",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Cloud architecture includes cost governance. I apply FinOps practices: enforce mandatory resource tags and budget alerts, auto-stop non-production environments off-hours, right-size compute from real CloudWatch/Prometheus utilization, use Savings Plans for steady baseline load, apply S3 lifecycle policies, and watch hidden egress costs like NAT Gateways and cross-AZ traffic.",
+          "rawMarkdown": "**What is it?**\n**FinOps** is the engineering discipline of making cloud spend visible, predictable, and aligned with business value. Core levers include **Cost Allocation Tagging** (by team/env/service), **Right-Sizing** over-provisioned EC2/RDS instances, **Auto-Scaling & Scale-to-Zero** for dev/staging environments, **Commitment Discounts** (Savings Plans / Reserved Instances for steady baseline + Spot Instances for stateless batch jobs), and **Storage Tiering** (S3 Lifecycle rules moving old logs to Glacier).\n\n**Why do we use it?**\nUnmonitored cloud environments routinely waste 30–40% of spend on idle dev environments, unattached EBS volumes, excessive NAT Gateway cross-AZ egress, and over-sized databases. At Lead level, architectural decisions always include unit economics (cost per 1,000 requests or per tenant).\n\n**Interview answer**\n\"Cloud architecture includes cost governance. I apply FinOps practices: enforce mandatory resource tags and budget alerts, auto-stop non-production environments off-hours, right-size compute from real CloudWatch/Prometheus utilization, use Savings Plans for steady baseline load, apply S3 lifecycle policies, and watch hidden egress costs like NAT Gateways and cross-AZ traffic.\""
+        },
+        {
+          "id": "07-cloud-devops-cicd__cloud-security-posture-zero-trust-least-privilege-iam-kms-waf",
+          "deckId": "07-cloud-devops-cicd",
+          "order": 12,
+          "question": "Cloud Security Posture (Zero Trust, Least-Privilege IAM, KMS & WAF)",
+          "whatIsIt": "Cloud security follows **Defense in Depth** and **Zero Trust** (\"never trust, always verify—even inside the VPC\"):\n- **Least-Privilege IAM**: Short-lived IAM Roles (OIDC/IRSA) with minimal scoped actions—zero long-lived static access keys in code or CI.\n- **Encryption with KMS**: Envelope encryption at rest (S3, RDS, EBS) using AWS KMS / Cloud KMS with automatic key rotation, plus TLS 1.3 in transit.\n- **Edge Protection (WAF + Shield / Cloud Armor)**: Blocks SQLi, XSS, bot floods, and L7 DDoS before traffic ever reaches compute.\n- **Secrets Management**: Store DB passwords and API keys in AWS Secrets Manager / Parameter Store / GCP Secret Manager—never in `.env` committed to Git.",
+          "whyWeUseIt": "Most cloud breaches stem from misconfigured S3 buckets, overly permissive `AdministratorAccess` IAM roles, or leaked static keys in repositories—not exotic zero-days.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I secure cloud workloads with Zero Trust and Least Privilege: replace static IAM keys with short-lived OIDC/IAM roles, keep databases and app nodes in private subnets behind an ALB and WAF, encrypt data at rest with KMS and in transit with TLS 1.3, centralize secrets in Secrets Manager, and enforce automated IaC security scanning in CI.",
+          "rawMarkdown": "**What is it?**\nCloud security follows **Defense in Depth** and **Zero Trust** (\"never trust, always verify—even inside the VPC\"):\n- **Least-Privilege IAM**: Short-lived IAM Roles (OIDC/IRSA) with minimal scoped actions—zero long-lived static access keys in code or CI.\n- **Encryption with KMS**: Envelope encryption at rest (S3, RDS, EBS) using AWS KMS / Cloud KMS with automatic key rotation, plus TLS 1.3 in transit.\n- **Edge Protection (WAF + Shield / Cloud Armor)**: Blocks SQLi, XSS, bot floods, and L7 DDoS before traffic ever reaches compute.\n- **Secrets Management**: Store DB passwords and API keys in AWS Secrets Manager / Parameter Store / GCP Secret Manager—never in `.env` committed to Git.\n\n**Why do we use it?**\nMost cloud breaches stem from misconfigured S3 buckets, overly permissive `AdministratorAccess` IAM roles, or leaked static keys in repositories—not exotic zero-days.\n\n**Interview answer**\n\"I secure cloud workloads with Zero Trust and Least Privilege: replace static IAM keys with short-lived OIDC/IAM roles, keep databases and app nodes in private subnets behind an ALB and WAF, encrypt data at rest with KMS and in transit with TLS 1.3, centralize secrets in Secrets Manager, and enforce automated IaC security scanning in CI.\""
         }
       ]
     },
@@ -1519,6 +1585,293 @@
           "practiceMarkdown": "",
           "interviewAnswer": "Because LLMs are non-deterministic, we gate prompt and model changes behind automated Evals using golden datasets that test accuracy, JSON schema compliance, and prompt-injection resistance. In production, we govern cost and latency via model routing (small fast models for simple tasks), Redis caching, response streaming, strict token caps, and per-user rate limits.",
           "rawMarkdown": "**What is it?**\nBecause LLM outputs are probabilistic, exact-match unit tests are insufficient. Teams run **Automated Evals**—golden datasets of real inputs, edge cases, and prompt-injection tests asserting accuracy rubrics, JSON schema validity, and latency before any prompt or model change ships.\n**Production Cost & Latency Controls**:\n- **Model Routing**: Fast, cheap models (Flash / 8B) for classification/extraction; frontier reasoning models only for complex tasks.\n- **Caching**: Cache deterministic/semantic responses in Redis.\n- **Streaming + Token Budgets**: Stream tokens for low Time-to-First-Token (TTFT), trim chat history, cap `max_tokens`, and enforce per-user rate limits (`@nestjs/throttler`).\n\n**Why do we use it?**\nWithout Evals, a 1-sentence prompt tweak can silently break 20% of production cases; without model routing and rate limits, viral usage can blow through monthly LLM budgets overnight.\n\n**Interview answer**\n\"Because LLMs are non-deterministic, we gate prompt and model changes behind automated Evals using golden datasets that test accuracy, JSON schema compliance, and prompt-injection resistance. In production, we govern cost and latency via model routing (small fast models for simple tasks), Redis caching, response streaming, strict token caps, and per-user rate limits.\""
+        }
+      ]
+    },
+    {
+      "id": "11-databases-sql-nosql",
+      "order": 11,
+      "title": "Databases: SQL & NoSQL",
+      "category": "Data Architecture",
+      "accent": "#059669",
+      "description": "SQL vs NoSQL & polyglot persistence, ACID & isolation levels, B-Tree/GIN indexing & EXPLAIN ANALYZE, normalization & zero-downtime migrations, NoSQL models, CAP/PACELC, scaling, and N+1/caching.",
+      "cardCount": 8,
+      "glossaryCount": 9,
+      "glossary": [
+        {
+          "term": "ACID",
+          "definition": "Atomicity, Consistency, Isolation, Durability—the four guarantees of reliable relational transactions."
+        },
+        {
+          "term": "BASE",
+          "definition": "Basically Available, Soft state, Eventual consistency—the trade-off model favored by many horizontally scaled NoSQL stores."
+        },
+        {
+          "term": "B-Tree Index",
+          "definition": "Balanced tree index structure supporting fast equality (`=`), range (`>`, `<`, `BETWEEN`), and sorted (`ORDER BY`) lookups in `O(log N)`."
+        },
+        {
+          "term": "Covering Index",
+          "definition": "An index containing all columns needed by a query so the database answers directly from the index without reading table heap pages (Index-Only Scan)."
+        },
+        {
+          "term": "MVCC (Multi-Version Concurrency Control)",
+          "definition": "Stores multiple row snapshots so readers never block writers and writers never block readers (used by PostgreSQL)."
+        },
+        {
+          "term": "Sharding",
+          "definition": "Horizontal partitioning of rows across multiple independent database nodes using a shard key."
+        },
+        {
+          "term": "Read Replica",
+          "definition": "Asynchronous read-only copy of a primary database used to offload read-heavy traffic and analytics."
+        },
+        {
+          "term": "Polyglot Persistence",
+          "definition": "Using different database engines for different bounded contexts within one system (e.g., PostgreSQL for billing, Redis for sessions, Elasticsearch for search)."
+        },
+        {
+          "term": "N+1 Query Problem",
+          "definition": "Executing 1 query to fetch `N` parent rows followed by `N` separate queries to fetch each parent's child records."
+        }
+      ],
+      "cards": [
+        {
+          "id": "11-databases-sql-nosql__sql-vs-nosql-choosing-the-right-database-polyglot-persistence",
+          "deckId": "11-databases-sql-nosql",
+          "order": 1,
+          "question": "SQL vs. NoSQL (Choosing the Right Database & Polyglot Persistence)",
+          "whatIsIt": "**Relational (SQL) databases** (PostgreSQL, MySQL, SQL Server) store structured data in normalized tables with strict schemas, foreign keys, `JOIN`s, and full ACID transactions. **NoSQL databases** (MongoDB, DynamoDB, Redis, Cassandra, Neo4j) trade rigid schemas and cross-table joins for flexible data models, horizontal sharding, and predictable low-latency access at massive scale.",
+          "whyWeUseIt": "Choosing a database by hype leads to painful migrations. As a Lead, you default to **PostgreSQL** for structured business domains with complex relationships and transactional integrity (orders, billing, RBAC), and adopt **NoSQL** selectively (Polyglot Persistence) when specific access patterns demand it—such as ultra-low-latency caching (Redis), flexible catalogs/profiles (MongoDB/Firestore), or high-write telemetry/time-series (Cassandra/DynamoDB).",
+          "practiceMarkdown": "#### Comparison: SQL vs. NoSQL\n\n| Dimension | SQL (PostgreSQL / MySQL) | NoSQL (MongoDB / DynamoDB / Cassandra) |\n| :--- | :--- | :--- |\n| **Schema** | Strict schema-on-write | Flexible / schema-on-read |\n| **Transactions** | Strong multi-row ACID | Single-document atomic; limited/costly multi-doc |\n| **Queries** | Ad-hoc SQL, complex `JOIN`s, aggregations | Pre-designed around known access patterns |\n| **Scaling** | Vertical + Read Replicas + Partitioning | Native horizontal sharding across nodes |\n| **Best Fit** | Finance, ERP, SaaS core, relational integrity | Caching, IoT writes, catalogs, real-time feeds |",
+          "interviewAnswer": "I default to a relational database like PostgreSQL when data is structured, relationships matter, and ACID integrity is non-negotiable—such as orders, payments, or permissions. I introduce NoSQL via polyglot persistence only when a specific workload justifies it, like Redis for caching, MongoDB or DynamoDB for flexible high-throughput document access, or Cassandra for massive write-heavy telemetry.",
+          "rawMarkdown": "**What is it?**\n**Relational (SQL) databases** (PostgreSQL, MySQL, SQL Server) store structured data in normalized tables with strict schemas, foreign keys, `JOIN`s, and full ACID transactions. **NoSQL databases** (MongoDB, DynamoDB, Redis, Cassandra, Neo4j) trade rigid schemas and cross-table joins for flexible data models, horizontal sharding, and predictable low-latency access at massive scale.\n\n**Why do we use it?**\nChoosing a database by hype leads to painful migrations. As a Lead, you default to **PostgreSQL** for structured business domains with complex relationships and transactional integrity (orders, billing, RBAC), and adopt **NoSQL** selectively (Polyglot Persistence) when specific access patterns demand it—such as ultra-low-latency caching (Redis), flexible catalogs/profiles (MongoDB/Firestore), or high-write telemetry/time-series (Cassandra/DynamoDB).\n\n#### Comparison: SQL vs. NoSQL\n\n| Dimension | SQL (PostgreSQL / MySQL) | NoSQL (MongoDB / DynamoDB / Cassandra) |\n| :--- | :--- | :--- |\n| **Schema** | Strict schema-on-write | Flexible / schema-on-read |\n| **Transactions** | Strong multi-row ACID | Single-document atomic; limited/costly multi-doc |\n| **Queries** | Ad-hoc SQL, complex `JOIN`s, aggregations | Pre-designed around known access patterns |\n| **Scaling** | Vertical + Read Replicas + Partitioning | Native horizontal sharding across nodes |\n| **Best Fit** | Finance, ERP, SaaS core, relational integrity | Caching, IoT writes, catalogs, real-time feeds |\n\n**Interview answer**\n\"I default to a relational database like PostgreSQL when data is structured, relationships matter, and ACID integrity is non-negotiable—such as orders, payments, or permissions. I introduce NoSQL via polyglot persistence only when a specific workload justifies it, like Redis for caching, MongoDB or DynamoDB for flexible high-throughput document access, or Cassandra for massive write-heavy telemetry.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__acid-transactions-isolation-levels-concurrency-anomalies",
+          "deckId": "11-databases-sql-nosql",
+          "order": 2,
+          "question": "ACID Transactions, Isolation Levels & Concurrency Anomalies",
+          "whatIsIt": "**ACID** guarantees that a transaction executes **Atomically** (all or nothing), preserves **Consistency** (constraints hold), runs in **Isolation** from concurrent transactions, and persists **Durably** once committed. SQL defines four **Isolation Levels** that trade concurrency throughput against three classic anomalies: **Dirty Reads** (reading uncommitted data), **Non-Repeatable Reads** (re-reading a row returns a different value), and **Phantom Reads** (re-running a range query returns newly inserted rows).",
+          "whyWeUseIt": "Default isolation (`Read Committed` in PostgreSQL) prevents dirty reads but still allows race conditions like double-spending a wallet balance if you read-then-update without locking (`SELECT ... FOR UPDATE`), optimistic locking (`version` column), or `Serializable` isolation.",
+          "practiceMarkdown": "#### Isolation Levels Matrix\n\n| Isolation Level | Dirty Read | Non-Repeatable Read | Phantom Read | Performance Cost |\n| :--- | :---: | :---: | :---: | :--- |\n| **Read Uncommitted** | Possible | Possible | Possible | Lowest (rarely used) |\n| **Read Committed** *(PG default)* | Prevented | Possible | Possible | Low |\n| **Repeatable Read** *(MySQL default)* | Prevented | Prevented | Possible* | Medium |\n| **Serializable** | Prevented | Prevented | Prevented | Highest (retries needed) |",
+          "interviewAnswer": "ACID transactions protect data integrity, while isolation levels balance concurrency against anomalies like dirty, non-repeatable, and phantom reads. Most production apps run on Read Committed or Repeatable Read with MVCC, and for critical invariants like inventory or wallet balances I explicitly use row locks (`SELECT FOR UPDATE`), optimistic concurrency (`version` checks), or atomic conditional updates.",
+          "rawMarkdown": "**What is it?**\n**ACID** guarantees that a transaction executes **Atomically** (all or nothing), preserves **Consistency** (constraints hold), runs in **Isolation** from concurrent transactions, and persists **Durably** once committed. SQL defines four **Isolation Levels** that trade concurrency throughput against three classic anomalies: **Dirty Reads** (reading uncommitted data), **Non-Repeatable Reads** (re-reading a row returns a different value), and **Phantom Reads** (re-running a range query returns newly inserted rows).\n\n**Why do we use it?**\nDefault isolation (`Read Committed` in PostgreSQL) prevents dirty reads but still allows race conditions like double-spending a wallet balance if you read-then-update without locking (`SELECT ... FOR UPDATE`), optimistic locking (`version` column), or `Serializable` isolation.\n\n#### Isolation Levels Matrix\n\n| Isolation Level | Dirty Read | Non-Repeatable Read | Phantom Read | Performance Cost |\n| :--- | :---: | :---: | :---: | :--- |\n| **Read Uncommitted** | Possible | Possible | Possible | Lowest (rarely used) |\n| **Read Committed** *(PG default)* | Prevented | Possible | Possible | Low |\n| **Repeatable Read** *(MySQL default)* | Prevented | Prevented | Possible* | Medium |\n| **Serializable** | Prevented | Prevented | Prevented | Highest (retries needed) |\n\n**Interview answer**\n\"ACID transactions protect data integrity, while isolation levels balance concurrency against anomalies like dirty, non-repeatable, and phantom reads. Most production apps run on Read Committed or Repeatable Read with MVCC, and for critical invariants like inventory or wallet balances I explicitly use row locks (`SELECT FOR UPDATE`), optimistic concurrency (`version` checks), or atomic conditional updates.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__database-indexing-b-tree-hash-composite-gin-query-plans-explain-analyze",
+          "deckId": "11-databases-sql-nosql",
+          "order": 3,
+          "question": "Database Indexing (B-Tree, Hash, Composite, GIN) & Query Plans (EXPLAIN ANALYZE)",
+          "whatIsIt": "A **Database Index** is an auxiliary data structure (most commonly a **B-Tree**) that lets the engine locate rows in `O(log N)` instead of scanning the entire table (`Seq Scan`). Specialized indexes include **Hash** (exact equality), **Composite** (multi-column, governed by the **leftmost prefix rule**), **Partial** (indexing only active rows), and **GIN** (inverted index for JSONB and full-text search). **`EXPLAIN ANALYZE`** executes a query and reveals the actual planner steps, row estimates, index usage, and timing.",
+          "whyWeUseIt": "Missing or poorly ordered indexes are the #1 cause of production database CPU spikes. However, every index slows down `INSERT`/`UPDATE`/`DELETE` and consumes disk/RAM—so Leads index deliberately based on `pg_stat_statements` and `EXPLAIN ANALYZE` rather than indexing every column blindly.",
+          "practiceMarkdown": "**How it looks in practice**\n```sql\n-- Composite index follows leftmost prefix: helps (tenant_id) and (tenant_id, created_at)\nCREATE INDEX CONCURRENTLY idx_orders_tenant_created\n  ON orders (tenant_id, created_at DESC)\n  WHERE status = 'ACTIVE';\n\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT id, total FROM orders\nWHERE tenant_id = 't-42' AND status = 'ACTIVE'\nORDER BY created_at DESC LIMIT 20;\n```",
+          "interviewAnswer": "Indexes turn `O(N)` full table scans into `O(log N)` lookups using B-Tree, composite, partial, or GIN structures, at the cost of extra write overhead and storage. Before adding an index, I inspect slow queries with `EXPLAIN ANALYZE` and `pg_stat_statements`, respect the leftmost prefix rule on composite indexes, and always build indexes `CONCURRENTLY` in production so writes are not blocked.",
+          "rawMarkdown": "**What is it?**\nA **Database Index** is an auxiliary data structure (most commonly a **B-Tree**) that lets the engine locate rows in `O(log N)` instead of scanning the entire table (`Seq Scan`). Specialized indexes include **Hash** (exact equality), **Composite** (multi-column, governed by the **leftmost prefix rule**), **Partial** (indexing only active rows), and **GIN** (inverted index for JSONB and full-text search). **`EXPLAIN ANALYZE`** executes a query and reveals the actual planner steps, row estimates, index usage, and timing.\n\n**Why do we use it?**\nMissing or poorly ordered indexes are the #1 cause of production database CPU spikes. However, every index slows down `INSERT`/`UPDATE`/`DELETE` and consumes disk/RAM—so Leads index deliberately based on `pg_stat_statements` and `EXPLAIN ANALYZE` rather than indexing every column blindly.\n\n**How it looks in practice**\n```sql\n-- Composite index follows leftmost prefix: helps (tenant_id) and (tenant_id, created_at)\nCREATE INDEX CONCURRENTLY idx_orders_tenant_created\n  ON orders (tenant_id, created_at DESC)\n  WHERE status = 'ACTIVE';\n\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT id, total FROM orders\nWHERE tenant_id = 't-42' AND status = 'ACTIVE'\nORDER BY created_at DESC LIMIT 20;\n```\n\n**Interview answer**\n\"Indexes turn `O(N)` full table scans into `O(log N)` lookups using B-Tree, composite, partial, or GIN structures, at the cost of extra write overhead and storage. Before adding an index, I inspect slow queries with `EXPLAIN ANALYZE` and `pg_stat_statements`, respect the leftmost prefix rule on composite indexes, and always build indexes `CONCURRENTLY` in production so writes are not blocked.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__normalization-1nf3nf-vs-denormalization-zero-downtime-migrations",
+          "deckId": "11-databases-sql-nosql",
+          "order": 4,
+          "question": "Normalization (1NF–3NF) vs. Denormalization & Zero-Downtime Migrations",
+          "whatIsIt": "**Normalization** removes redundant data and update anomalies by organizing tables into **1NF** (atomic cells, no repeating groups), **2NF** (no partial dependency on a composite key), and **3NF** (no transitive dependency on non-key columns). **Denormalization** intentionally duplicates selected fields or precomputed aggregates (e.g., `order_total` or `author_name`) to eliminate expensive `JOIN`s on hot read paths. **Zero-Downtime Migrations** use the **Expand-and-Contract** pattern so old and new application code work safely during rolling deployments.",
+          "whyWeUseIt": "Normalized schemas keep writes clean and bug-free; selective denormalization unlocks read performance where profiling proves joins are a bottleneck. And destructive migrations (like `ALTER TABLE ... RENAME COLUMN` or `DROP COLUMN` in one step) immediately crash running pods during deployment.",
+          "practiceMarkdown": "**How it looks in practice**\n```text\nExpand-and-Contract Zero-Downtime Column Rename:\n1. EXPAND:   Add `full_name` (nullable), dual-write `name` + `full_name`, backfill old rows\n2. SWITCH:   Deploy app reading `full_name`, stop writing `name`\n3. CONTRACT: Drop `name` column in a later cleanup migration\n```",
+          "interviewAnswer": "I design core relational schemas to 3NF to prevent update anomalies, then denormalize selectively only when profiling proves a read path needs it. For production schema changes, I enforce Expand-and-Contract migrations so backward-compatible schema additions deploy first, code switches over safely, and old columns are dropped only after zero running instances depend on them.",
+          "rawMarkdown": "**What is it?**\n**Normalization** removes redundant data and update anomalies by organizing tables into **1NF** (atomic cells, no repeating groups), **2NF** (no partial dependency on a composite key), and **3NF** (no transitive dependency on non-key columns). **Denormalization** intentionally duplicates selected fields or precomputed aggregates (e.g., `order_total` or `author_name`) to eliminate expensive `JOIN`s on hot read paths. **Zero-Downtime Migrations** use the **Expand-and-Contract** pattern so old and new application code work safely during rolling deployments.\n\n**Why do we use it?**\nNormalized schemas keep writes clean and bug-free; selective denormalization unlocks read performance where profiling proves joins are a bottleneck. And destructive migrations (like `ALTER TABLE ... RENAME COLUMN` or `DROP COLUMN` in one step) immediately crash running pods during deployment.\n\n**How it looks in practice**\n```text\nExpand-and-Contract Zero-Downtime Column Rename:\n1. EXPAND:   Add `full_name` (nullable), dual-write `name` + `full_name`, backfill old rows\n2. SWITCH:   Deploy app reading `full_name`, stop writing `name`\n3. CONTRACT: Drop `name` column in a later cleanup migration\n```\n\n**Interview answer**\n\"I design core relational schemas to 3NF to prevent update anomalies, then denormalize selectively only when profiling proves a read path needs it. For production schema changes, I enforce Expand-and-Contract migrations so backward-compatible schema additions deploy first, code switches over safely, and old columns are dropped only after zero running instances depend on them.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__nosql-data-models-document-key-value-wide-column-graph-access-pattern-design",
+          "deckId": "11-databases-sql-nosql",
+          "order": 5,
+          "question": "NoSQL Data Models (Document, Key-Value, Wide-Column, Graph) & Access-Pattern Design",
+          "whatIsIt": "NoSQL is not one technology—it is four distinct data models optimized for different access patterns:\n- **Document** (MongoDB, Cloud Firestore): Nested JSON/BSON documents ideal for aggregates read/written as one unit.\n- **Key-Value** (Redis, DynamoDB): `O(1)` lookup by primary key for sessions, caches, rate limits, and high-throughput state.\n- **Wide-Column** (Cassandra, Bigtable): Partitioned column families optimized for massive append-heavy time-series and telemetry writes.\n- **Graph** (Neo4j, Amazon Neptune): Nodes and edges with native traversal for fraud rings, permissions hierarchies, and recommendation engines.",
+          "whyWeUseIt": "Unlike SQL (where you model entities first and write queries later), NoSQL requires **access-pattern-first modeling**: you design partition keys, sort keys, and embedded vs. referenced documents around the exact queries your application executes.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "NoSQL spans four families—Document, Key-Value, Wide-Column, and Graph—each built for specific query shapes. Unlike relational design, I model NoSQL schemas around known access patterns first, choosing partition keys carefully to avoid hot partitions and embedding data that is read together while referencing unbounded collections.",
+          "rawMarkdown": "**What is it?**\nNoSQL is not one technology—it is four distinct data models optimized for different access patterns:\n- **Document** (MongoDB, Cloud Firestore): Nested JSON/BSON documents ideal for aggregates read/written as one unit.\n- **Key-Value** (Redis, DynamoDB): `O(1)` lookup by primary key for sessions, caches, rate limits, and high-throughput state.\n- **Wide-Column** (Cassandra, Bigtable): Partitioned column families optimized for massive append-heavy time-series and telemetry writes.\n- **Graph** (Neo4j, Amazon Neptune): Nodes and edges with native traversal for fraud rings, permissions hierarchies, and recommendation engines.\n\n**Why do we use it?**\nUnlike SQL (where you model entities first and write queries later), NoSQL requires **access-pattern-first modeling**: you design partition keys, sort keys, and embedded vs. referenced documents around the exact queries your application executes.\n\n**Interview answer**\n\"NoSQL spans four families—Document, Key-Value, Wide-Column, and Graph—each built for specific query shapes. Unlike relational design, I model NoSQL schemas around known access patterns first, choosing partition keys carefully to avoid hot partitions and embedding data that is read together while referencing unbounded collections.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__cap-theorem-pacelc-base-eventual-vs-strong-consistency",
+          "deckId": "11-databases-sql-nosql",
+          "order": 6,
+          "question": "CAP Theorem, PACELC & BASE (Eventual vs. Strong Consistency)",
+          "whatIsIt": "The **CAP Theorem** states that in a distributed data store, when a **Network Partition (`P`)** occurs, the system must choose between **Consistency (`C`)** (every read sees the latest write or errors) and **Availability (`A`)** (every non-failing node returns a response, possibly slightly stale). **PACELC** extends CAP by adding that even **Else (`E`)** when there is no partition, systems still trade off **Latency (`L`)** vs. **Consistency (`C`)** (synchronous replication is consistent but slower; async is faster but eventually consistent).",
+          "whyWeUseIt": "Network partitions are inevitable in distributed cloud environments, so you cannot pick \"CA\" in a multi-node cluster—you choose **CP** for financial ledgers/inventory locks and **AP/BASE** for social feeds, catalogs, and analytics where staying online beats millisecond freshness.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Because network partitions are unavoidable in distributed systems, CAP forces a choice between CP (strong consistency, rejecting writes/reads during splits—right for payments and locks) and AP (high availability with eventual consistency—right for feeds and catalogs). PACELC goes further: even during normal operation, synchronous replication trades higher latency for stronger consistency.",
+          "rawMarkdown": "**What is it?**\nThe **CAP Theorem** states that in a distributed data store, when a **Network Partition (`P`)** occurs, the system must choose between **Consistency (`C`)** (every read sees the latest write or errors) and **Availability (`A`)** (every non-failing node returns a response, possibly slightly stale). **PACELC** extends CAP by adding that even **Else (`E`)** when there is no partition, systems still trade off **Latency (`L`)** vs. **Consistency (`C`)** (synchronous replication is consistent but slower; async is faster but eventually consistent).\n\n**Why do we use it?**\nNetwork partitions are inevitable in distributed cloud environments, so you cannot pick \"CA\" in a multi-node cluster—you choose **CP** for financial ledgers/inventory locks and **AP/BASE** for social feeds, catalogs, and analytics where staying online beats millisecond freshness.\n\n**Interview answer**\n\"Because network partitions are unavoidable in distributed systems, CAP forces a choice between CP (strong consistency, rejecting writes/reads during splits—right for payments and locks) and AP (high availability with eventual consistency—right for feeds and catalogs). PACELC goes further: even during normal operation, synchronous replication trades higher latency for stronger consistency.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__scaling-databases-connection-pooling-read-replicas-partitioning-sharding",
+          "deckId": "11-databases-sql-nosql",
+          "order": 7,
+          "question": "Scaling Databases (Connection Pooling, Read Replicas, Partitioning & Sharding)",
+          "whatIsIt": "Database scaling follows a disciplined progression from cheapest to most complex:\n1. **Query & Index Optimization** (`EXPLAIN ANALYZE`, eliminating N+1).\n2. **Connection Pooling** (PgBouncer, RDS Proxy) so thousands of app/serverless connections don't exhaust DB RAM.\n3. **Caching** (Redis) for hot reads.\n4. **Vertical Scaling & Read Replicas** (offload read queries; handle replication lag for read-your-own-writes).\n5. **Table Partitioning** (splitting large tables by date/tenant inside one DB).\n6. **Horizontal Sharding** (distributing rows across multiple DB clusters by shard key).",
+          "whyWeUseIt": "Jumping straight to sharding breaks cross-shard `JOIN`s, complicates distributed transactions, and makes resharding painful. Exhausting indexing, pooling, caching, and read replicas first solves 95% of real-world bottlenecks at a fraction of the operational cost.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I scale databases incrementally before ever touching sharding: optimize queries and indexes first, add PgBouncer connection pooling and Redis caching, then offload reads to Read Replicas while routing write-after-read flows to the primary to avoid replication lag. Only when a single primary hits write or storage limits do I introduce table partitioning or horizontal sharding with a high-cardinality shard key.",
+          "rawMarkdown": "**What is it?**\nDatabase scaling follows a disciplined progression from cheapest to most complex:\n1. **Query & Index Optimization** (`EXPLAIN ANALYZE`, eliminating N+1).\n2. **Connection Pooling** (PgBouncer, RDS Proxy) so thousands of app/serverless connections don't exhaust DB RAM.\n3. **Caching** (Redis) for hot reads.\n4. **Vertical Scaling & Read Replicas** (offload read queries; handle replication lag for read-your-own-writes).\n5. **Table Partitioning** (splitting large tables by date/tenant inside one DB).\n6. **Horizontal Sharding** (distributing rows across multiple DB clusters by shard key).\n\n**Why do we use it?**\nJumping straight to sharding breaks cross-shard `JOIN`s, complicates distributed transactions, and makes resharding painful. Exhausting indexing, pooling, caching, and read replicas first solves 95% of real-world bottlenecks at a fraction of the operational cost.\n\n**Interview answer**\n\"I scale databases incrementally before ever touching sharding: optimize queries and indexes first, add PgBouncer connection pooling and Redis caching, then offload reads to Read Replicas while routing write-after-read flows to the primary to avoid replication lag. Only when a single primary hits write or storage limits do I introduce table partitioning or horizontal sharding with a high-cardinality shard key.\""
+        },
+        {
+          "id": "11-databases-sql-nosql__n1-query-problem-caching-strategies-cache-invalidation",
+          "deckId": "11-databases-sql-nosql",
+          "order": 8,
+          "question": "N+1 Query Problem, Caching Strategies & Cache Invalidation",
+          "whatIsIt": "The **N+1 Query Problem** happens when an ORM fetches `N` parent records in 1 query and then lazily triggers `N` additional queries in a loop to load each child relation—fixed via eager `JOIN`s, batching (`WHERE id IN (...)`), or GraphQL **DataLoader**. **Caching Strategies** sit in front of the DB:\n- **Cache-Aside (Lazy Loading)**: App checks Redis; on miss, reads DB and populates cache with TTL.\n- **Write-Through**: App writes to cache and DB synchronously (fresh cache, higher write latency).\n- **Write-Behind (Write-Back)**: App writes to cache and flushes asynchronously to DB (fastest writes, risk of data loss on crash).",
+          "whyWeUseIt": "Unchecked N+1 queries turn a single page load into 200 database round-trips, while poor caching causes stale data or **cache stampedes** (thundering herd when a hot key expires simultaneously—mitigated with TTL jitter, mutex locks, or background refresh).",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I eliminate N+1 queries using eager loading, `IN`-clause batching, or DataLoader, and inspect ORM SQL logs during PR reviews. For caching, I default to Cache-Aside in Redis with explicit TTLs plus jitter to prevent stampedes, and pair TTLs with event-driven key invalidation whenever data mutates.",
+          "rawMarkdown": "**What is it?**\nThe **N+1 Query Problem** happens when an ORM fetches `N` parent records in 1 query and then lazily triggers `N` additional queries in a loop to load each child relation—fixed via eager `JOIN`s, batching (`WHERE id IN (...)`), or GraphQL **DataLoader**. **Caching Strategies** sit in front of the DB:\n- **Cache-Aside (Lazy Loading)**: App checks Redis; on miss, reads DB and populates cache with TTL.\n- **Write-Through**: App writes to cache and DB synchronously (fresh cache, higher write latency).\n- **Write-Behind (Write-Back)**: App writes to cache and flushes asynchronously to DB (fastest writes, risk of data loss on crash).\n\n**Why do we use it?**\nUnchecked N+1 queries turn a single page load into 200 database round-trips, while poor caching causes stale data or **cache stampedes** (thundering herd when a hot key expires simultaneously—mitigated with TTL jitter, mutex locks, or background refresh).\n\n**Interview answer**\n\"I eliminate N+1 queries using eager loading, `IN`-clause batching, or DataLoader, and inspect ORM SQL logs during PR reviews. For caching, I default to Cache-Aside in Redis with explicit TTLs plus jitter to prevent stampedes, and pair TTLs with event-driven key invalidation whenever data mutates.\""
+        }
+      ]
+    },
+    {
+      "id": "12-javascript-typescript",
+      "order": 12,
+      "title": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language",
+      "accent": "#2563EB",
+      "description": "Execution context, hoisting/TDZ, closures & memory leaks, Event Loop (Micro/Macrotasks), Promise combinators, this/prototypes, Map/Set/WeakMap, TS narrowing/generics/satisfies, and runtime validation.",
+      "cardCount": 9,
+      "glossaryCount": 9,
+      "glossary": [
+        {
+          "term": "Lexical Scope",
+          "definition": "Variable accessibility is determined by where code is written in the source file, not where a function is invoked."
+        },
+        {
+          "term": "Closure",
+          "definition": "A function bundled with a live reference to its outer lexical environment, retaining access to outer variables after the outer function returns."
+        },
+        {
+          "term": "TDZ (Temporal Dead Zone)",
+          "definition": "The period between entering a block scope and executing a `let`/`const` declaration, during which accessing the variable throws a `ReferenceError`."
+        },
+        {
+          "term": "Microtask Queue",
+          "definition": "High-priority async queue (`Promise.then`, `queueMicrotask`, `MutationObserver`) drained completely after each synchronous Call Stack turn before rendering or the next Macrotask."
+        },
+        {
+          "term": "Macrotask (Task) Queue",
+          "definition": "Lower-priority queue (`setTimeout`, `setInterval`, DOM/network I/O events) processed one task per Event Loop tick."
+        },
+        {
+          "term": "Prototype Chain",
+          "definition": "JavaScript's delegation mechanism where missing property lookups traverse `[[Prototype]]` links up to `Object.prototype` and `null`."
+        },
+        {
+          "term": "Type Erasure",
+          "definition": "TypeScript types exist only at compile time and are completely stripped from the emitted JavaScript runtime bundle."
+        },
+        {
+          "term": "Discriminated Union",
+          "definition": "A union of object types sharing a common literal tag field (e.g., `status: 'loading' | 'success' | 'error'`) enabling exhaustive narrowing."
+        },
+        {
+          "term": "`satisfies` Operator",
+          "definition": "Validates that a value conforms to a type without widening its inferred literal keys/values."
+        }
+      ],
+      "cards": [
+        {
+          "id": "12-javascript-typescript__execution-context-scope-chain-hoisting-temporal-dead-zone-tdz",
+          "deckId": "12-javascript-typescript",
+          "order": 1,
+          "question": "Execution Context, Scope Chain, Hoisting & Temporal Dead Zone (TDZ)",
+          "whatIsIt": "When JavaScript runs code, it creates an **Execution Context** in two phases: **Creation** (registers declarations in memory) and **Execution** (runs statements line by line). During creation, function declarations are hoisted with their body, `var` is function-scoped and hoisted initialized to `undefined`, whereas `let` and `const` are block-scoped and hoisted **uninitialized** inside the **Temporal Dead Zone (TDZ)** until their declaration line executes.",
+          "whyWeUseIt": "Understanding hoisting and block scoping eliminates classic `var` loop bugs, unintended global leaks, and subtle `undefined` errors. As a Lead, you enforce `const` by default, `let` only for reassignment, and ban `var` via ESLint (`no-var`).",
+          "practiceMarkdown": "",
+          "interviewAnswer": "JavaScript executes code inside lexical execution contexts. Function declarations and `var` are hoisted—with `var` initialized to `undefined` and function-scoped—while `let` and `const` are block-scoped and stay in the Temporal Dead Zone until evaluated, throwing a `ReferenceError` if accessed early. On Lead projects I enforce `const` by default and forbid `var` through lint rules.",
+          "rawMarkdown": "**What is it?**\nWhen JavaScript runs code, it creates an **Execution Context** in two phases: **Creation** (registers declarations in memory) and **Execution** (runs statements line by line). During creation, function declarations are hoisted with their body, `var` is function-scoped and hoisted initialized to `undefined`, whereas `let` and `const` are block-scoped and hoisted **uninitialized** inside the **Temporal Dead Zone (TDZ)** until their declaration line executes.\n\n**Why do we use it?**\nUnderstanding hoisting and block scoping eliminates classic `var` loop bugs, unintended global leaks, and subtle `undefined` errors. As a Lead, you enforce `const` by default, `let` only for reassignment, and ban `var` via ESLint (`no-var`).\n\n**Interview answer**\n\"JavaScript executes code inside lexical execution contexts. Function declarations and `var` are hoisted—with `var` initialized to `undefined` and function-scoped—while `let` and `const` are block-scoped and stay in the Temporal Dead Zone until evaluated, throwing a `ReferenceError` if accessed early. On Lead projects I enforce `const` by default and forbid `var` through lint rules.\""
+        },
+        {
+          "id": "12-javascript-typescript__closures-lexical-environment-memory-leak-prevention",
+          "deckId": "12-javascript-typescript",
+          "order": 2,
+          "question": "Closures, Lexical Environment & Memory Leak Prevention",
+          "whatIsIt": "A **Closure** is created whenever an inner function references variables from its enclosing lexical scope and outlives that outer function's execution. Closures power encapsulation (private state), function factories, debounce/throttle utilities, and React/Angular hooks and callbacks.",
+          "whyWeUseIt": "Closures are foundational to clean modular JS, but they are also a prime source of **memory leaks** when long-lived event listeners, `setInterval` timers, or RxJS subscriptions capture large DOM nodes or arrays in their lexical environment and are never cleaned up on component destroy.",
+          "practiceMarkdown": "**How it looks in practice**\n```ts\nfunction createRateLimiter(limit: number) {\n  let count = 0; // Private state preserved by closure\n  return () => {\n    if (count >= limit) return false;\n    count += 1;\n    return true;\n  };\n}\n```",
+          "interviewAnswer": "A closure lets an inner function keep access to its outer lexical scope even after the outer function has returned, enabling data privacy, factories, and memoization. From a Lead perspective, I watch closures carefully in long-lived listeners, timers, and subscriptions so they don't accidentally retain large objects or detached DOM trees and leak memory.",
+          "rawMarkdown": "**What is it?**\nA **Closure** is created whenever an inner function references variables from its enclosing lexical scope and outlives that outer function's execution. Closures power encapsulation (private state), function factories, debounce/throttle utilities, and React/Angular hooks and callbacks.\n\n**Why do we use it?**\nClosures are foundational to clean modular JS, but they are also a prime source of **memory leaks** when long-lived event listeners, `setInterval` timers, or RxJS subscriptions capture large DOM nodes or arrays in their lexical environment and are never cleaned up on component destroy.\n\n**How it looks in practice**\n```ts\nfunction createRateLimiter(limit: number) {\n  let count = 0; // Private state preserved by closure\n  return () => {\n    if (count >= limit) return false;\n    count += 1;\n    return true;\n  };\n}\n```\n\n**Interview answer**\n\"A closure lets an inner function keep access to its outer lexical scope even after the outer function has returned, enabling data privacy, factories, and memoization. From a Lead perspective, I watch closures carefully in long-lived listeners, timers, and subscriptions so they don't accidentally retain large objects or detached DOM trees and leak memory.\""
+        },
+        {
+          "id": "12-javascript-typescript__javascript-event-loop-call-stack-microtasks-macrotasks-rendering",
+          "deckId": "12-javascript-typescript",
+          "order": 3,
+          "question": "JavaScript Event Loop (Call Stack, Microtasks, Macrotasks & Rendering)",
+          "whatIsIt": "JavaScript executes on a **single main thread** via the **Call Stack**, while asynchronous I/O and timers are delegated to Browser Web APIs or Node's `libuv`. When the Call Stack clears, the **Event Loop** drains **the entire Microtask Queue** (`Promise.then`, `await` continuations, `queueMicrotask`) first, allows the browser to paint/render if a frame is due, and then dequeues **one Macrotask** (`setTimeout`, I/O callbacks) per tick.",
+          "whyWeUseIt": "Knowing exact queue priority explains async execution order bugs and prevents **microtask starvation**—where recursive `Promise.resolve().then(...)` loops block rendering and freeze the UI completely because microtasks never yield to the paint phase.",
+          "practiceMarkdown": "**How it looks in practice**\n```ts\nconsole.log('1: sync');\nsetTimeout(() => console.log('4: macrotask'), 0);\nPromise.resolve().then(() => console.log('3: microtask'));\nconsole.log('2: sync');\n// Output: 1 -> 2 -> 3 -> 4\n```",
+          "interviewAnswer": "The Event Loop coordinates JavaScript's single-threaded Call Stack with async queues. After every synchronous stack finishes, the engine drains the entire Microtask queue—Promises and `queueMicrotask`—before painting or picking up the next Macrotask like `setTimeout`. Knowing this prevents subtle ordering bugs and UI freezes caused by microtask starvation.",
+          "rawMarkdown": "**What is it?**\nJavaScript executes on a **single main thread** via the **Call Stack**, while asynchronous I/O and timers are delegated to Browser Web APIs or Node's `libuv`. When the Call Stack clears, the **Event Loop** drains **the entire Microtask Queue** (`Promise.then`, `await` continuations, `queueMicrotask`) first, allows the browser to paint/render if a frame is due, and then dequeues **one Macrotask** (`setTimeout`, I/O callbacks) per tick.\n\n**Why do we use it?**\nKnowing exact queue priority explains async execution order bugs and prevents **microtask starvation**—where recursive `Promise.resolve().then(...)` loops block rendering and freeze the UI completely because microtasks never yield to the paint phase.\n\n**How it looks in practice**\n```ts\nconsole.log('1: sync');\nsetTimeout(() => console.log('4: macrotask'), 0);\nPromise.resolve().then(() => console.log('3: microtask'));\nconsole.log('2: sync');\n// Output: 1 -> 2 -> 3 -> 4\n```\n\n**Interview answer**\n\"The Event Loop coordinates JavaScript's single-threaded Call Stack with async queues. After every synchronous stack finishes, the engine drains the entire Microtask queue—Promises and `queueMicrotask`—before painting or picking up the next Macrotask like `setTimeout`. Knowing this prevents subtle ordering bugs and UI freezes caused by microtask starvation.\""
+        },
+        {
+          "id": "12-javascript-typescript__promises-asyncawait-concurrency-combinators-all-allsettled-race-any",
+          "deckId": "12-javascript-typescript",
+          "order": 4,
+          "question": "Promises, async/await & Concurrency Combinators (all, allSettled, race, any)",
+          "whatIsIt": "A **Promise** represents the eventual completion (`fulfilled`) or failure (`rejected`) of an async operation; `async/await` is syntactic sugar that pauses inside an `async` function without blocking the thread. Concurrency combinators control parallel execution:\n- **`Promise.all`**: Resolves when all succeed; **fails fast** on the first rejection.\n- **`Promise.allSettled`**: Waits for all and returns `{ status, value | reason }` for each—never short-circuits.\n- **`Promise.race`**: Settles with the **first** promise to fulfill *or* reject (great for request timeouts).\n- **`Promise.any`**: Resolves with the **first fulfilled** promise; rejects with `AggregateError` only if all fail.",
+          "whyWeUseIt": "Sequential `await` inside a `for` loop creates avoidable latency waterfalls. Choosing the right combinator (e.g., `Promise.allSettled` for independent dashboard widgets so one failing API doesn't blank the entire page) directly improves resilience and speed.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I avoid sequential `await` waterfalls by parallelizing independent calls with the right combinator: `Promise.all` when all results are required, `Promise.allSettled` when partial degradation is preferred over failing the whole screen, `Promise.race` for timeouts, and `Promise.any` for redundant mirror requests.",
+          "rawMarkdown": "**What is it?**\nA **Promise** represents the eventual completion (`fulfilled`) or failure (`rejected`) of an async operation; `async/await` is syntactic sugar that pauses inside an `async` function without blocking the thread. Concurrency combinators control parallel execution:\n- **`Promise.all`**: Resolves when all succeed; **fails fast** on the first rejection.\n- **`Promise.allSettled`**: Waits for all and returns `{ status, value | reason }` for each—never short-circuits.\n- **`Promise.race`**: Settles with the **first** promise to fulfill *or* reject (great for request timeouts).\n- **`Promise.any`**: Resolves with the **first fulfilled** promise; rejects with `AggregateError` only if all fail.\n\n**Why do we use it?**\nSequential `await` inside a `for` loop creates avoidable latency waterfalls. Choosing the right combinator (e.g., `Promise.allSettled` for independent dashboard widgets so one failing API doesn't blank the entire page) directly improves resilience and speed.\n\n**Interview answer**\n\"I avoid sequential `await` waterfalls by parallelizing independent calls with the right combinator: `Promise.all` when all results are required, `Promise.allSettled` when partial degradation is preferred over failing the whole screen, `Promise.race` for timeouts, and `Promise.any` for redundant mirror requests.\""
+        },
+        {
+          "id": "12-javascript-typescript__this-binding-prototypal-inheritance-es6-classes-under-the-hood",
+          "deckId": "12-javascript-typescript",
+          "order": 5,
+          "question": "this Binding, Prototypal Inheritance & ES6 Classes Under the Hood",
+          "whatIsIt": "In regular functions, **`this`** is determined dynamically at **call time** (implicit object call, explicit `call`/`apply`/`bind`, `new` constructor, or `undefined` in strict mode). **Arrow functions** have no own `this`—they lexically inherit `this` from the enclosing scope. **ES6 `class`** syntax is syntactic sugar over JavaScript's **Prototypal Inheritance**, where shared methods live once on `ClassName.prototype` instead of being duplicated on every instance.",
+          "whyWeUseIt": "Passing an unbound class method as a callback (e.g., `button.addEventListener('click', svc.save)`) loses `this` context and causes runtime crashes—solved cleanly with arrow class fields or explicit `.bind()`. Understanding prototypes also explains memory efficiency and why mutating `Object.prototype` is dangerous (prototype pollution).",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Regular functions bind `this` dynamically based on how they are called, whereas arrow functions capture `this` lexically from their surrounding scope. Under the hood, ES6 classes still use prototypal delegation—storing methods on the prototype chain for memory efficiency—and knowing `this` binding rules prevents lost-context bugs in callbacks and event handlers.",
+          "rawMarkdown": "**What is it?**\nIn regular functions, **`this`** is determined dynamically at **call time** (implicit object call, explicit `call`/`apply`/`bind`, `new` constructor, or `undefined` in strict mode). **Arrow functions** have no own `this`—they lexically inherit `this` from the enclosing scope. **ES6 `class`** syntax is syntactic sugar over JavaScript's **Prototypal Inheritance**, where shared methods live once on `ClassName.prototype` instead of being duplicated on every instance.\n\n**Why do we use it?**\nPassing an unbound class method as a callback (e.g., `button.addEventListener('click', svc.save)`) loses `this` context and causes runtime crashes—solved cleanly with arrow class fields or explicit `.bind()`. Understanding prototypes also explains memory efficiency and why mutating `Object.prototype` is dangerous (prototype pollution).\n\n**Interview answer**\n\"Regular functions bind `this` dynamically based on how they are called, whereas arrow functions capture `this` lexically from their surrounding scope. Under the hood, ES6 classes still use prototypal delegation—storing methods on the prototype chain for memory efficiency—and knowing `this` binding rules prevents lost-context bugs in callbacks and event handlers.\""
+        },
+        {
+          "id": "12-javascript-typescript__data-structures-map-set-weakmap-weakset-immutability-structuredclone",
+          "deckId": "12-javascript-typescript",
+          "order": 6,
+          "question": "Data Structures (Map, Set, WeakMap, WeakSet) & Immutability (structuredClone)",
+          "whatIsIt": "- **`Map`**: Ordered key-value store allowing **any key type** (objects, functions), `O(1)` lookups, `.size`, and zero prototype-key collisions.\n- **`Set`**: Collection of **unique** values with `O(1)` `.has()` membership checks.\n- **`WeakMap` / `WeakSet`**: Hold **weak references** to object keys only—when the object is no longer referenced elsewhere, the Garbage Collector reclaims it automatically (ideal for metadata/caches tied to DOM nodes without leaking memory).\n- **Shallow vs. Deep Copy**: Spread `{ ...obj }` copies only top-level references; **`structuredClone(obj)`** performs a native deep copy handling nested objects, Dates, Maps, Sets, and circular references (unlike `JSON.parse(JSON.stringify(...))`).",
+          "whyWeUseIt": "Replacing `array.includes()` inside loops with a `Set` drops complexity from `O(N^2)` to `O(N)`, `WeakMap` prevents cache memory leaks, and immutable state updates are required for predictable Angular `OnPush`/Signals and React rendering.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "I use `Set` for `O(1)` deduplication and membership checks, `Map` for dynamic dictionaries without prototype collisions, and `WeakMap` when associating metadata with objects so garbage collection isn't blocked. For immutability, shallow spread suffices for flat updates, while `structuredClone` safely deep-clones nested structures without `JSON.stringify`'s data-loss pitfalls.",
+          "rawMarkdown": "**What is it?**\n- **`Map`**: Ordered key-value store allowing **any key type** (objects, functions), `O(1)` lookups, `.size`, and zero prototype-key collisions.\n- **`Set`**: Collection of **unique** values with `O(1)` `.has()` membership checks.\n- **`WeakMap` / `WeakSet`**: Hold **weak references** to object keys only—when the object is no longer referenced elsewhere, the Garbage Collector reclaims it automatically (ideal for metadata/caches tied to DOM nodes without leaking memory).\n- **Shallow vs. Deep Copy**: Spread `{ ...obj }` copies only top-level references; **`structuredClone(obj)`** performs a native deep copy handling nested objects, Dates, Maps, Sets, and circular references (unlike `JSON.parse(JSON.stringify(...))`).\n\n**Why do we use it?**\nReplacing `array.includes()` inside loops with a `Set` drops complexity from `O(N^2)` to `O(N)`, `WeakMap` prevents cache memory leaks, and immutable state updates are required for predictable Angular `OnPush`/Signals and React rendering.\n\n**Interview answer**\n\"I use `Set` for `O(1)` deduplication and membership checks, `Map` for dynamic dictionaries without prototype collisions, and `WeakMap` when associating metadata with objects so garbage collection isn't blocked. For immutability, shallow spread suffices for flat updates, while `structuredClone` safely deep-clones nested structures without `JSON.stringify`'s data-loss pitfalls.\""
+        },
+        {
+          "id": "12-javascript-typescript__typescript-core-types-unknown-vs-any-vs-never-discriminated-unions-narrowing",
+          "deckId": "12-javascript-typescript",
+          "order": 7,
+          "question": "TypeScript Core Types (unknown vs. any vs. never), Discriminated Unions & Narrowing",
+          "whatIsIt": "- **`any`**: Disables TypeScript type checking completely (contagious escape hatch—avoid).\n- **`unknown`**: Type-safe counterpart to `any`—accepts any value, but forces **Type Narrowing** (`typeof`, `instanceof`, `in`, custom type guard `x is User`) before use.\n- **`never`**: Represents impossible values (functions that always throw, or exhaustiveness checks in `switch` statements).\n- **Discriminated Unions**: Union types tagged with a literal property (`kind` or `status`) that let TypeScript narrow branches automatically and catch missing cases at compile time.",
+          "whyWeUseIt": "Banning `any` and using `unknown` + Discriminated Unions eliminates entire classes of `Cannot read properties of undefined` bugs and guarantees that adding a new state (e.g., `'retrying'`) triggers compiler errors everywhere that state must be handled.",
+          "practiceMarkdown": "**How it looks in practice**\n```ts\ntype AsyncState<T> =\n  | { status: 'loading' }\n  | { status: 'success'; data: T }\n  | { status: 'error'; message: string };\n\nfunction assertNever(x: never): never {\n  throw new Error(`Unhandled case: ${JSON.stringify(x)}`);\n}\n```",
+          "interviewAnswer": "I treat `any` as a bug because it turns off the type checker; for untyped inputs I use `unknown` and narrow it with type guards. Pairing Discriminated Unions with a `never` exhaustiveness check ensures the compiler flags every unhandled branch whenever a domain state changes.",
+          "rawMarkdown": "**What is it?**\n- **`any`**: Disables TypeScript type checking completely (contagious escape hatch—avoid).\n- **`unknown`**: Type-safe counterpart to `any`—accepts any value, but forces **Type Narrowing** (`typeof`, `instanceof`, `in`, custom type guard `x is User`) before use.\n- **`never`**: Represents impossible values (functions that always throw, or exhaustiveness checks in `switch` statements).\n- **Discriminated Unions**: Union types tagged with a literal property (`kind` or `status`) that let TypeScript narrow branches automatically and catch missing cases at compile time.\n\n**Why do we use it?**\nBanning `any` and using `unknown` + Discriminated Unions eliminates entire classes of `Cannot read properties of undefined` bugs and guarantees that adding a new state (e.g., `'retrying'`) triggers compiler errors everywhere that state must be handled.\n\n**How it looks in practice**\n```ts\ntype AsyncState<T> =\n  | { status: 'loading' }\n  | { status: 'success'; data: T }\n  | { status: 'error'; message: string };\n\nfunction assertNever(x: never): never {\n  throw new Error(`Unhandled case: ${JSON.stringify(x)}`);\n}\n```\n\n**Interview answer**\n\"I treat `any` as a bug because it turns off the type checker; for untyped inputs I use `unknown` and narrow it with type guards. Pairing Discriminated Unions with a `never` exhaustiveness check ensures the compiler flags every unhandled branch whenever a domain state changes.\""
+        },
+        {
+          "id": "12-javascript-typescript__typescript-generics-utility-types-mapped-types-satisfies",
+          "deckId": "12-javascript-typescript",
+          "order": 8,
+          "question": "TypeScript Generics, Utility Types, Mapped Types & satisfies",
+          "whatIsIt": "**Generics (`<T extends Base>`)** let you write reusable, type-safe functions, classes, and API wrappers without losing specific type information. Built-in **Utility Types** (`Partial<T>`, `Required<T>`, `Pick<T, K>`, `Omit<T, K>`, `Record<K, V>`, `Readonly<T>`, `ReturnType<F>`) derive new types cleanly from a single source of truth. **`satisfies`** verifies a literal object matches a contract while preserving its exact literal keys and value types.",
+          "whyWeUseIt": "Deriving DTOs and UI view models via `Pick`/`Omit`/`Partial` prevents type drift across frontend and backend, while `satisfies` catches typos in configuration maps without losing autocomplete on specific keys.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "Generics with constraints (`extends`, `keyof`) let teams build reusable, strongly typed services and API clients. Combined with utility types like `Pick`, `Omit`, and `Partial`—and `satisfies` for validated config objects—we keep one single source of truth for domain types so schema changes propagate cleanly across the codebase.",
+          "rawMarkdown": "**What is it?**\n**Generics (`<T extends Base>`)** let you write reusable, type-safe functions, classes, and API wrappers without losing specific type information. Built-in **Utility Types** (`Partial<T>`, `Required<T>`, `Pick<T, K>`, `Omit<T, K>`, `Record<K, V>`, `Readonly<T>`, `ReturnType<F>`) derive new types cleanly from a single source of truth. **`satisfies`** verifies a literal object matches a contract while preserving its exact literal keys and value types.\n\n**Why do we use it?**\nDeriving DTOs and UI view models via `Pick`/`Omit`/`Partial` prevents type drift across frontend and backend, while `satisfies` catches typos in configuration maps without losing autocomplete on specific keys.\n\n**Interview answer**\n\"Generics with constraints (`extends`, `keyof`) let teams build reusable, strongly typed services and API clients. Combined with utility types like `Pick`, `Omit`, and `Partial`—and `satisfies` for validated config objects—we keep one single source of truth for domain types so schema changes propagate cleanly across the codebase.\""
+        },
+        {
+          "id": "12-javascript-typescript__typescript-compile-time-vs-runtime-boundary-strict-tsconfig-runtime-validation",
+          "deckId": "12-javascript-typescript",
+          "order": 9,
+          "question": "TypeScript Compile-Time vs. Runtime Boundary (Strict tsconfig & Runtime Validation)",
+          "whatIsIt": "Because TypeScript performs **Type Erasure**, interfaces and type annotations vanish completely after compilation into JavaScript. Any data crossing a **runtime trust boundary** (HTTP request bodies, JSON from third-party APIs, `localStorage`, URL params, `.env` variables) is still unverified `unknown` data at runtime and MUST be validated with a runtime schema library (**Zod**, **`class-validator`** in NestJS, Valibot). In `tsconfig.json`, Leads enable `\"strict\": true` (`strictNullChecks`, `noImplicitAny`) plus `noUncheckedIndexedAccess`.",
+          "whyWeUseIt": "A common senior mistake is trusting `res.json() as User`—TypeScript believes the assertion, but a missing backend field still crashes production at runtime. Pairing strict `tsconfig` with runtime validation at system boundaries gives true end-to-end safety.",
+          "practiceMarkdown": "",
+          "interviewAnswer": "TypeScript types are erased at compile time—they never protect you from malformed runtime JSON. As a Lead, I enforce `strict: true` and `noUncheckedIndexedAccess` in `tsconfig.json`, ban unsafe `as` casts on external data, and validate all API inputs and external responses at runtime using Zod or NestJS `class-validator` DTOs.",
+          "rawMarkdown": "**What is it?**\nBecause TypeScript performs **Type Erasure**, interfaces and type annotations vanish completely after compilation into JavaScript. Any data crossing a **runtime trust boundary** (HTTP request bodies, JSON from third-party APIs, `localStorage`, URL params, `.env` variables) is still unverified `unknown` data at runtime and MUST be validated with a runtime schema library (**Zod**, **`class-validator`** in NestJS, Valibot). In `tsconfig.json`, Leads enable `\"strict\": true` (`strictNullChecks`, `noImplicitAny`) plus `noUncheckedIndexedAccess`.\n\n**Why do we use it?**\nA common senior mistake is trusting `res.json() as User`—TypeScript believes the assertion, but a missing backend field still crashes production at runtime. Pairing strict `tsconfig` with runtime validation at system boundaries gives true end-to-end safety.\n\n**Interview answer**\n\"TypeScript types are erased at compile time—they never protect you from malformed runtime JSON. As a Lead, I enforce `strict: true` and `noUncheckedIndexedAccess` in `tsconfig.json`, ban unsafe `as` casts on external data, and validate all API inputs and external responses at runtime using Zod or NestJS `class-validator` DTOs.\""
         }
       ]
     }
@@ -2160,6 +2513,132 @@
       "deckId": "10-ai-augmented-lead",
       "deckTitle": "AI-Augmented Engineering Lead",
       "category": "AI Engineering"
+    },
+    {
+      "term": "ACID",
+      "definition": "Atomicity, Consistency, Isolation, Durability—the four guarantees of reliable relational transactions.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "BASE",
+      "definition": "Basically Available, Soft state, Eventual consistency—the trade-off model favored by many horizontally scaled NoSQL stores.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "B-Tree Index",
+      "definition": "Balanced tree index structure supporting fast equality (`=`), range (`>`, `<`, `BETWEEN`), and sorted (`ORDER BY`) lookups in `O(log N)`.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "Covering Index",
+      "definition": "An index containing all columns needed by a query so the database answers directly from the index without reading table heap pages (Index-Only Scan).",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "MVCC (Multi-Version Concurrency Control)",
+      "definition": "Stores multiple row snapshots so readers never block writers and writers never block readers (used by PostgreSQL).",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "Sharding",
+      "definition": "Horizontal partitioning of rows across multiple independent database nodes using a shard key.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "Read Replica",
+      "definition": "Asynchronous read-only copy of a primary database used to offload read-heavy traffic and analytics.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "Polyglot Persistence",
+      "definition": "Using different database engines for different bounded contexts within one system (e.g., PostgreSQL for billing, Redis for sessions, Elasticsearch for search).",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "N+1 Query Problem",
+      "definition": "Executing 1 query to fetch `N` parent rows followed by `N` separate queries to fetch each parent's child records.",
+      "deckId": "11-databases-sql-nosql",
+      "deckTitle": "Databases: SQL & NoSQL",
+      "category": "Data Architecture"
+    },
+    {
+      "term": "Lexical Scope",
+      "definition": "Variable accessibility is determined by where code is written in the source file, not where a function is invoked.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Closure",
+      "definition": "A function bundled with a live reference to its outer lexical environment, retaining access to outer variables after the outer function returns.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "TDZ (Temporal Dead Zone)",
+      "definition": "The period between entering a block scope and executing a `let`/`const` declaration, during which accessing the variable throws a `ReferenceError`.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Microtask Queue",
+      "definition": "High-priority async queue (`Promise.then`, `queueMicrotask`, `MutationObserver`) drained completely after each synchronous Call Stack turn before rendering or the next Macrotask.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Macrotask (Task) Queue",
+      "definition": "Lower-priority queue (`setTimeout`, `setInterval`, DOM/network I/O events) processed one task per Event Loop tick.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Prototype Chain",
+      "definition": "JavaScript's delegation mechanism where missing property lookups traverse `[[Prototype]]` links up to `Object.prototype` and `null`.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Type Erasure",
+      "definition": "TypeScript types exist only at compile time and are completely stripped from the emitted JavaScript runtime bundle.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "Discriminated Union",
+      "definition": "A union of object types sharing a common literal tag field (e.g., `status: 'loading' | 'success' | 'error'`) enabling exhaustive narrowing.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
+    },
+    {
+      "term": "`satisfies` Operator",
+      "definition": "Validates that a value conforms to a type without widening its inferred literal keys/values.",
+      "deckId": "12-javascript-typescript",
+      "deckTitle": "JavaScript & TypeScript Deep Dive",
+      "category": "Core Language"
     }
   ]
 }

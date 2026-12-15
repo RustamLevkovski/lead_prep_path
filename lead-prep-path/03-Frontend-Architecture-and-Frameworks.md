@@ -215,3 +215,50 @@ Beyond inclusive UX, **WCAG 2.1 Level AA** is a strict legal mandate under US la
 
 **Interview answer**
 "Web accessibility ensures all users can navigate our UI via the Accessibility Tree and keyboard, guided by WCAG's POUR principles. Enterprise apps must target **WCAG 2.1 Level AA**—including 4.5:1 color contrast, visible focus, semantic HTML, and ARIA Name/Role/Value—to comply with US ADA/Section 508 and the EU European Accessibility Act. I enforce automated checks with Pa11y and Axe in CI and pair them with manual keyboard and screen-reader audits."
+
+
+---
+
+### Angular Dependency Injection Hierarchy (`root`, ElementInjector & Resolution Modifiers)
+
+**What is it?**
+Angular's **Hierarchical Dependency Injection (DI)** resolves tokens (`Services`, `InjectionToken`) by walking two trees: first the **ElementInjector** tree (component `providers` / `viewProviders` up to the root component), then the **EnvironmentInjector** tree (route-level `providers` → `providedIn: 'root'` → `platform` → `null`). **Resolution Modifiers** control lookup behavior: `@Optional()` (return `null` instead of throwing), `@Self()` (only current host), `@SkipSelf()` (start at parent), and `@Host()` (stop at host component boundary).
+
+**Why do we use it?**
+Tree-shakeable `providedIn: 'root'` singletons keep bundles small, while component-level `providers` isolate per-instance state (e.g., a reusable form store destroyed automatically when the component unmounts). Using `InjectionToken` with `inject()` lets Leads swap implementations cleanly (e.g., real API vs. mock/stub in tests) without coupling to concrete classes.
+
+**Interview answer**
+"Angular resolves dependencies first up the ElementInjector tree and then through the EnvironmentInjector tree, with modifiers like `optional`, `self`, `skipSelf`, and `host` to control scope. As a Lead, I default to tree-shakeable `providedIn: 'root'` singletons, use component-level providers for scoped state that auto-destroys with the view, and abstract environment/config contracts behind typed `InjectionToken`s."
+
+---
+
+### Angular Change Detection Deep Dive (Default vs. `OnPush` vs. Zoneless & Signals)
+
+**What is it?**
+**Change Detection** synchronizes component state with the DOM:
+- **Default**: Triggered on *every* async browser event patched by `Zone.js` (clicks, timers, HTTP, mousemove), checking the entire component tree top-to-bottom.
+- **`OnPush`**: Skips a component subtree unless an `@Input` reference changes, a DOM event fires inside the subtree, an `async` pipe emits, a **Signal** read in the template updates, or `markForCheck()` is called.
+- **Zoneless (`provideExperimentalZonelessChangeDetection`) + Signals**: Removes `Zone.js` (~35 KB) entirely; Angular schedules targeted re-renders strictly from Signal updates, template events, and `async` pipe notifications.
+
+**Why do we use it?**
+In large enterprise dashboards, `Default` change detection wastes CPU cycles re-checking hundreds of unchanged components on every timer or hover event. Standardizing on `OnPush` + Signals cuts rendering latency dramatically and prepares the codebase for Zoneless Angular.
+
+**Interview answer**
+"Default change detection relies on Zone.js monkey-patching async APIs and checking the entire tree on every event, which hurts large apps. I enforce `ChangeDetectionStrategy.OnPush` and Signals across all new Angular components so Angular only updates subtrees whose inputs or signals actually changed—paving a clean path to Zoneless Angular with smaller bundles and better INP."
+
+---
+
+### Angular Routing, Functional Guards, Interceptors & Deferrable Views (`@defer`)
+
+**What is it?**
+Modern Angular replaces class-based boilerplate with lightweight **functional APIs** powered by `inject()`:
+- **Lazy Routes (`loadComponent` / `loadChildren`)**: Split feature code into on-demand JS chunks.
+- **Functional Guards (`CanActivateFn`, `CanMatchFn`) & Resolvers**: Protect routes (Auth/RBAC) before loading or activating chunks.
+- **Functional HTTP Interceptors (`HttpInterceptorFn`)**: Centralize Bearer token attachment, `401` refresh/logout handling, correlation IDs, and error logging.
+- **Deferrable Views (`@defer (on viewport)`)**: Declaratively lazy-load heavy below-the-fold widgets (charts, editors) with built-in `@placeholder`, `@loading`, and `@error` states.
+
+**Why do we use it?**
+Keeping auth, telemetry, and lazy loading in functional guards, interceptors, and `@defer` blocks prevents duplicated logic across components and slashes initial JavaScript bundle size for fast LCP.
+
+**Interview answer**
+"Modern Angular uses functional `CanActivateFn`/`CanMatchFn` guards, `HttpInterceptorFn` interceptors, and route-level `loadComponent` lazy loading to keep cross-cutting auth and telemetry out of feature components. Pairing lazy routes with `@defer (on viewport)` for heavy widgets keeps initial bundle size small and Core Web Vitals green."

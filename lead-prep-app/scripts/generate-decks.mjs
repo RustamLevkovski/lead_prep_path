@@ -100,6 +100,24 @@ const DECK_META = [
     accent: '#D946EF',
     description: 'LLMs, prompt & context engineering, Rules vs Skills, spec-driven AI dev, reviewing AI code, RAG, MCP, agent architectures, HITL, OWASP LLM Top 10, and Evals.',
   },
+  {
+    file: '11-Databases-SQL-and-NoSQL.md',
+    id: '11-databases-sql-nosql',
+    order: 11,
+    title: 'Databases: SQL & NoSQL',
+    category: 'Data Architecture',
+    accent: '#059669',
+    description: 'SQL vs NoSQL & polyglot persistence, ACID & isolation levels, B-Tree/GIN indexing & EXPLAIN ANALYZE, normalization & zero-downtime migrations, NoSQL models, CAP/PACELC, scaling, and N+1/caching.',
+  },
+  {
+    file: '12-JavaScript-and-TypeScript-Deep-Dive.md',
+    id: '12-javascript-typescript',
+    order: 12,
+    title: 'JavaScript & TypeScript Deep Dive',
+    category: 'Core Language',
+    accent: '#2563EB',
+    description: 'Execution context, hoisting/TDZ, closures & memory leaks, Event Loop (Micro/Macrotasks), Promise combinators, this/prototypes, Map/Set/WeakMap, TS narrowing/generics/satisfies, and runtime validation.',
+  },
 ];
 
 function slugify(text) {

@@ -198,3 +198,58 @@ Standardizing on `Squash Merge` (or linear rebase before PR) keeps `main` readab
 
 **Interview answer**
 "`git merge` preserves exact branching chronology via a merge commit without rewriting SHAs, while `git rebase` replays commits onto a new base for a linear history—with the strict rule never to rebase shared public branches. On most teams, I recommend Interactive Rebase locally to clean up commits and Squash Merge on Pull Requests so every feature lands on `main` as one atomic, easily revertible commit."
+
+
+---
+
+### Multi-Region High Availability, Disaster Recovery (RPO/RTO) & Active-Active vs. Active-Passive
+
+**What is it?**
+**High Availability (HA)** keeps a system running through component or single-AZ failures; **Disaster Recovery (DR)** restores service after a catastrophic regional outage. DR is governed by two business metrics:
+- **RPO (Recovery Point Objective)**: Maximum acceptable data loss measured in time (e.g., `RPO = 5 min` → continuous replication or frequent WAL backups).
+- **RTO (Recovery Time Objective)**: Maximum acceptable downtime before service is restored (e.g., `RTO < 15 min`).
+
+#### DR Strategies Spectrum
+
+| Strategy | RPO | RTO | Cost | How It Works |
+| :--- | :--- | :--- | :--- | :--- |
+| **Backup & Restore** | Hours | Hours | Lowest | Scheduled snapshots to cross-region S3; spin up infra on disaster |
+| **Pilot Light** | Minutes | Tens of min | Low | Replicated DB stays live in DR region; app servers scale up on failover |
+| **Warm Standby** | Seconds–Min | Minutes | Medium | Scaled-down copy of full stack always running in DR region |
+| **Multi-Region Active-Active** | Near-zero | Near-zero | Highest | Both regions serve live traffic via GeoDNS/Route 53; complex DB conflict resolution |
+
+**Why do we use it?**
+Choosing Active-Active when the business only needs Warm Standby triples cloud bills and introduces multi-master data conflict bugs; conversely, relying on nightly backups when compliance demands `RPO < 5 min` fails audits. Leads match DR architecture directly to agreed RPO/RTO SLAs and run regular failover game days.
+
+**Interview answer**
+"I design Disaster Recovery around two explicit business targets: RPO (maximum tolerable data loss) and RTO (maximum tolerable downtime). Rather than defaulting to expensive Active-Active multi-region setups, I map the SLA to the right tier—Backup & Restore, Pilot Light, Warm Standby, or Active-Active—and validate backups and failover runbooks regularly through chaos/DR drills."
+
+---
+
+### Cloud Cost Optimization (FinOps) & Right-Sizing
+
+**What is it?**
+**FinOps** is the engineering discipline of making cloud spend visible, predictable, and aligned with business value. Core levers include **Cost Allocation Tagging** (by team/env/service), **Right-Sizing** over-provisioned EC2/RDS instances, **Auto-Scaling & Scale-to-Zero** for dev/staging environments, **Commitment Discounts** (Savings Plans / Reserved Instances for steady baseline + Spot Instances for stateless batch jobs), and **Storage Tiering** (S3 Lifecycle rules moving old logs to Glacier).
+
+**Why do we use it?**
+Unmonitored cloud environments routinely waste 30–40% of spend on idle dev environments, unattached EBS volumes, excessive NAT Gateway cross-AZ egress, and over-sized databases. At Lead level, architectural decisions always include unit economics (cost per 1,000 requests or per tenant).
+
+**Interview answer**
+"Cloud architecture includes cost governance. I apply FinOps practices: enforce mandatory resource tags and budget alerts, auto-stop non-production environments off-hours, right-size compute from real CloudWatch/Prometheus utilization, use Savings Plans for steady baseline load, apply S3 lifecycle policies, and watch hidden egress costs like NAT Gateways and cross-AZ traffic."
+
+---
+
+### Cloud Security Posture (Zero Trust, Least-Privilege IAM, KMS & WAF)
+
+**What is it?**
+Cloud security follows **Defense in Depth** and **Zero Trust** ("never trust, always verify—even inside the VPC"):
+- **Least-Privilege IAM**: Short-lived IAM Roles (OIDC/IRSA) with minimal scoped actions—zero long-lived static access keys in code or CI.
+- **Encryption with KMS**: Envelope encryption at rest (S3, RDS, EBS) using AWS KMS / Cloud KMS with automatic key rotation, plus TLS 1.3 in transit.
+- **Edge Protection (WAF + Shield / Cloud Armor)**: Blocks SQLi, XSS, bot floods, and L7 DDoS before traffic ever reaches compute.
+- **Secrets Management**: Store DB passwords and API keys in AWS Secrets Manager / Parameter Store / GCP Secret Manager—never in `.env` committed to Git.
+
+**Why do we use it?**
+Most cloud breaches stem from misconfigured S3 buckets, overly permissive `AdministratorAccess` IAM roles, or leaked static keys in repositories—not exotic zero-days.
+
+**Interview answer**
+"I secure cloud workloads with Zero Trust and Least Privilege: replace static IAM keys with short-lived OIDC/IAM roles, keep databases and app nodes in private subnets behind an ALB and WAF, encrypt data at rest with KMS and in transit with TLS 1.3, centralize secrets in Secrets Manager, and enforce automated IaC security scanning in CI."
