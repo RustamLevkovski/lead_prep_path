@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { FirestoreDbService } from '../firebase/firestore-db.service';
-import { StartQuizDto, SubmitQuizDto } from './dto/submit-quiz.dto';
+import { CheckQuizAnswerDto, StartQuizDto, SubmitQuizDto } from './dto/submit-quiz.dto';
 
 export type QuizDifficulty = 'plain' | 'medium' | 'hard';
 
@@ -167,6 +167,24 @@ export class QuizService {
         question: q.question,
         options: q.options,
       })),
+    };
+  }
+
+  checkSingleAnswer(dto: CheckQuizAnswerDto) {
+    const q = this.questionMap.get(dto.questionId);
+    if (!q) {
+      return {
+        questionId: dto.questionId,
+        isCorrect: false,
+        correctIndex: -1,
+        explanation: '',
+      };
+    }
+    return {
+      questionId: q.id,
+      isCorrect: dto.selectedIndex === q.correctIndex,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
     };
   }
 

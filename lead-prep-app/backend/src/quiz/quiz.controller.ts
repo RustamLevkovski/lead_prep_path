@@ -4,7 +4,7 @@ import { FirebaseAuthGuard } from '../auth/firebase-auth.guard';
 import { FirebaseIdToken } from '../auth/firebase-id-token.decorator';
 import { AuthenticatedUser } from '../auth/firebase-token.service';
 import { WhitelistGuard } from '../auth/whitelist.guard';
-import { StartQuizDto, SubmitQuizDto } from './dto/submit-quiz.dto';
+import { CheckQuizAnswerDto, StartQuizDto, SubmitQuizDto } from './dto/submit-quiz.dto';
 import { QuizService } from './quiz.service';
 
 @Controller('quiz')
@@ -23,6 +23,11 @@ export class QuizController {
   @Post('start')
   start(@Body() dto: StartQuizDto) {
     return this.quizService.startAssessment(dto);
+  }
+
+  @Post('check')
+  checkAnswer(@Body() dto: CheckQuizAnswerDto) {
+    return this.quizService.checkSingleAnswer(dto);
   }
 
   @Post('submit')

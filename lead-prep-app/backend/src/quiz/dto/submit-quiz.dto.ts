@@ -29,6 +29,16 @@ export class QuizAnswerItemDto {
   selectedIndex: number;
 }
 
+export class CheckQuizAnswerDto {
+  @IsString()
+  questionId: string;
+
+  @IsInt()
+  @Min(0)
+  @Max(3)
+  selectedIndex: number;
+}
+
 export class SubmitQuizDto {
   @IsIn(['short', 'full'])
   mode: 'short' | 'full';

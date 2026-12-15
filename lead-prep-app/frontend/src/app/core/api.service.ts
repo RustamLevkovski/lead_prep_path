@@ -129,6 +129,18 @@ export class ApiService {
     return this.http.post<QuizStartResponse>('/api/quiz/start', { mode, deckId });
   }
 
+  checkQuizAnswer(
+    questionId: string,
+    selectedIndex: number,
+  ): Observable<{ questionId: string; isCorrect: boolean; correctIndex: number; explanation: string }> {
+    return this.http.post<{
+      questionId: string;
+      isCorrect: boolean;
+      correctIndex: number;
+      explanation: string;
+    }>('/api/quiz/check', { questionId, selectedIndex });
+  }
+
   submitQuiz(payload: {
     mode: 'short' | 'full';
     deckId: string;

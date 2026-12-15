@@ -3,7 +3,6 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { AuthService } from './core/auth.service';
 import { PodcastPlayerService } from './core/podcast-player.service';
-import { PwaService } from './core/pwa.service';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +12,7 @@ import { PwaService } from './core/pwa.service';
   template: `
     @if (auth.isAuthorized()) {
       <header class="sticky top-0 z-30 bg-[#1A2B49] text-white shadow-md pt-[env(safe-area-inset-top)]">
-        <!-- ROW 1: Brand + Account Controls (never wraps) -->
+        <!-- ROW 1: Brand + Account Controls (clean, zero Install button, zero wrapping) -->
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <a routerLink="/" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0 whitespace-nowrap">
             <span class="w-8 h-8 rounded-lg bg-[#00A8E8] flex items-center justify-center shadow-sm shrink-0">
@@ -28,19 +27,6 @@ import { PwaService } from './core/pwa.service';
           </a>
 
           <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            @if (pwa.canInstall()) {
-              <button
-                type="button"
-                (click)="pwa.promptInstall()"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00A8E8] hover:bg-[#0090C8] text-white transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-              >
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
-                </svg>
-                <span>Install</span>
-              </button>
-            }
-
             @if (auth.profile(); as user) {
               <div class="flex items-center gap-2.5 shrink-0">
                 <div class="hidden sm:block text-right leading-tight">
@@ -72,7 +58,7 @@ import { PwaService } from './core/pwa.service';
           </div>
         </div>
 
-        <!-- ROW 2: Desktop Navigation Sub-Bar (single-line, zero wrapping, hidden on mobile < md) -->
+        <!-- ROW 2: Desktop Navigation Sub-Bar (single-line, hidden on mobile < md) -->
         <div class="hidden md:block bg-[#122038] border-t border-white/10">
           <nav
             aria-label="Primary Navigation"
@@ -84,14 +70,14 @@ import { PwaService } from './core/pwa.service';
               [routerLinkActiveOptions]="{ exact: true }"
               class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap shrink-0"
             >
-              Class &amp; Decks
+              Decks
             </a>
             <a
               routerLink="/study/smart-mix"
               routerLinkActive="bg-[#00A8E8] text-white shadow-sm"
               class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap shrink-0"
             >
-              Smart Mix
+              FlashCards
             </a>
             <a
               routerLink="/quiz"
@@ -140,22 +126,6 @@ import { PwaService } from './core/pwa.service';
           </nav>
         </div>
       </header>
-
-      <!-- iOS Safari Install Banner -->
-      @if (pwa.showIosTip()) {
-        <div class="md:hidden bg-sky-50 border-b border-sky-200 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-sky-900">
-          <span>
-            Install <strong>LeadScape</strong> on iPhone: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
-          </span>
-          <button
-            type="button"
-            (click)="pwa.dismissIosTip()"
-            class="text-sky-700 font-bold shrink-0 px-2 py-0.5 rounded hover:bg-sky-100"
-          >
-            ✕
-          </button>
-        </div>
-      }
     }
 
     <main
@@ -166,7 +136,7 @@ import { PwaService } from './core/pwa.service';
       <router-outlet />
     </main>
 
-    <!-- Persistent Global Podcast Mini-Player (visible across all pages except /podcasts & /study) -->
+    <!-- Persistent Global Podcast Mini-Player -->
     @if (auth.isAuthorized() && player.currentEpisode(); as ep) {
       @if (!isPodcastsRoute() && !isStudyRoute()) {
         <div class="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:left-auto md:right-6 md:w-96 z-40 bg-[#1A2B49] text-white rounded-2xl shadow-2xl border border-white/15 px-3.5 py-2.5 flex items-center gap-3">
@@ -206,7 +176,7 @@ import { PwaService } from './core/pwa.service';
       }
     }
 
-    <!-- Mobile Bottom Navigation Panel (always visible < 768px on all authenticated pages including Study) -->
+    <!-- Mobile Bottom Navigation Panel (< 768px): Decks, FlashCards, Quiz, E-Book, Whitelist/Podcasts -->
     @if (auth.isAuthorized()) {
       <nav
         aria-label="Mobile Bottom Navigation"
@@ -217,7 +187,7 @@ import { PwaService } from './core/pwa.service';
             routerLink="/"
             routerLinkActive="text-[#00A8E8] bg-white/10"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
+            class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -228,18 +198,18 @@ import { PwaService } from './core/pwa.service';
           <a
             routerLink="/study/smart-mix"
             routerLinkActive="text-[#00A8E8] bg-white/10"
-            class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
+            class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            <span>Study</span>
+            <span>FlashCards</span>
           </a>
 
           <a
             routerLink="/quiz"
             routerLinkActive="text-[#00A8E8] bg-white/10"
-            class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
+            class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -250,7 +220,7 @@ import { PwaService } from './core/pwa.service';
           <a
             routerLink="/reader"
             routerLinkActive="text-[#00A8E8] bg-white/10"
-            class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
+            class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -258,17 +228,30 @@ import { PwaService } from './core/pwa.service';
             <span>E-Book</span>
           </a>
 
-          <a
-            routerLink="/podcasts"
-            routerLinkActive="text-[#00A8E8] bg-white/10"
-            class="flex flex-col items-center justify-center text-[11px] font-bold gap-1 transition"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
-            </svg>
-            <span>Podcasts</span>
-          </a>
+          @if (auth.isAdmin()) {
+            <a
+              routerLink="/whitelist"
+              routerLinkActive="text-[#00A8E8] bg-white/10"
+              class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Whitelist</span>
+            </a>
+          } @else {
+            <a
+              routerLink="/podcasts"
+              routerLinkActive="text-[#00A8E8] bg-white/10"
+              class="flex flex-col items-center justify-center text-[10px] font-bold gap-1 transition"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+              </svg>
+              <span>Podcasts</span>
+            </a>
+          }
         </div>
       </nav>
     }
@@ -276,7 +259,6 @@ import { PwaService } from './core/pwa.service';
 })
 export class AppComponent {
   readonly auth = inject(AuthService);
-  readonly pwa = inject(PwaService);
   readonly player = inject(PodcastPlayerService);
   private readonly router = inject(Router);
 

@@ -17,6 +17,12 @@ import {
 
 type QuizViewState = 'lobby' | 'active' | 'results';
 
+interface CheckedFeedback {
+  isCorrect: boolean;
+  correctIndex: number;
+  explanation: string;
+}
+
 @Component({
   selector: 'app-quiz',
   standalone: true,
@@ -32,7 +38,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
           </div>
         } @else {
           @if (meta(); as data) {
-            <div class="mb-6">
+            <div class="mb-5">
               <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#00A8E8] text-xs font-bold uppercase tracking-wider">
                   Single-Choice Assessment
@@ -54,8 +60,40 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                 EPAM Lead (L4) Mock Assessments
               </h1>
               <p class="text-sm text-slate-600 mt-1">
-                Choose a <strong>Short (20 Q)</strong> readiness check or a <strong>Full (50 Q)</strong> committee simulation drawn proportionally from the 400-question bank.
+                Choose a <strong>Short (20 Q)</strong> readiness check or a <strong>Full (50 Q)</strong> committee simulation.
               </p>
+            </div>
+
+            <!-- Show Correct Answer After Each Question Toggle -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-6 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-extrabold text-[#1A2B49]">
+                  Show correct answer after each question
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  {{
+                    showCorrectAfter()
+                      ? 'ON — After clicking Submit Answer, see immediately if you were right + explanation.'
+                      : 'OFF — Exam mode: answers are hidden until you submit the entire assessment.'
+                  }}
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                [attr.aria-checked]="showCorrectAfter()"
+                (click)="showCorrectAfter.set(!showCorrectAfter())"
+                class="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200"
+                [class.bg-[#00A8E8]]="showCorrectAfter()"
+                [class.bg-slate-300]="!showCorrectAfter()"
+                style="width: 52px;"
+              >
+                <span
+                  class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200"
+                  [class.translate-x-6]="showCorrectAfter()"
+                  [class.translate-x-0]="!showCorrectAfter()"
+                ></span>
+              </button>
             </div>
 
             <!-- Two Assessment Mode Cards -->
@@ -71,7 +109,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                   </div>
                   <h2 class="text-xl font-extrabold text-[#1A2B49]">Quick Readiness Check</h2>
                   <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    Balanced draw of <strong>5 Plain</strong>, <strong>5 Medium</strong>, and <strong>10 Hard</strong> single-choice questions. Focus on all 10 domains or target a single domain.
+                    Balanced draw of <strong>5 Plain</strong>, <strong>5 Medium</strong>, and <strong>10 Hard</strong> single-choice questions.
                   </p>
 
                   <div class="mt-4">
@@ -112,10 +150,10 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                   </div>
                   <h2 class="text-xl font-extrabold text-white">Full Assessment Committee Mock</h2>
                   <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                    Comprehensive 50-question simulation across all 10 Lead domains:
+                    Comprehensive 50-question simulation across all domains:
                     <strong class="text-white">12 Plain</strong>,
                     <strong class="text-white">13 Medium</strong>, and
-                    <strong class="text-white">25 Hard</strong> Lead-level scenarios. Pass benchmark: <strong class="text-[#68D391]">80%+</strong>.
+                    <strong class="text-white">25 Hard</strong> scenarios. Pass benchmark: <strong class="text-[#68D391]">80%+</strong>.
                   </p>
 
                   <div class="mt-5 grid grid-cols-3 gap-2 text-center">
@@ -149,7 +187,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
             @if (data.history.length > 0) {
               <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                  <h3 class="text-sm font-extrabold text-[#1A2B49]">Recent Quiz Attempts (Cloud Firestore)</h3>
+                  <h3 class="text-sm font-extrabold text-[#1A2B49]">Recent Quiz Attempts</h3>
                   <span class="text-xs font-semibold text-slate-400">{{ data.history.length }} saved</span>
                 </div>
                 <div class="divide-y divide-slate-100">
@@ -192,22 +230,35 @@ type QuizViewState = 'lobby' | 'active' | 'results';
       <!-- ==================== 2. ACTIVE ASSESSMENT ==================== -->
       @if (view() === 'active') {
         @if (activeSession(); as sess) {
-          <!-- Sticky Quiz Header -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-5">
-            <div class="flex items-center justify-between gap-3 mb-2.5">
+          <!-- Quiz Header -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div>
                 <div class="text-xs font-extrabold uppercase tracking-wider text-[#00A8E8]">
                   {{ sess.mode === 'full' ? 'Full Assessment (50 Q)' : 'Short Assessment (20 Q)' }}
                 </div>
                 <div class="text-sm font-extrabold text-[#1A2B49]">
                   Question {{ currentIdx() + 1 }} of {{ sess.totalQuestions }}
-                  <span class="text-slate-400 font-semibold">· {{ answeredCount() }} answered</span>
+                  <span class="text-slate-400 font-semibold">· {{ submittedCount() }} submitted</span>
                 </div>
               </div>
 
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="showCorrectAfter.set(!showCorrectAfter())"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition"
+                  [class.bg-sky-50]="showCorrectAfter()"
+                  [class.border-sky-300]="showCorrectAfter()"
+                  [class.text-[#0369A1]]="showCorrectAfter()"
+                  [class.bg-slate-50]="!showCorrectAfter()"
+                  [class.border-slate-200]="!showCorrectAfter()"
+                  [class.text-slate-500]="!showCorrectAfter()"
+                >
+                  Show Answer: {{ showCorrectAfter() ? 'ON' : 'OFF' }}
+                </button>
                 <span
-                  class="px-3 py-1 rounded-lg font-mono text-xs font-extrabold"
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-extrabold"
                   [class.bg-red-100]="secondsLeft() < 120"
                   [class.text-red-700]="secondsLeft() < 120"
                   [class.bg-slate-100]="secondsLeft() >= 120"
@@ -218,7 +269,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                 <button
                   type="button"
                   (click)="exitToLobby()"
-                  class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold"
+                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold"
                 >
                   Exit
                 </button>
@@ -228,7 +279,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
             <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
               <div
                 class="h-full bg-[#00A8E8] transition-all duration-300"
-                [style.width.%]="(answeredCount() / sess.totalQuestions) * 100"
+                [style.width.%]="(submittedCount() / sess.totalQuestions) * 100"
               ></div>
             </div>
           </div>
@@ -243,8 +294,8 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                 [class.bg-[#E53E3E]]="q.difficulty === 'hard'"
               ></div>
 
-              <div class="p-5 sm:p-8">
-                <div class="flex flex-wrap items-center gap-2 mb-4">
+              <div class="p-4 sm:p-7">
+                <div class="flex flex-wrap items-center gap-2 mb-3.5">
                   <span
                     class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
                     [class]="difficultyBadgeClass(q.difficulty)"
@@ -256,29 +307,23 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                   </span>
                 </div>
 
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#1A2B49] leading-snug mb-6">
+                <h2 class="text-base sm:text-xl font-extrabold text-[#1A2B49] leading-snug mb-5">
                   {{ q.question }}
                 </h2>
 
                 <!-- 4 Single-Choice Options -->
-                <div class="space-y-3">
+                <div class="space-y-2.5">
                   @for (opt of q.options; track $index) {
                     <button
                       type="button"
-                      (click)="selectOption(q.id, $index)"
-                      class="w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5"
-                      [class.border-[#00A8E8]]="selectedFor(q.id) === $index"
-                      [class.bg-sky-50]="selectedFor(q.id) === $index"
-                      [class.border-slate-200]="selectedFor(q.id) !== $index"
-                      [class.hover:border-slate-300]="selectedFor(q.id) !== $index"
-                      [class.bg-white]="selectedFor(q.id) !== $index"
+                      (click)="selectDraftOption(q.id, $index)"
+                      [disabled]="isChecked(q.id)"
+                      class="w-full min-h-[52px] text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3"
+                      [class]="optionCardClass(q.id, $index)"
                     >
                       <span
                         class="w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 transition"
-                        [class.bg-[#00A8E8]]="selectedFor(q.id) === $index"
-                        [class.text-white]="selectedFor(q.id) === $index"
-                        [class.bg-slate-100]="selectedFor(q.id) !== $index"
-                        [class.text-slate-600]="selectedFor(q.id) !== $index"
+                        [class]="optionBadgeClass(q.id, $index)"
                       >
                         {{ optionLetter($index) }}
                       </span>
@@ -288,40 +333,88 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                     </button>
                   }
                 </div>
+
+                <!-- Submit Answer Button directly below the 4 options -->
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                  @if (!isSubmitted(q.id)) {
+                    <button
+                      type="button"
+                      (click)="submitCurrentAnswer()"
+                      [disabled]="draftFor(q.id) === -1 || checkingAnswer()"
+                      class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#00A8E8] hover:bg-[#0090C8] text-white font-extrabold text-sm shadow-sm transition disabled:opacity-40"
+                    >
+                      {{ checkingAnswer() ? 'Checking...' : 'Submit Answer' }}
+                    </button>
+                  } @else {
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-extrabold text-slate-500">
+                        Answer submitted
+                      </span>
+                      @if (currentIdx() < sess.totalQuestions - 1) {
+                        <button
+                          type="button"
+                          (click)="next()"
+                          class="px-5 py-2.5 rounded-xl bg-[#1A2B49] hover:bg-[#122038] text-white font-extrabold text-xs transition"
+                        >
+                          Next Question →
+                        </button>
+                      }
+                    </div>
+                  }
+
+                  <button
+                    type="button"
+                    (click)="skipCurrent()"
+                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs transition"
+                  >
+                    Skip Question
+                  </button>
+                </div>
+
+                <!-- Instant Feedback Box (when Show Answer is ON and question was checked) -->
+                @if (feedbackFor(q.id); as fb) {
+                  <div
+                    class="mt-4 rounded-xl border p-4 text-sm"
+                    [class.bg-emerald-50]="fb.isCorrect"
+                    [class.border-emerald-300]="fb.isCorrect"
+                    [class.bg-red-50]="!fb.isCorrect"
+                    [class.border-red-300]="!fb.isCorrect"
+                  >
+                    <div
+                      class="font-extrabold text-xs uppercase tracking-wider mb-1"
+                      [class.text-emerald-800]="fb.isCorrect"
+                      [class.text-red-800]="!fb.isCorrect"
+                    >
+                      {{ fb.isCorrect ? '✓ Correct Answer!' : '✕ Incorrect — Correct Option is ' + optionLetter(fb.correctIndex) }}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {{ fb.explanation }}
+                    </p>
+                  </div>
+                }
               </div>
             </div>
           }
 
-          <!-- Question Navigator Grid -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Question Navigator
+          <!-- Expanded Question Navigator (always expanded, finger-friendly grid) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#1A2B49]">
+                Question Navigator ({{ sess.totalQuestions }})
               </span>
-              <div class="flex items-center gap-3 text-[10px] font-bold text-slate-500">
-                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-200 inline-block"></i>Answered ({{ answeredCount() }})</span>
+              <div class="flex flex-wrap items-center gap-2.5 text-[10px] font-bold text-slate-500">
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-200 inline-block"></i>Answered ({{ submittedCount() }})</span>
                 <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-200 inline-block"></i>Skipped ({{ skippedCount() }})</span>
-                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></i>Unanswered ({{ unansweredCount() }})</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></i>Left ({{ unansweredCount() }})</span>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
               @for (item of sess.questions; track item.id; let i = $index) {
                 <button
                   type="button"
                   (click)="currentIdx.set(i)"
-                  class="w-8 h-8 rounded-lg text-xs font-extrabold transition border"
-                  [class.bg-[#1A2B49]]="i === currentIdx()"
-                  [class.text-white]="i === currentIdx()"
-                  [class.border-[#1A2B49]]="i === currentIdx()"
-                  [class.bg-sky-100]="i !== currentIdx() && selectedFor(item.id) !== -1"
-                  [class.text-[#0077A8]]="i !== currentIdx() && selectedFor(item.id) !== -1"
-                  [class.border-sky-200]="i !== currentIdx() && selectedFor(item.id) !== -1"
-                  [class.bg-amber-100]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
-                  [class.text-amber-800]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
-                  [class.border-amber-300]="i !== currentIdx() && selectedFor(item.id) === -1 && isSkipped(item.id)"
-                  [class.bg-slate-50]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
-                  [class.text-slate-500]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
-                  [class.border-slate-200]="i !== currentIdx() && selectedFor(item.id) === -1 && !isSkipped(item.id)"
+                  class="h-10 rounded-xl text-xs font-extrabold transition border flex items-center justify-center"
+                  [class]="navTileClass(item.id, i)"
                 >
                   {{ i + 1 }}
                 </button>
@@ -329,7 +422,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
             </div>
           </div>
 
-          <!-- Action Bar (sits cleanly above mobile bottom nav) -->
+          <!-- Assessment Navigation & Finish Bar -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
             <button
               type="button"
@@ -341,13 +434,6 @@ type QuizViewState = 'lobby' | 'active' | 'results';
             </button>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                (click)="skipCurrent()"
-                class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs sm:text-sm transition"
-              >
-                Skip
-              </button>
               @if (currentIdx() < sess.totalQuestions - 1) {
                 <button
                   type="button"
@@ -363,7 +449,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                 [disabled]="submitting()"
                 class="px-5 py-2.5 rounded-xl bg-[#2F855A] hover:bg-[#276749] text-white font-extrabold text-xs sm:text-sm shadow-sm transition disabled:opacity-60"
               >
-                {{ submitting() ? 'Grading...' : 'Submit' }}
+                {{ submitting() ? 'Grading...' : 'Finish Assessment' }}
               </button>
             </div>
           </div>
@@ -379,7 +465,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
                 </div>
                 <h3 class="text-lg font-extrabold text-[#1A2B49]">Submit Incomplete Assessment?</h3>
                 <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                  You have answered <strong>{{ answeredCount() }} of {{ sess.totalQuestions }}</strong> questions.
+                  You have submitted <strong>{{ submittedCount() }} of {{ sess.totalQuestions }}</strong> questions.
                   <strong>{{ unansweredCount() }}</strong> question(s) are still unanswered
                   @if (skippedCount() > 0) {
                     (including <strong>{{ skippedCount() }}</strong> skipped)
@@ -509,7 +595,7 @@ type QuizViewState = 'lobby' | 'active' | 'results';
           </div>
 
           <div class="space-y-4">
-            @for (item of filteredReview(); track item.id; let idx = $index) {
+            @for (item of filteredReview(); track item.id) {
               <article
                 class="bg-white rounded-2xl border p-5 shadow-sm"
                 [class.border-emerald-200]="item.isCorrect"
@@ -576,12 +662,16 @@ export class QuizComponent implements OnInit, OnDestroy {
   readonly loading = signal<boolean>(true);
   readonly starting = signal<boolean>(false);
   readonly submitting = signal<boolean>(false);
+  readonly checkingAnswer = signal<boolean>(false);
   readonly meta = signal<QuizMetaResponse | null>(null);
   readonly selectedDeckId = signal<string>('all');
+  readonly showCorrectAfter = signal<boolean>(true);
 
   readonly activeSession = signal<QuizStartResponse | null>(null);
   readonly currentIdx = signal<number>(0);
-  readonly answers = signal<Record<string, number>>({});
+  readonly draftSelections = signal<Record<string, number>>({});
+  readonly submittedAnswers = signal<Record<string, number>>({});
+  readonly checkedFeedback = signal<Record<string, CheckedFeedback>>({});
   readonly skippedIds = signal<Record<string, boolean>>({});
   readonly showIncompleteModal = signal<boolean>(false);
   readonly secondsLeft = signal<number>(0);
@@ -598,17 +688,17 @@ export class QuizComponent implements OnInit, OnDestroy {
     return sess.questions[this.currentIdx()] ?? null;
   });
 
-  readonly answeredCount = computed(() => Object.keys(this.answers()).length);
+  readonly submittedCount = computed(() => Object.keys(this.submittedAnswers()).length);
 
   readonly skippedCount = computed(() => {
-    const ans = this.answers();
+    const ans = this.submittedAnswers();
     const skipped = this.skippedIds();
     return Object.keys(skipped).filter((id) => skipped[id] && typeof ans[id] !== 'number').length;
   });
 
   readonly unansweredCount = computed(() => {
     const total = this.activeSession()?.totalQuestions ?? 0;
-    return Math.max(0, total - this.answeredCount());
+    return Math.max(0, total - this.submittedCount());
   });
 
   readonly incorrectCount = computed(
@@ -646,7 +736,9 @@ export class QuizComponent implements OnInit, OnDestroy {
       next: (session) => {
         this.activeSession.set(session);
         this.currentIdx.set(0);
-        this.answers.set({});
+        this.draftSelections.set({});
+        this.submittedAnswers.set({});
+        this.checkedFeedback.set({});
         this.skippedIds.set({});
         this.showIncompleteModal.set(false);
         this.results.set(null);
@@ -656,24 +748,73 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.starting.set(false);
         this.view.set('active');
         this.startTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       },
       error: () => this.starting.set(false),
     });
   }
 
-  selectOption(questionId: string, optionIndex: number): void {
-    this.answers.update((prev) => ({ ...prev, [questionId]: optionIndex }));
-    if (this.skippedIds()[questionId]) {
+  selectDraftOption(questionId: string, optionIndex: number): void {
+    if (this.isChecked(questionId)) return;
+    this.draftSelections.update((prev) => ({ ...prev, [questionId]: optionIndex }));
+  }
+
+  draftFor(questionId: string): number {
+    const sub = this.submittedAnswers()[questionId];
+    const draft = this.draftSelections()[questionId];
+    if (typeof draft === 'number') return draft;
+    if (typeof sub === 'number') return sub;
+    return -1;
+  }
+
+  isSubmitted(questionId: string): boolean {
+    return typeof this.submittedAnswers()[questionId] === 'number';
+  }
+
+  isChecked(questionId: string): boolean {
+    return Boolean(this.checkedFeedback()[questionId]);
+  }
+
+  feedbackFor(questionId: string): CheckedFeedback | null {
+    return this.checkedFeedback()[questionId] ?? null;
+  }
+
+  submitCurrentAnswer(): void {
+    const q = this.currentQuestion();
+    const sess = this.activeSession();
+    if (!q || !sess) return;
+
+    const chosen = this.draftFor(q.id);
+    if (chosen === -1) return;
+
+    this.submittedAnswers.update((prev) => ({ ...prev, [q.id]: chosen }));
+    if (this.skippedIds()[q.id]) {
       this.skippedIds.update((prev) => {
         const copy = { ...prev };
-        delete copy[questionId];
+        delete copy[q.id];
         return copy;
       });
     }
-  }
 
-  isSkipped(questionId: string): boolean {
-    return Boolean(this.skippedIds()[questionId]);
+    if (this.showCorrectAfter()) {
+      this.checkingAnswer.set(true);
+      this.api.checkQuizAnswer(q.id, chosen).subscribe({
+        next: (res) => {
+          this.checkedFeedback.update((prev) => ({
+            ...prev,
+            [q.id]: {
+              isCorrect: res.isCorrect,
+              correctIndex: res.correctIndex,
+              explanation: res.explanation,
+            },
+          }));
+          this.checkingAnswer.set(false);
+        },
+        error: () => this.checkingAnswer.set(false),
+      });
+    } else if (this.currentIdx() < sess.totalQuestions - 1) {
+      this.next();
+    }
   }
 
   skipCurrent(): void {
@@ -681,16 +822,15 @@ export class QuizComponent implements OnInit, OnDestroy {
     const sess = this.activeSession();
     if (!q || !sess) return;
 
-    if (this.selectedFor(q.id) === -1) {
+    if (!this.isSubmitted(q.id)) {
       this.skippedIds.update((prev) => ({ ...prev, [q.id]: true }));
     }
 
-    // Advance to next unanswered question (wrapping around), or simply next index
-    const ans = this.answers();
+    const sub = this.submittedAnswers();
     for (let step = 1; step < sess.totalQuestions; step++) {
       const candidateIdx = (this.currentIdx() + step) % sess.totalQuestions;
       const candidate = sess.questions[candidateIdx];
-      if (typeof ans[candidate.id] !== 'number') {
+      if (typeof sub[candidate.id] !== 'number') {
         this.currentIdx.set(candidateIdx);
         return;
       }
@@ -698,6 +838,49 @@ export class QuizComponent implements OnInit, OnDestroy {
     if (this.currentIdx() < sess.totalQuestions - 1) {
       this.currentIdx.update((i) => i + 1);
     }
+  }
+
+  optionCardClass(questionId: string, idx: number): string {
+    const fb = this.feedbackFor(questionId);
+    const chosen = this.draftFor(questionId);
+    if (fb) {
+      if (idx === fb.correctIndex) return 'border-emerald-500 bg-emerald-50';
+      if (idx === chosen && !fb.isCorrect) return 'border-red-400 bg-red-50';
+      return 'border-slate-200 bg-white opacity-70';
+    }
+    return chosen === idx
+      ? 'border-[#00A8E8] bg-sky-50'
+      : 'border-slate-200 hover:border-slate-300 bg-white';
+  }
+
+  optionBadgeClass(questionId: string, idx: number): string {
+    const fb = this.feedbackFor(questionId);
+    const chosen = this.draftFor(questionId);
+    if (fb) {
+      if (idx === fb.correctIndex) return 'bg-emerald-600 text-white';
+      if (idx === chosen && !fb.isCorrect) return 'bg-red-600 text-white';
+      return 'bg-slate-100 text-slate-500';
+    }
+    return chosen === idx ? 'bg-[#00A8E8] text-white' : 'bg-slate-100 text-slate-600';
+  }
+
+  navTileClass(questionId: string, index: number): string {
+    if (index === this.currentIdx()) {
+      return 'bg-[#1A2B49] text-white border-[#1A2B49] shadow-sm';
+    }
+    const fb = this.feedbackFor(questionId);
+    if (fb) {
+      return fb.isCorrect
+        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+        : 'bg-red-100 text-red-800 border-red-300';
+    }
+    if (this.isSubmitted(questionId)) {
+      return 'bg-sky-100 text-[#0077A8] border-sky-200';
+    }
+    if (this.skippedIds()[questionId]) {
+      return 'bg-amber-100 text-amber-800 border-amber-300';
+    }
+    return 'bg-slate-50 text-slate-500 border-slate-200';
   }
 
   requestSubmit(): void {
@@ -717,16 +900,11 @@ export class QuizComponent implements OnInit, OnDestroy {
     this.showIncompleteModal.set(false);
     const sess = this.activeSession();
     if (!sess) return;
-    const ans = this.answers();
-    const idx = sess.questions.findIndex((q) => typeof ans[q.id] !== 'number');
+    const sub = this.submittedAnswers();
+    const idx = sess.questions.findIndex((q) => typeof sub[q.id] !== 'number');
     if (idx !== -1) {
       this.currentIdx.set(idx);
     }
-  }
-
-  selectedFor(questionId: string): number {
-    const val = this.answers()[questionId];
-    return typeof val === 'number' ? val : -1;
   }
 
   prev(): void {
@@ -749,14 +927,14 @@ export class QuizComponent implements OnInit, OnDestroy {
     this.clearTimer();
     this.submitting.set(true);
 
-    const ansMap = this.answers();
+    const subMap = this.submittedAnswers();
     const payload = {
       mode: sess.mode,
       deckId: sess.deckId,
       durationSeconds: this.elapsedSeconds(),
       answers: sess.questions.map((q) => ({
         questionId: q.id,
-        selectedIndex: typeof ansMap[q.id] === 'number' ? ansMap[q.id] : -1,
+        selectedIndex: typeof subMap[q.id] === 'number' ? subMap[q.id] : -1,
       })),
     };
 
@@ -765,6 +943,7 @@ export class QuizComponent implements OnInit, OnDestroy {
         this.results.set(res);
         this.submitting.set(false);
         this.view.set('results');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       },
       error: () => this.submitting.set(false),
     });
