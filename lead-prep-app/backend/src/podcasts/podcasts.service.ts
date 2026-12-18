@@ -87,10 +87,11 @@ export class PodcastsService {
   }
 
   getRemoteAudioUrl(episode: RawPodcastEpisode): string {
-    const encodedPath = encodeURIComponent(this.getStoragePath(episode));
-    return `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(
-      this.storageBucket,
-    )}/o/${encodedPath}?alt=media`;
+    const repo = process.env.PODCASTS_GITHUB_REPO || 'RustamLevkovski/lead_prep_path';
+    const tag = process.env.PODCASTS_RELEASE_TAG || 'v2.0-podcasts';
+    return `https://github.com/${repo}/releases/download/${encodeURIComponent(
+      tag,
+    )}/${encodeURIComponent(episode.fileName)}`;
   }
 
   getEpisodeOrThrow(id: string): RawPodcastEpisode {
@@ -130,7 +131,7 @@ export class PodcastsService {
         transcript: ep.transcript,
         storagePath: this.getStoragePath(ep),
         audioUrl: `/api/podcasts/${encodeURIComponent(ep.id)}/stream`,
-        sourceMode: hasLocalFile ? 'local' : 'firebase-storage',
+        sourceMode: hasLocalFile ? 'local' : 'github-release',
         progress: prog || {
           episodeId: ep.id,
           positionSeconds: 0,

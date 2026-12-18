@@ -72,7 +72,7 @@ export class PodcastPlayerService {
       this.isLoading.set(false);
       this.isPlaying.set(false);
       this.error.set(
-        'Audio file not found in Firebase Storage yet. Use the Admin Upload MP3 button below (or upload to gs://lead-path.firebasestorage.app/podcasts/).',
+        'Audio stream could not be loaded. Please check your connection or tap Play again.',
       );
     });
 

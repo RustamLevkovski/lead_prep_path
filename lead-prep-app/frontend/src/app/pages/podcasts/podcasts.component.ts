@@ -21,7 +21,7 @@ import { PodcastPlayerService } from '../../core/podcast-player.service';
           <div class="mb-6">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#00A8E8] text-xs font-bold uppercase tracking-wider">
-                Firebase Storage Audio
+                Cloud Audio · Synced Resume
               </span>
               <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
                 {{ data.totalEpisodes }} Episode(s)
@@ -34,7 +34,7 @@ import { PodcastPlayerService } from '../../core/podcast-player.service';
               EPAM Lead (L4) Podcasts
             </h1>
             <p class="text-sm text-slate-600 mt-1">
-              Streamed from Firebase Storage with automatic pause-point resume synced across desktop &amp; iPhone via Cloud Firestore.
+              Full 12-episode EPAM Lead (L4) audio series with automatic pause-point resume synced across desktop &amp; iPhone via Cloud Firestore.
             </p>
           </div>
 
